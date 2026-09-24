@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+import { getService } from "@/content/services";
+import { daySlots, type BusyBlock, type VisitItem } from "@/lib/scheduling";
+import { toInstant } from "@/lib/time";
+
+const item = (id: string, professionalId?: string): VisitItem => ({ service: getService(id)!, professionalId });
+// Lunes 5 de octubre de 2026, consultado el jueves anterior.
+const DAY = "2026-10-05";
+const NOW = toInstant("2026-10-01", "09:00");
+
+describe("disponibilidad", () => {
+  it("ofrece horarios de 8:00 a 17:00 cada 30 minutos en día hábil libre", () => {
+    const day = daySlots(DAY, [item("masaje-aceites")], [], NOW);
+    expect(day.slots[0].time).toBe("08:00");
+    expect(day.slots.at(-1)!.time).toBe("17:00");
+    expect(day.slots).toHaveLength(19);
+  });
+
+  it("cierra fines de semana y festivos", () => {
+    expect(daySlots("2026-10-03", [item("masaje-aceites")], [], NOW).closed).toBe("fin-de-semana");
+    expect(daySlots("2026-10-12", [item("masaje-aceites")], [], NOW).closed).toBe("festivo");
+  });
+
+  it("respeta la antelación mínima el mismo día", () => {
+    const day = daySlots(DAY, [item("masaje-aceites")], [], toInstant(DAY, "10:10"));
+    expect(day.slots[0].time).toBe("13:30");
+  });
+
+  it("un evento personal del propietario bloquea a todo el equipo", () => {
+    const busy: BusyBlock[] = [{ start: toInstant(DAY, "12:00"), end: toInstant(DAY, "13:00"), professionals: "all" }];
+    const times = daySlots(DAY, [item("limpieza-facial")], busy, NOW).slots.map((s) => s.time);
+    expect(times).not.toContain("11:00"); // terminaría 12:30
+    expect(times).not.toContain("12:30");
+    expect(times).toContain("13:30"); // 13:00 + 15 min de pausa
+  });
+
+  it("el masaje en pareja necesita dos terapeutas libres", () => {
+    const busy: BusyBlock[] = [
+      { start: toInstant(DAY, "08:00"), end: toInstant(DAY, "12:00"), professionals: ["terapeuta-1", "terapeuta-2"] },
+    ];
+    const day = daySlots(DAY, [item("masaje-pareja")], busy, NOW);
+    // Solo queda la esteticista con habilidad de masaje: no alcanza hasta las 12:15.
+    expect(day.slots[0].time).toBe("12:30");
+    expect(day.slots[0].segments[0].professionalIds).toHaveLength(2);
+  });
+
+  it("respeta el profesional elegido por el cliente", () => {
+    const busy: BusyBlock[] = [{ start: toInstant(DAY, "08:00"), end: toInstant(DAY, "10:00"), professionals: ["terapeuta-1"] }];
+    const day = daySlots(DAY, [item("masaje-aceites", "terapeuta-1")], busy, NOW);
+    expect(day.slots[0].time).toBe("10:30");
+    expect(day.slots[0].segments[0].professionalIds).toEqual(["terapeuta-1"]);
+  });
+
+  it("encadena servicios de un paquete con profesionales distintos", () => {
+    const day = daySlots(DAY, [item("limpieza-facial"), item("sueroterapia")], [], NOW);
+    const slot = day.slots.find((s) => s.time === "09:00")!;
+    expect(slot.segments[0].professionalIds).toEqual(["esteticista-1"]);
+    expect(slot.segments[1].professionalIds).toEqual(["salud-1"]);
+    expect(slot.segments[1].start.toISOString()).toBe(toInstant(DAY, "10:30").toISOString());
+  });
+});

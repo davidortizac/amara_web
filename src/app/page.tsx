@@ -1,0 +1,393 @@
+import Image from "next/image";
+import Link from "next/link";
+import { AskAlmaButton } from "@/components/AskAlma";
+import { GoldDust, GoldVeins } from "@/components/GoldDust";
+import { Reveal } from "@/components/Reveal";
+import { SectionHeading } from "@/components/SectionHeading";
+import { ServiceCard } from "@/components/ServiceCard";
+import { TornEdge } from "@/components/TornEdge";
+import {
+  ArrowRight,
+  Calendar,
+  ChevronDown,
+  Clock,
+  Cup,
+  Diamond,
+  GemHeart,
+  Heart,
+  Leaf,
+  Shield,
+  SOCIAL_ICONS,
+  Sparkle,
+} from "@/components/icons";
+import { FAQS, HOURS_TEXT, SOCIAL } from "@/content/business";
+import { PROFESSIONALS } from "@/content/professionals";
+import { SERVICES } from "@/content/services";
+import { formatCOP } from "@/lib/pricing";
+
+const PILLARS = [
+  {
+    icon: Leaf,
+    title: "Bienestar consciente",
+    text: "Aceites esenciales puros, protocolos biorreguladores y técnicas que respetan el ritmo natural de tu cuerpo.",
+  },
+  {
+    icon: Heart,
+    title: "Atención a tu medida",
+    text: "Escuchamos lo que necesitas antes de empezar. Cada sesión se ajusta a ti: presión, aromas, música y ritmo.",
+  },
+  {
+    icon: Shield,
+    title: "Manos expertas",
+    text: "Un equipo con formación certificada y años de experiencia, incluido personal de salud para la sueroterapia.",
+  },
+];
+
+const JOURNEY = [
+  { icon: Calendar, title: "Reserva en minutos", text: "Elige tu experiencia, tu profesional y el horario que prefieras. La confirmación llega a tu correo al instante." },
+  { icon: Cup, title: "Te recibimos", text: "Una bienvenida cálida, una infusión y un espacio sereno para que dejes el día afuera." },
+  { icon: Sparkle, title: "Tu ritual", text: "Nos adaptamos a lo que tu cuerpo pide hoy. Tú solo respiras y te dejas cuidar." },
+  { icon: Leaf, title: "Cuidado posterior", text: "Te llevas recomendaciones personalizadas para prolongar los beneficios en casa." },
+];
+
+export default function Home() {
+  const totalYears = PROFESSIONALS.reduce((s, p) => s + p.years, 0);
+  const featured = SERVICES.find((s) => s.id === "ritual-sensorial")!;
+
+  return (
+    <>
+      {/* HERO */}
+      <section className="bg-marble relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
+        <GoldVeins className="opacity-70" />
+        <GoldDust count={90} />
+        <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-12">
+          <div className="lg:col-span-6">
+            <p className="eyebrow animate-fade-up">Spa & bienestar integral</p>
+            <h1 className="mt-6 animate-fade-up text-[3.4rem] leading-[0.95] [animation-delay:120ms] sm:text-7xl lg:text-[5.6rem]">
+              Conecta con
+              <br />
+              <span className="font-light italic text-plum">tu interior</span>
+            </h1>
+            <p className="mt-8 max-w-xl animate-fade-up text-lg leading-relaxed text-ink-soft [animation-delay:240ms] md:text-xl">
+              Rituales de masaje, cuidado facial y bienestar desde adentro, creados para devolverte la calma, renovar
+              tu energía y hacerte sentir especial desde el primer instante.
+            </p>
+            <div className="mt-10 flex animate-fade-up flex-wrap gap-4 [animation-delay:360ms]">
+              <Link href="/reservar" className="btn btn-primary">
+                Reservar mi experiencia <ArrowRight className="h-4 w-4" />
+              </Link>
+              <Link href="/servicios" className="btn btn-ghost">
+                Explorar servicios
+              </Link>
+            </div>
+            <ul className="mt-12 flex animate-fade-up flex-wrap gap-x-8 gap-y-3 text-sm text-ink-soft [animation-delay:480ms]">
+              <li className="inline-flex items-center gap-2">
+                <Clock className="h-4 w-4 text-gold-500" /> Lunes a viernes, 8 a. m. – 5 p. m.
+              </li>
+              <li className="inline-flex items-center gap-2">
+                <Shield className="h-4 w-4 text-gold-500" /> Profesionales certificados
+              </li>
+              <li className="inline-flex items-center gap-2">
+                <Diamond className="h-4 w-4 text-gold-500" /> Protocolos Heel
+              </li>
+            </ul>
+          </div>
+
+          <div className="relative mx-auto w-full max-w-md lg:col-span-6 lg:max-w-none">
+            <div className="relative mx-auto aspect-[4/5] w-[82%] lg:w-[70%]">
+              <div className="arch absolute -inset-3 border border-gold-400/60" />
+              <div className="arch relative h-full w-full overflow-hidden shadow-[0_50px_100px_-40px_rgba(82,26,52,0.6)]">
+                <Image
+                  src="/images/rostro.jpg"
+                  alt="Rostro sereno y luminoso después de un tratamiento AMARA"
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 35vw, 80vw"
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
+            <div className="card-glass absolute -left-1 bottom-10 w-56 animate-float rounded-3xl p-5 sm:left-0 lg:-left-4">
+              <p className="eyebrow !text-[0.6rem]">Experiencia cumbre</p>
+              <p className="mt-2 font-display text-xl leading-tight text-wine-800">{featured.shortName}</p>
+              <p className="mt-2 text-sm text-ink-soft">
+                2 horas · <span className="text-wine-700">{formatCOP(featured.price)}</span>
+              </p>
+            </div>
+            <div className="card-glass absolute -right-1 top-8 flex animate-float items-center gap-3 rounded-2xl px-4 py-3 [animation-delay:1.5s] sm:right-2">
+              <GemHeart className="h-8 w-8 text-gold-500" strokeWidth={2.4} />
+              <div>
+                <p className="font-display text-2xl leading-none text-wine-800">{totalYears}+</p>
+                <p className="text-[0.7rem] uppercase tracking-[0.18em] text-ink-soft">años de experiencia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* MANIFIESTO */}
+      <section className="relative py-24 md:py-32">
+        <div className="mx-auto max-w-5xl px-5 text-center md:px-8">
+          <Reveal>
+            <GemHeart className="mx-auto h-10 w-10 text-gold-500" strokeWidth={2} />
+            <p className="mt-8 font-display text-3xl font-light leading-snug text-wine-800 md:text-5xl md:leading-[1.15]">
+              “Cada visita es un ritual diseñado para ti. <span className="italic text-plum">Te escuchamos,</span> te cuidamos y te
+              devolvemos a tu centro.”
+            </p>
+          </Reveal>
+          <div className="mt-20 grid gap-10 text-left md:grid-cols-3">
+            {PILLARS.map((p, i) => (
+              <Reveal key={p.title} delay={i * 120} className="group rounded-[28px] border border-sand-200 bg-white/60 p-8 transition-colors duration-700 hover:border-gold-400/60 hover:bg-white">
+                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-plum transition-colors duration-700 group-hover:bg-wine-700 group-hover:text-gold-300">
+                  <p.icon className="h-6 w-6" />
+                </span>
+                <h3 className="mt-6 text-2xl">{p.title}</h3>
+                <p className="mt-3 leading-relaxed text-ink-soft">{p.text}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICIOS */}
+      <section id="servicios" className="relative bg-sand-100 py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <SectionHeading eyebrow="Catálogo 2026" title={<>Experiencias <span className="italic text-plum">de autor</span></>}>
+            Cinco rituales pensados para relajar, celebrar, renovar tu piel y recargar tu energía. Elige uno o combínalos
+            en tu propio paquete.
+          </SectionHeading>
+          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            {SERVICES.map((s, i) => (
+              <Reveal key={s.id} delay={(i % 3) * 120} className="h-full">
+                <ServiceCard service={s} />
+              </Reveal>
+            ))}
+            <Reveal delay={240} className="h-full">
+              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br from-wine-800 to-plum p-8 text-cream">
+                <GoldDust count={40} seed={23} className="opacity-60" />
+                <div className="relative">
+                  <Sparkle className="h-8 w-8 text-gold-300" />
+                  <h3 className="mt-6 text-3xl !text-cream">Diseña tu propio ritual</h3>
+                  <p className="mt-4 leading-relaxed text-rose-100/85">
+                    Combina hasta cuatro experiencias en una misma visita. Te mostramos la cotización al instante, con los
+                    precios de lista de cada servicio.
+                  </p>
+                </div>
+                <Link href="/reservar" className="btn btn-light relative mt-10 self-start">
+                  Armar mi paquete <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* EXPERIENCIA */}
+      <section id="experiencia" className="relative overflow-hidden py-24 md:py-32">
+        <div className="mx-auto grid max-w-7xl items-center gap-16 px-5 md:px-8 lg:grid-cols-2">
+          <Reveal className="relative order-last lg:order-first">
+            <div className="grid grid-cols-2 gap-5">
+              <div className="arch relative mt-16 aspect-[3/5] overflow-hidden">
+                <Image src="/images/ritual-toallas.jpg" alt="Toallas enrolladas, velas y pétalos preparados para un ritual" fill sizes="(min-width: 1024px) 25vw, 45vw" className="object-cover" />
+              </div>
+              <div className="arch relative aspect-[3/5] overflow-hidden">
+                <Image src="/images/limpieza-facial.jpg" alt="Esteticista realizando una limpieza facial" fill sizes="(min-width: 1024px) 25vw, 45vw" className="object-cover" />
+              </div>
+            </div>
+            <div className="card-glass absolute -bottom-6 left-1/2 w-[80%] -translate-x-1/2 rounded-3xl p-6 text-center">
+              <p className="font-display text-xl italic text-wine-800">Tu tiempo aquí es sagrado.</p>
+              <p className="mt-1 text-sm text-ink-soft">Nunca programamos citas encima de otras: siempre hay pausa para preparar tu espacio.</p>
+            </div>
+          </Reveal>
+          <div>
+            <SectionHeading align="left" eyebrow="La experiencia AMARA" title={<>Tu visita, <span className="italic text-plum">paso a paso</span></>}>
+              Desde que nos escribes hasta que regresas a casa, cuidamos cada detalle para que solo tengas que disfrutar.
+            </SectionHeading>
+            <ol className="mt-12 space-y-8">
+              {JOURNEY.map((j, i) => (
+                <Reveal as="li" key={j.title} delay={i * 100} className="flex gap-5">
+                  <span className="relative flex flex-col items-center">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold-400/70 bg-white text-plum">
+                      <j.icon className="h-5 w-5" />
+                    </span>
+                    {i < JOURNEY.length - 1 && <span className="mt-2 h-full w-px bg-gradient-to-b from-gold-400/60 to-transparent" />}
+                  </span>
+                  <div className="pb-2">
+                    <p className="text-xs uppercase tracking-[0.25em] text-gold-600">Paso {i + 1}</p>
+                    <h3 className="mt-1 text-2xl">{j.title}</h3>
+                    <p className="mt-2 leading-relaxed text-ink-soft">{j.text}</p>
+                  </div>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      {/* BANDA RITUAL */}
+      <section className="relative">
+        <TornEdge className="text-wine-900" />
+        <div className="relative overflow-hidden bg-wine-900 py-24 md:py-28">
+          <Image src="/images/ritual-velas.jpg" alt="" fill sizes="100vw" className="object-cover opacity-25" aria-hidden />
+          <div className="absolute inset-0 bg-gradient-to-r from-wine-950 via-wine-900/85 to-wine-900/40" />
+          <GoldDust count={60} seed={31} className="opacity-50" />
+          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-2">
+            <Reveal>
+              <p className="eyebrow !text-gold-300">Para compartir</p>
+              <h2 className="mt-4 text-4xl leading-tight !text-cream md:text-6xl">
+                Un ritual que despierta <span className="text-gold-gradient animate-shimmer italic">cada sentido</span>
+              </h2>
+              <p className="mt-6 max-w-lg text-lg leading-relaxed text-rose-100/85">
+                {featured.description}
+              </p>
+              <div className="mt-10 flex flex-wrap gap-4">
+                <Link href={`/reservar?servicios=${featured.id}`} className="btn btn-light">
+                  Reservar en pareja
+                </Link>
+                <Link href={`/servicios/${featured.slug}`} className="btn border border-gold-300/50 text-cream hover:border-gold-300 hover:bg-white/5">
+                  Conocer el ritual
+                </Link>
+              </div>
+            </Reveal>
+            <Reveal delay={150} className="grid grid-cols-3 gap-4 text-center">
+              {[
+                ["2 h", "de ritual inmersivo"],
+                ["2", "terapeutas sincronizados"],
+                ["100%", "privado para ustedes"],
+              ].map(([n, l]) => (
+                <div key={l} className="rounded-3xl border border-gold-300/25 bg-white/5 px-3 py-8 backdrop-blur">
+                  <p className="font-display text-4xl text-gold-300 md:text-5xl">{n}</p>
+                  <p className="mt-2 text-xs uppercase leading-relaxed tracking-[0.18em] text-rose-100/75">{l}</p>
+                </div>
+              ))}
+            </Reveal>
+          </div>
+        </div>
+        <TornEdge flip className="text-wine-900" />
+      </section>
+
+      {/* EQUIPO */}
+      <section id="equipo" className="py-24 md:py-32">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <SectionHeading eyebrow="Nuestro equipo" title={<>Manos que <span className="italic text-plum">saben cuidar</span></>}>
+            Más de {totalYears} años de experiencia combinada en masoterapia, estética facial y terapias biorreguladoras.
+            Puedes elegir a tu profesional al reservar.
+          </SectionHeading>
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {PROFESSIONALS.map((p, i) => (
+              <Reveal key={p.id} delay={i * 100} className="group rounded-[28px] bg-white p-7 text-center ring-1 ring-sand-200 transition-all duration-700 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(82,26,52,0.45)]">
+                <div className="relative mx-auto h-24 w-24">
+                  <div className="absolute inset-0 rounded-full bg-gradient-to-br from-rose-200 to-rose-100" />
+                  <div className="absolute inset-1.5 flex items-center justify-center rounded-full border border-gold-400/60 font-display text-3xl text-plum">
+                    {p.initials}
+                  </div>
+                </div>
+                <h3 className="mt-6 text-2xl leading-tight">{p.name}</h3>
+                <p className="mt-1 text-sm uppercase tracking-[0.16em] text-gold-600">{p.role}</p>
+                <p className="mt-4 text-sm leading-relaxed text-ink-soft">{p.bio}</p>
+                <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-rose-50 px-4 py-1.5 text-xs text-wine-700">
+                  <Diamond className="h-3.5 w-3.5 text-gold-500" /> {p.years} años de experiencia
+                </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PREGUNTAS */}
+      <section id="preguntas" className="bg-marble relative overflow-hidden py-24 md:py-32">
+        <GoldDust count={50} seed={41} className="opacity-70" />
+        <div className="relative mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <SectionHeading align="left" eyebrow="Resolvemos tus dudas" title={<>Preguntas <span className="italic text-plum">frecuentes</span></>}>
+              ¿No encuentras lo que buscas? Alma, nuestra anfitriona virtual, te responde al instante sobre servicios,
+              preparación, horarios y pagos.
+            </SectionHeading>
+            <Reveal delay={200} className="mt-10 flex flex-wrap gap-4">
+              <AskAlmaButton className="btn btn-primary" question="Hola Alma, tengo una pregunta sobre los servicios." />
+              <p className="flex items-center gap-2 text-sm text-ink-soft">
+                <Clock className="h-4 w-4 text-gold-500" /> {HOURS_TEXT}
+              </p>
+            </Reveal>
+          </div>
+          <div className="space-y-3 lg:col-span-7">
+            {FAQS.map((f, i) => (
+              <Reveal key={f.q} delay={i * 60}>
+                <details className="group rounded-3xl bg-white/75 px-7 py-5 ring-1 ring-white backdrop-blur transition-colors open:bg-white">
+                  <summary className="flex cursor-pointer items-center justify-between gap-6 font-display text-xl text-wine-800">
+                    {f.q}
+                    <ChevronDown className="h-5 w-5 shrink-0 text-gold-500 transition-transform duration-500 group-open:rotate-180" />
+                  </summary>
+                  <p className="mt-3 leading-relaxed text-ink-soft">{f.a}</p>
+                </details>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* REDES */}
+      <section className="py-24 md:py-28">
+        <div className="mx-auto max-w-7xl px-5 md:px-8">
+          <div className="grid items-center gap-12 lg:grid-cols-2">
+            <SectionHeading align="left" eyebrow="Comunidad AMARA" title={<>Síguenos e <span className="italic text-plum">inspírate</span></>}>
+              Rituales, consejos de bienestar, novedades y fechas especiales. Te esperamos en nuestras redes.
+            </SectionHeading>
+            <Reveal delay={120} className="flex flex-wrap gap-4 lg:justify-end">
+              {SOCIAL.map((s) => {
+                const Icon = SOCIAL_ICONS[s.id];
+                return (
+                  <a
+                    key={s.id}
+                    href={s.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center gap-4 rounded-full border border-sand-200 bg-white py-2.5 pl-2.5 pr-6 transition-all duration-500 hover:border-gold-400 hover:shadow-[0_20px_40px_-25px_rgba(82,26,52,0.5)]"
+                  >
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-wine-700 to-plum text-cream">
+                      <Icon className="h-5 w-5" />
+                    </span>
+                    <span>
+                      <span className="block text-xs uppercase tracking-[0.2em] text-ink-soft">{s.label}</span>
+                      <span className="font-display text-lg text-wine-800">{s.handle}</span>
+                    </span>
+                  </a>
+                );
+              })}
+            </Reveal>
+          </div>
+          <div className="mt-14 grid grid-cols-3 gap-3 md:grid-cols-6 md:gap-4">
+            {["masaje-aceites", "rostro", "ritual-velas", "limpieza-facial", "masaje-pareja", "ritual-toallas"].map((img, i) => (
+              <Reveal key={img} delay={i * 70} className="relative aspect-square overflow-hidden rounded-2xl">
+                <Image src={`/images/${img}.jpg`} alt="" fill sizes="(min-width: 768px) 16vw, 33vw" className="object-cover transition-transform duration-[1.4s] hover:scale-110" />
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CTA FINAL */}
+      <section className="px-5 md:px-8">
+        <Reveal className="bg-marble relative mx-auto max-w-6xl overflow-hidden rounded-[40px] px-6 py-20 text-center md:py-24">
+          <GoldVeins className="opacity-60" />
+          <GoldDust count={70} seed={53} />
+          <div className="relative">
+            <GemHeart className="mx-auto h-12 w-12 text-gold-500" strokeWidth={2} />
+            <h2 className="mx-auto mt-8 max-w-3xl text-4xl leading-tight md:text-6xl">
+              Mereces una pausa. <span className="italic text-plum">Regálatela hoy.</span>
+            </h2>
+            <p className="mx-auto mt-6 max-w-xl text-lg text-ink-soft">
+              Reserva en línea en menos de dos minutos. Tu cita llega a tu correo y a tu calendario al instante.
+            </p>
+            <div className="mt-10 flex flex-wrap justify-center gap-4">
+              <Link href="/reservar" className="btn btn-primary">
+                Reservar ahora <ArrowRight className="h-4 w-4" />
+              </Link>
+              <AskAlmaButton question="Hola Alma, ¿me ayudas a elegir mi experiencia?">Que Alma me asesore</AskAlmaButton>
+            </div>
+          </div>
+        </Reveal>
+      </section>
+    </>
+  );
+}

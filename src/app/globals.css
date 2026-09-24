@@ -1,0 +1,236 @@
+@import "tailwindcss";
+
+/*
+ * Identidad AMARA — tomada del catálogo 2026:
+ * vino/ciruela del logotipo, rosa empolvado, mármol rosado con vetas doradas y crema.
+ */
+@theme {
+  --color-wine-950: #2a0e1b;
+  --color-wine-900: #3d1427;
+  --color-wine-800: #521a34;
+  --color-wine-700: #6b2344;
+  --color-plum: #86305a;
+  --color-plum-soft: #a2587b;
+  --color-rose-50: #fdf6f4;
+  --color-rose-100: #f8e9e5;
+  --color-rose-200: #f1d6d0;
+  --color-rose-300: #e4b9b1;
+  --color-rose-400: #d49d95;
+  --color-sand-100: #f5eee8;
+  --color-sand-200: #ebdfd6;
+  --color-cream: #fbf7f3;
+  --color-gold-300: #e6cf9f;
+  --color-gold-400: #d4b37a;
+  --color-gold-500: #bf9656;
+  --color-gold-600: #9c7640;
+  --color-ink: #2e1620;
+  --color-ink-soft: #6e5560;
+
+  --font-display: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
+  --font-sans: var(--font-jost), "Jost", system-ui, sans-serif;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-shimmer: shimmer 6s linear infinite;
+  --animate-fade-up: fade-up 0.9s var(--ease-silk) both;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  @keyframes shimmer {
+    from { background-position: -200% 0; }
+    to { background-position: 200% 0; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-weight: 350;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-rose-300);
+  color: var(--color-wine-900);
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-wine-800);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-gold-500);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  /* Fondo de mármol rosado con vetas doradas, como en el catálogo. */
+  .bg-marble {
+    background-color: var(--color-rose-100);
+    background-image:
+      radial-gradient(60% 50% at 15% 20%, rgba(255, 255, 255, 0.85), transparent 70%),
+      radial-gradient(45% 40% at 85% 15%, rgba(228, 185, 177, 0.55), transparent 70%),
+      radial-gradient(50% 45% at 70% 80%, rgba(241, 214, 208, 0.9), transparent 70%),
+      radial-gradient(40% 35% at 20% 85%, rgba(212, 157, 149, 0.35), transparent 70%),
+      linear-gradient(135deg, #fbefec 0%, #f5dcd6 45%, #fbf1ee 100%);
+  }
+
+  .text-gold-gradient {
+    background: linear-gradient(100deg, #9c7640 0%, #d4b37a 30%, #f1dfb8 50%, #d4b37a 70%, #9c7640 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .eyebrow {
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--color-gold-600);
+  }
+
+  .gold-rule {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--color-gold-400), transparent);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 999px;
+    padding: 0.95rem 1.9rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    transition: all 0.5s var(--ease-silk);
+    text-align: center;
+    line-height: 1.35;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--color-wine-700), var(--color-plum));
+    color: var(--color-cream);
+    box-shadow: 0 10px 30px -12px rgba(107, 35, 68, 0.6);
+  }
+  .btn-primary:not(:disabled):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 40px -14px rgba(107, 35, 68, 0.7);
+  }
+  .btn-ghost {
+    border: 1px solid color-mix(in oklab, var(--color-wine-700) 35%, transparent);
+    color: var(--color-wine-800);
+    background: rgba(255, 255, 255, 0.35);
+    backdrop-filter: blur(6px);
+  }
+  .btn-ghost:not(:disabled):hover {
+    border-color: var(--color-gold-500);
+    color: var(--color-wine-900);
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .btn-light {
+    background: var(--color-cream);
+    color: var(--color-wine-800);
+  }
+  .btn-light:hover {
+    background: #fff;
+    transform: translateY(-2px);
+  }
+
+  .card-glass {
+    background: rgba(255, 255, 255, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 20px 60px -30px rgba(82, 26, 52, 0.35);
+    backdrop-filter: blur(14px);
+  }
+
+  .field {
+    width: 100%;
+    border-radius: 14px;
+    border: 1px solid var(--color-sand-200);
+    background: #fff;
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    color: var(--color-ink);
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .field::placeholder {
+    color: #b7a3aa;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-gold-400);
+    box-shadow: 0 0 0 4px rgba(212, 179, 122, 0.18);
+  }
+
+  /* Arco para fotografías, evoca los espacios del spa. */
+  .arch {
+    border-radius: 999px 999px 28px 28px;
+  }
+}
+
+/* Aparición suave al hacer scroll (ver components/Reveal). */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1.1s var(--ease-silk),
+    transform 1.1s var(--ease-silk);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal="shown"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}

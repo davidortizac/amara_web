@@ -1,0 +1,123 @@
+# AMARA Spa · Sitio web y reservas
+
+Sitio web de AMARA ("conecta tu interior"): catálogo de servicios, reservas en línea conectadas al calendario del propietario (Google Calendar o Microsoft 365), cotizador de paquetes y **Alma**, una asistente de IA para resolver dudas.
+
+## Qué incluye
+
+| Área | Detalle |
+| --- | --- |
+| **Sitio** | Inicio, catálogo `/servicios`, detalle de cada servicio (preparación, cuidados, contraindicaciones), equipo, preguntas frecuentes y redes sociales. |
+| **Reservas** `/reservar` | Flujo de 4 pasos: servicios (uno o un paquete de hasta 4), profesional (o "sin preferencia"), fecha y hora con disponibilidad real, y datos de contacto. La cotización en vivo se calcula con los precios de lista. |
+| **Agenda automática** | Cada reserva se crea como evento en el calendario del propietario, con el cliente como invitado: Google/Outlook le envían la invitación y las actualizaciones. |
+| **Mis reservas** `/mis-reservas` | Consultar, reprogramar o cancelar con código + correo, o con el enlace firmado que llega en la invitación. |
+| **Alma (IA)** | Chat que explica servicios, procesos, preparación, horarios y pagos, cotiza, consulta horarios reales, genera un enlace de reserva precargado y ayuda a consultar reservas. |
+
+## Reglas de agenda
+
+Configurables en [`src/content/business.ts`](src/content/business.ts) (`SCHEDULE`):
+
+- Lunes a viernes, primera sesión 8:00 a. m. y **última sesión a las 5:00 p. m.** (la sesión puede terminar después).
+- Horarios cada 30 min, pausa de 15 min entre citas, antelación mínima de 3 h y hasta 60 días en adelante.
+- Festivos de Colombia calculados automáticamente (Ley Emiliani), más fechas extra de cierre.
+- Una visita puede combinar hasta 4 servicios seguidos (máx. 4 h). Cada tramo se asigna a un profesional con la habilidad requerida; el masaje en pareja reserva **dos terapeutas** a la vez.
+- Cambios y cancelaciones en línea hasta 24 h antes.
+
+### Cómo se calcula la disponibilidad
+
+El calendario del propietario es la **única fuente de verdad**, así que no hay base de datos:
+
+- **Reservas AMARA**: guardan en propiedades privadas del evento qué profesional atiende cada tramo. Solo ocupan a esos profesionales.
+- **Cualquier otro evento del propietario** (reunión, vacaciones, cierre) **bloquea todo el spa** en ese horario. Si un evento no debe bloquear, márcalo como "Disponible/Libre".
+- Opcional: cada profesional puede tener su propio calendario (`calendarId` en [`professionals.ts`](src/content/professionals.ts)); sus eventos lo bloquean solo a él o ella.
+- Tras crear una reserva se vuelve a leer el día. Si otra reserva hecha segundos antes tomó el mismo espacio, la nueva se revierte y el cliente elige otro horario.
+
+## Puesta en marcha local
+
+```bash
+npm install
+cp .env.example .env.local   # completa BOOKING_SECRET (openssl rand -base64 32)
+npm run dev                  # http://localhost:3000
+npm test                     # pruebas de agenda, festivos y cotización
+```
+
+Con `CALENDAR_PROVIDER=mock` las reservas se guardan en `.data/mock-calendar.json`, así puedes probar todo sin credenciales. Sin `ANTHROPIC_API_KEY`, Alma responde con un mensaje que remite a WhatsApp.
+
+## Conectar Google Calendar
+
+1. En [Google Cloud Console](https://console.cloud.google.com/) crea un proyecto y habilita **Google Calendar API**.
+2. Configura la *pantalla de consentimiento OAuth* (tipo Externo) y **publícala en producción**. En modo "Prueba" el token vence a los 7 días.
+3. Crea credenciales **ID de cliente OAuth → Aplicación web** con URI de redirección `http://localhost:5173/callback`.
+4. Obtén el refresh token con la cuenta dueña del calendario:
+   ```bash
+   GOOGLE_CLIENT_ID=... GOOGLE_CLIENT_SECRET=... node scripts/google-oauth.mjs
+   ```
+5. Variables: `CALENDAR_PROVIDER=google`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` y, si no usas el calendario principal, `GOOGLE_CALENDAR_ID`.
+
+Permiso solicitado: `calendar.events` (ver y editar eventos).
+
+## Conectar Microsoft 365
+
+Se usa Microsoft Graph con credenciales de aplicación (no vencen como los tokens de usuario):
+
+1. En [Entra ID → Registros de aplicaciones](https://entra.microsoft.com/) registra una app nueva.
+2. En **Permisos de API → Microsoft Graph → Permisos de aplicación** agrega `Calendars.ReadWrite` y **concede consentimiento de administrador**.
+3. En **Certificados y secretos** crea un secreto de cliente.
+4. Recomendado: limita la app al buzón del propietario con una [Application Access Policy](https://learn.microsoft.com/graph/auth-limit-mailbox-access) o con RBAC para aplicaciones de Exchange.
+5. Variables: `CALENDAR_PROVIDER=microsoft`, `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_CALENDAR_USER` (correo del propietario) y, opcionalmente, `MS_CALENDAR_ID`.
+
+## Asistente de IA (Alma)
+
+Alma funciona con varios proveedores de IA. Se elige con `AI_PROVIDER`, sin cambiar código:
+
+| `AI_PROVIDER` | Servicio | Clave | Modelo por defecto |
+| --- | --- | --- | --- |
+| `google` | Gemini (Google AI Studio) | `GEMINI_API_KEY` | `gemini-flash-latest` |
+| `anthropic` | Claude | `ANTHROPIC_API_KEY` | `claude-opus-5` |
+| `openai` | OpenAI | `OPENAI_API_KEY` | `gpt-5.4-mini` |
+| `compatible` | Cualquier API compatible con OpenAI (OpenRouter, DeepSeek, Groq, Mistral, Ollama…) | `AI_API_KEY` + `AI_BASE_URL` | se indica en `AI_MODEL` |
+
+- `AI_MODEL` cambia el modelo de cualquier proveedor. Si `AI_PROVIDER` está vacío, se usa el primer proveedor que tenga clave. Sin ninguna clave, Alma responde con un mensaje que remite a WhatsApp.
+- **Lo común a todos:** personalidad, límites y conocimiento viven en [`src/lib/assistant/prompt.ts`](src/lib/assistant/prompt.ts). Las herramientas `cotizar`, `consultar_disponibilidad`, `crear_enlace_reserva` y `consultar_reserva` viven en [`src/lib/assistant/tools.ts`](src/lib/assistant/tools.ts). La información sale de los mismos archivos de contenido que la web.
+- **Adaptadores:** [`src/lib/assistant/providers/`](src/lib/assistant/providers/). Cada uno traduce las herramientas al formato de su proveedor y maneja streaming y bloqueos de contenido. Para agregar otro proveedor basta con implementar la interfaz `AssistantProvider` y registrarlo en `providers/index.ts`.
+- Alma **no confirma citas por sí sola**: entrega un enlace precargado y la persona confirma con sus datos.
+
+### Obtener la clave de Google AI (Gemini)
+
+1. Entra a [Google AI Studio](https://aistudio.google.com/apikey) con la cuenta del negocio y crea una API key.
+2. Configura `AI_PROVIDER=google` y `GEMINI_API_KEY=<tu clave>`.
+3. Para producción, activa la facturación en el proyecto de Google Cloud asociado. El nivel gratuito tiene límites bajos y Google puede usar esos datos para mejorar sus productos.
+
+## Despliegue (Vercel)
+
+1. Importa el repositorio en Vercel (framework: Next.js).
+2. Carga las variables de `.env.example` en *Settings → Environment Variables*, incluidas `NEXT_PUBLIC_SITE_URL` y `BOOKING_SECRET`.
+3. Despliega. En producción, sin `CALENDAR_PROVIDER`, el sitio usa el calendario de prueba y deja una advertencia en los logs.
+
+## Estructura
+
+```
+src/
+  content/        ← textos, precios, equipo, horarios, pagos y políticas (editar aquí)
+  lib/
+    scheduling.ts ← motor de disponibilidad (funciones puras, con pruebas)
+    bookings.ts   ← crear / consultar / reprogramar / cancelar
+    calendar/     ← conectores Google, Microsoft y mock
+    assistant/    ← prompt y herramientas de Alma
+    holidays.ts   ← festivos de Colombia
+    pricing.ts    ← cotizador
+  components/     ← UI (reserva, chat, tarjetas, íconos)
+  app/            ← páginas y rutas API
+tests/            ← pruebas (vitest)
+scripts/          ← utilidades (token OAuth de Google)
+```
+
+## Pendientes del propietario
+
+Todo está marcado con `TODO(propietario)` en el código:
+
+- [ ] Nombres, biografías y fotos reales del equipo (`src/content/professionals.ts`).
+- [ ] Dirección, WhatsApp, correo y usuarios reales de redes sociales (`src/content/business.ts`).
+- [ ] Confirmar medios de pago y si se exige abono en algún servicio (`PAYMENT`).
+- [ ] Revisar textos de preparación y contraindicaciones con el equipo de salud, sobre todo los de sueroterapia.
+- [ ] Reemplazar las fotos de `public/images/` (recortadas del catálogo en baja resolución) por los originales en alta calidad.
+- [ ] Opcional: activar descuentos por paquete (`PACKAGE_DISCOUNTS`).
