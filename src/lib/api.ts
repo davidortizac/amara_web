@@ -1,7 +1,7 @@
 import "server-only";
 import { BookingError } from "./bookings";
 import { CalendarError } from "./calendar";
-import { clientIp, rateLimit } from "./rate-limit";
+import { clientIp, rateLimit, type Bucket } from "./rate-limit";
 
 export function json(data: unknown, status = 200) {
   return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
@@ -18,8 +18,8 @@ export function errorResponse(err: unknown) {
 }
 
 /** Devuelve una respuesta 429 si se superó el límite, o null si puede continuar. */
-export function limited(req: Request, bucket: string, limit: number, windowMs = 60_000) {
-  return rateLimit(`${bucket}:${clientIp(req)}`, limit, windowMs)
+export async function limited(req: Request, bucket: Bucket) {
+  return (await rateLimit(bucket, clientIp(req)))
     ? null
     : json({ error: "Demasiadas solicitudes. Espera un momento e intenta de nuevo." }, 429);
 }

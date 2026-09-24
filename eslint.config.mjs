@@ -7,6 +7,10 @@ const eslintConfig = defineConfig([
   ...nextTs,
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Artefactos de Cloudflare / OpenNext y tipos generados.
+    ".open-next/**",
+    ".wrangler/**",
+    "cloudflare-env.d.ts",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

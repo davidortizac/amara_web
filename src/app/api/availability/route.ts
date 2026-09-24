@@ -11,7 +11,7 @@ type Body = {
 };
 
 export async function POST(req: Request) {
-  const blocked = limited(req, "availability", 60);
+  const blocked = await limited(req, "general");
   if (blocked) return blocked;
   try {
     const body = await readJson<Body>(req);

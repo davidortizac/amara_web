@@ -82,6 +82,10 @@ export function Footer() {
         <div className="relative border-t border-white/10">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-5 py-6 text-xs tracking-wide text-rose-100/55 md:flex-row md:px-8">
             <p>© {new Date().getFullYear()} AMARA Spa · Todos los derechos reservados</p>
+            <p className="flex gap-5">
+              <Link href="/privacidad" className="hover:text-gold-300">Política de datos</Link>
+              <Link href="/terminos" className="hover:text-gold-300">Términos</Link>
+            </p>
             <p className="font-display text-sm italic text-gold-300/80">conecta tu interior</p>
           </div>
         </div>

@@ -3,7 +3,7 @@ import { BUSINESS } from "@/content/business";
 import { GoogleCalendarProvider } from "./google";
 import { MicrosoftCalendarProvider } from "./microsoft";
 import { MockCalendarProvider } from "./mock";
-import type { CalendarProvider } from "./types";
+import { CalendarError, type CalendarProvider } from "./types";
 
 export * from "./types";
 
@@ -39,8 +39,11 @@ export function calendar(): CalendarProvider {
       calendarId: process.env.MS_CALENDAR_ID || undefined,
     });
   } else {
-    if (process.env.NODE_ENV === "production") {
-      console.warn("[calendar] CALENDAR_PROVIDER no configurado: usando calendario de prueba (mock).");
+    // En producción el calendario de prueba solo se permite de forma explícita
+    // (p. ej. para `npm run preview`), para que nadie reserve en una agenda inexistente.
+    if (process.env.NODE_ENV === "production" && process.env.ALLOW_MOCK_CALENDAR !== "true") {
+      console.error("[calendar] CALENDAR_PROVIDER no configurado en producción.");
+      throw new CalendarError("Agenda no configurada: define CALENDAR_PROVIDER (google o microsoft).");
     }
     instance = new MockCalendarProvider();
   }

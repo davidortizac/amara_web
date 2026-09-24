@@ -1,5 +1,5 @@
 import "server-only";
-import { FinishReason, GoogleGenAI, type Content, type FunctionCall, type Part } from "@google/genai";
+import { ApiError, FinishReason, GoogleGenAI, type Content, type FunctionCall, type Part } from "@google/genai";
 import { TOOL_DEFS } from "../tools";
 import { executeTools, MAX_TOOL_ROUNDS, REFUSAL_TEXT, type AssistantProvider, type RunArgs } from "./types";
 
@@ -16,45 +16,89 @@ const BLOCKED = new Set<FinishReason | undefined>([
   FinishReason.SPII,
 ]);
 
-/** Gemini (Google AI Studio) con streaming y llamadas a funciones. */
+/** Saturación o fallas temporales de Google (vale la pena reintentar). */
+function isTransient(err: unknown): boolean {
+  if (err instanceof ApiError) return [429, 500, 502, 503, 504].includes(err.status);
+  // Un corte a mitad del stream llega como JSON incompleto.
+  return err instanceof Error && /Incomplete JSON|fetch failed|network/i.test(err.message);
+}
+
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+type RoundResult = { parts: Part[]; calls: FunctionCall[]; finish?: FinishReason; promptBlocked: boolean };
+
+/** Gemini (Google AI Studio) con streaming, llamadas a funciones, reintentos y modelo de respaldo. */
 export class GoogleProvider implements AssistantProvider {
   readonly id = "google";
   private client = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY });
 
-  constructor(readonly model: string) {}
+  constructor(
+    readonly model: string,
+    /** Modelo alterno si el principal está saturado (AI_FALLBACK_MODEL). */
+    private readonly fallbackModel?: string,
+  ) {}
 
-  async run({ system, context, history, onText, onStatus }: RunArgs) {
+  /** Una vuelta de conversación con streaming. Emite texto a medida que llega. */
+  private async round(model: string, contents: Content[], systemInstruction: string, onText: (d: string) => void, emitted: { value: boolean }): Promise<RoundResult> {
+    const stream = await this.client.models.generateContentStream({
+      model,
+      contents,
+      config: { systemInstruction, tools: [{ functionDeclarations: FUNCTIONS }] },
+    });
+    // Se conservan las partes tal cual (incluidas las firmas de pensamiento),
+    // porque Gemini las necesita de vuelta junto a las respuestas de funciones.
+    const result: RoundResult = { parts: [], calls: [], promptBlocked: false };
+    for await (const chunk of stream) {
+      if (chunk.promptFeedback?.blockReason) result.promptBlocked = true;
+      const candidate = chunk.candidates?.[0];
+      result.finish = candidate?.finishReason ?? result.finish;
+      for (const part of candidate?.content?.parts ?? []) {
+        result.parts.push(part);
+        if (part.functionCall) result.calls.push(part.functionCall);
+        else if (part.text && !part.thought) {
+          emitted.value = true;
+          onText(part.text);
+        }
+      }
+    }
+    return result;
+  }
+
+  /** Reintenta ante saturación o cortes del stream y luego prueba el modelo de respaldo. */
+  private async roundWithRetry(contents: Content[], systemInstruction: string, args: RunArgs) {
+    const { onText, onStatus } = args;
+    const models = [this.model, ...(this.fallbackModel && this.fallbackModel !== this.model ? [this.fallbackModel] : [])];
+    let lastError: unknown;
+    for (const model of models) {
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const emitted = { value: false };
+        const mark = args.checkpoint();
+        try {
+          return await this.round(model, contents, systemInstruction, onText, emitted);
+        } catch (err) {
+          lastError = err;
+          if (!isTransient(err)) throw err;
+          // Si el corte llegó con texto a medias, se borra antes de reintentar.
+          if (emitted.value) args.rewind(mark);
+          console.warn(`[assistant:google] ${model} no disponible (intento ${attempt + 1}):`, err instanceof Error ? err.message.slice(0, 120) : err);
+          if (attempt === 0) onStatus("Un momento, por favor…");
+          await sleep(700 * 2 ** attempt);
+        }
+      }
+    }
+    throw lastError;
+  }
+
+  async run(args: RunArgs) {
+    const { system, context, history, onText, onStatus } = args;
     const contents: Content[] = history.map((m) => ({
       role: m.role === "assistant" ? "model" : "user",
       parts: [{ text: m.content }],
     }));
 
+    const systemInstruction = `${system}\n\n${context}`;
     for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
-      const stream = await this.client.models.generateContentStream({
-        model: this.model,
-        contents,
-        config: {
-          systemInstruction: `${system}\n\n${context}`,
-          tools: [{ functionDeclarations: FUNCTIONS }],
-        },
-      });
-
-      // Se conservan las partes tal cual (incluidas las firmas de pensamiento),
-      // porque Gemini las necesita de vuelta junto a las respuestas de funciones.
-      const parts: Part[] = [];
-      const calls: FunctionCall[] = [];
-      let finish: FinishReason | undefined;
-      let promptBlocked = false;
-      for await (const chunk of stream) {
-        if (chunk.promptFeedback?.blockReason) promptBlocked = true;
-        const candidate = chunk.candidates?.[0];
-        finish = candidate?.finishReason ?? finish;
-        for (const part of candidate?.content?.parts ?? []) {
-          parts.push(part);
-          if (part.functionCall) calls.push(part.functionCall);
-          else if (part.text && !part.thought) onText(part.text);
-        }
-      }
+      const { parts, calls, finish, promptBlocked } = await this.roundWithRetry(contents, systemInstruction, args);
 
       if (promptBlocked || BLOCKED.has(finish)) {
         onText(REFUSAL_TEXT);

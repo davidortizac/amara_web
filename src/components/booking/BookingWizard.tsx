@@ -13,11 +13,12 @@ import { formatDuration, formatLongDate, formatTime12, minutesToTime, timeToMinu
 import { askAlma } from "../AskAlma";
 import { ArrowLeft, ArrowRight, Check, Clock, Close, GemHeart, Plus, Sparkle, User, Users, WhatsApp } from "../icons";
 import { BookingConfirmation } from "./BookingConfirmation";
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "../Turnstile";
 import { DateTimePicker } from "./DateTimePicker";
 
 const STEPS = ["Experiencia", "Profesional", "Fecha y hora", "Tus datos"] as const;
 
-type Contact = { name: string; email: string; phone: string; notes: string; accept: boolean; website: string };
+type Contact = { name: string; email: string; phone: string; notes: string; accept: boolean; healthConsent: boolean; website: string };
 
 type Initial = { step: number; selected: string[]; prefs: Record<string, string>; date: string | null; time: string | null };
 
@@ -49,7 +50,9 @@ export function BookingWizard() {
   const [prefs, setPrefs] = useState<Record<string, string>>(initial.prefs);
   const [date, setDate] = useState<string | null>(initial.date);
   const [time, setTime] = useState<string | null>(initial.time);
-  const [contact, setContact] = useState<Contact>({ name: "", email: "", phone: "", notes: "", accept: false, website: "" });
+  const [contact, setContact] = useState<Contact>({ name: "", email: "", phone: "", notes: "", accept: false, healthConsent: false, website: "" });
+  const [captcha, setCaptcha] = useState<string | null>(null);
+  const captchaRef = useRef<TurnstileHandle>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -108,7 +111,7 @@ export function BookingWizard() {
     selected.length > 0 && !tooLong,
     true,
     !!date && !!time,
-    contact.name.trim().length >= 3 && /\S+@\S+\.\S+/.test(contact.email) && contact.phone.replace(/\D/g, "").length >= 7 && contact.accept,
+    contact.name.trim().length >= 3 && /\S+@\S+\.\S+/.test(contact.email) && contact.phone.replace(/\D/g, "").length >= 7 && contact.accept && (!TURNSTILE_SITE_KEY || !!captcha),
   ][step];
 
   async function submit() {
@@ -119,7 +122,8 @@ export function BookingWizard() {
       const res = await fetch("/api/bookings", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items, date, time, ...contact }),
+        // Las notas pueden contener datos de salud: solo se envían con autorización expresa.
+        body: JSON.stringify({ items, date, time, ...contact, notes: contact.healthConsent ? contact.notes : "", turnstile: captcha }),
       });
       const data = (await res.json()) as { booking?: BookingView; error?: string };
       if (!res.ok || !data.booking) {
@@ -134,6 +138,7 @@ export function BookingWizard() {
       requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: "smooth" }));
     } catch (e) {
       setError((e as Error).message);
+      captchaRef.current?.reset();
     } finally {
       setSubmitting(false);
     }
@@ -376,14 +381,32 @@ export function BookingWizard() {
                     placeholder="Alergias, lesiones, embarazo, una celebración especial…"
                   />
                 </label>
+                {contact.notes.trim() && (
+                  <label className="-mt-2 flex items-start gap-3 rounded-2xl bg-rose-50 px-4 py-3 text-sm text-ink-soft sm:col-span-2">
+                    <input type="checkbox" className="mt-1 h-4 w-4 accent-[var(--color-plum)]" checked={contact.healthConsent} onChange={(e) => setContact({ ...contact, healthConsent: e.target.checked })} />
+                    <span>
+                      Autorizo de forma expresa el tratamiento de la información de salud que incluyo en esta nota (dato sensible), solo para
+                      adaptar mi servicio. Es opcional: si no la autorizas, la nota no se guardará.
+                    </span>
+                  </label>
+                )}
                 {/* Campo trampa para bots */}
                 <input type="text" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" value={contact.website} onChange={(e) => setContact({ ...contact, website: e.target.value })} />
                 <label className="flex items-start gap-3 text-sm text-ink-soft sm:col-span-2">
                   <input type="checkbox" className="mt-1 h-4 w-4 accent-[var(--color-plum)]" checked={contact.accept} onChange={(e) => setContact({ ...contact, accept: e.target.checked })} />
                   <span>
-                    Acepto la política de cancelación y el tratamiento de mis datos para gestionar la reserva. {POLICIES.cancellation}
+                    Acepto la{" "}
+                    <Link href="/privacidad" target="_blank" className="text-plum underline decoration-gold-400 underline-offset-2">
+                      política de tratamiento de datos
+                    </Link>{" "}
+                    y los{" "}
+                    <Link href="/terminos" target="_blank" className="text-plum underline decoration-gold-400 underline-offset-2">
+                      términos del servicio
+                    </Link>
+                    . {POLICIES.cancellation}
                   </span>
                 </label>
+                <Turnstile ref={captchaRef} action="reserva" onToken={setCaptcha} className="sm:col-span-2" />
                 {error && <p className="rounded-2xl bg-rose-100 px-5 py-4 text-sm text-wine-800 sm:col-span-2">{error}</p>}
                 <button type="submit" disabled={!canContinue || submitting} className="btn btn-primary sm:col-span-2">
                   {submitting ? "Reservando tu espacio…" : "Confirmar mi reserva"}

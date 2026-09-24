@@ -87,11 +87,72 @@ Alma funciona con varios proveedores de IA. Se elige con `AI_PROVIDER`, sin camb
 2. Configura `AI_PROVIDER=google` y `GEMINI_API_KEY=<tu clave>`.
 3. Para producción, activa la facturación en el proyecto de Google Cloud asociado. El nivel gratuito tiene límites bajos y Google puede usar esos datos para mejorar sus productos.
 
-## Despliegue (Vercel)
+## Despliegue en Cloudflare Workers
 
-1. Importa el repositorio en Vercel (framework: Next.js).
-2. Carga las variables de `.env.example` en *Settings → Environment Variables*, incluidas `NEXT_PUBLIC_SITE_URL` y `BOOKING_SECRET`.
-3. Despliega. En producción, sin `CALENDAR_PROVIDER`, el sitio usa el calendario de prueba y deja una advertencia en los logs.
+Se usa [OpenNext para Cloudflare](https://opennext.js.org/cloudflare). Las páginas estáticas e imágenes se sirven desde los *assets* de Workers (gratis e ilimitados) y las rutas dinámicas (reservas, chat) corren en el Worker. **Plan recomendado: Workers Paid (US$5/mes).** El plan gratuito limita a 10 ms de CPU por solicitud, insuficiente para Next.js.
+
+### Probar localmente en el runtime de Workers
+
+```bash
+cp .env.local .dev.vars          # variables para wrangler (excluido de git)
+npm run preview                  # compila con OpenNext y abre http://localhost:8787
+```
+
+Para esta prueba con el calendario de prueba, agrega `ALLOW_MOCK_CALENDAR=true`. En producción el mock está bloqueado a propósito.
+
+### Primer despliegue
+
+1. **Cuenta y plan.** Crea la cuenta en Cloudflare y activa *Workers Paid* en *Workers & Pages → Plans*.
+2. **Dominio.** Cómpralo en *Cloudflare Registrar* o agrega tu dominio actual y cambia los *nameservers* a los de Cloudflare.
+3. **Turnstile.** En *Turnstile → Add widget* registra el dominio (y `localhost` para pruebas). Obtienes una *site key* (pública) y una *secret key*.
+4. **Conectar GitHub (despliegue automático).** En *Workers & Pages → Create → Import a repository* elige `davidortizac/amara_web`:
+   - Build command: `npx opennextjs-cloudflare build`
+   - Deploy command: `npx opennextjs-cloudflare deploy`
+   - *Build variables*: `NEXT_PUBLIC_SITE_URL` (p. ej. `https://www.amaraspa.co`) y `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Se incrustan al compilar.
+
+   Cada `git push` a `main` desplegará una nueva versión. Alternativa manual: `npx wrangler login` y luego `npm run deploy`.
+5. **Secretos de runtime.** En el Worker `amara-web` → *Settings → Variables and Secrets*, agrégalos como tipo **Secret**: los secretos se conservan entre despliegues, las variables de texto creadas en el panel no.
+
+   | Secreto | Valor |
+   | --- | --- |
+   | `BOOKING_SECRET` | `openssl rand -base64 32` |
+   | `TURNSTILE_SECRET_KEY` | secret key de Turnstile |
+   | `CALENDAR_PROVIDER` | `google` o `microsoft` |
+   | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` (y `GOOGLE_CALENDAR_ID` si aplica) | ver "Conectar Google Calendar" |
+   | o `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET`, `MS_CALENDAR_USER` | ver "Conectar Microsoft 365" |
+   | `AI_PROVIDER`, `GEMINI_API_KEY`, `AI_MODEL`, `AI_FALLBACK_MODEL` | asistente |
+
+   Desde la terminal también funciona `npx wrangler secret put NOMBRE`.
+6. **Dominio del Worker.** En *Settings → Domains & Routes → Add → Custom domain* agrega `amaraspa.co` y `www.amaraspa.co`. Cloudflare emite el certificado HTTPS automáticamente.
+7. **Endurecer la zona** (gratis, en el panel del dominio):
+   - *SSL/TLS → Edge Certificates*: activar **Always Use HTTPS**.
+   - *Security → Bots*: activar **Bot Fight Mode**.
+   - *Security → WAF*: dejar activas las reglas administradas gratuitas.
+8. **Verificar:** abrir el sitio, hacer una reserva real y confirmar que llega al calendario, y probar el chat.
+
+### Seguridad incluida
+
+| Capa | Dónde |
+| --- | --- |
+| HTTPS, DDoS y WAF | Cloudflare (zona) |
+| Límite de solicitudes por IP (reservas 3/min, consultas 6/min, chat 15/min, disponibilidad 60/min) | `ratelimits` en [`wrangler.jsonc`](wrangler.jsonc) + [`src/lib/rate-limit.ts`](src/lib/rate-limit.ts) |
+| Anti-bots en reservas y chat (el chat entrega un pase de 2 h tras la primera verificación) | Turnstile, [`src/lib/turnstile.ts`](src/lib/turnstile.ts) |
+| CSP, HSTS, anti-clickjacking, nosniff, Referrer y Permissions-Policy | [`next.config.ts`](next.config.ts) |
+| Enlaces de gestión firmados (HMAC) y códigos de reserva aleatorios | [`src/lib/signing.ts`](src/lib/signing.ts) |
+| Campo trampa anti-bots y validación de datos en el servidor | [`src/lib/bookings.ts`](src/lib/bookings.ts) |
+| Datos de salud solo con autorización expresa (Ley 1581) | formulario de reserva + servidor |
+| Calendario de prueba bloqueado en producción | [`src/lib/calendar/index.ts`](src/lib/calendar/index.ts) |
+
+### Costos estimados
+
+| Concepto | Costo |
+| --- | --- |
+| Cloudflare Workers Paid | US$5/mes (incluye 10 millones de solicitudes; assets gratis) |
+| Turnstile, DDoS, WAF básico, certificados | Gratis |
+| Dominio | ~US$10–40/año según extensión |
+| Gemini API (nivel pago) | Por uso; pocos dólares al mes con el tráfico de un spa |
+
+**Gemini en producción:** activa la facturación del proyecto en [Google AI Studio](https://aistudio.google.com/). En el nivel gratuito Google usa las conversaciones para mejorar sus productos y da la prioridad más baja en horas de alta demanda (errores 503). Configura además un **presupuesto con alertas** en *Google Cloud → Billing → Budgets & alerts*. Si el modelo principal está saturado, Alma reintenta automáticamente y luego usa `AI_FALLBACK_MODEL`.
 
 ## Estructura
 
@@ -106,8 +167,10 @@ src/
     holidays.ts   ← festivos de Colombia
     pricing.ts    ← cotizador
   components/     ← UI (reserva, chat, tarjetas, íconos)
-  app/            ← páginas y rutas API
+  app/            ← páginas y rutas API (incluye /privacidad y /terminos)
 tests/            ← pruebas (vitest)
+wrangler.jsonc    ← configuración del Worker de Cloudflare (límites de solicitudes)
+open-next.config.ts
 scripts/          ← utilidades (token OAuth de Google)
 ```
 
@@ -120,4 +183,5 @@ Todo está marcado con `TODO(propietario)` en el código:
 - [ ] Confirmar medios de pago y si se exige abono en algún servicio (`PAYMENT`).
 - [ ] Revisar textos de preparación y contraindicaciones con el equipo de salud, sobre todo los de sueroterapia.
 - [ ] Reemplazar las fotos de `public/images/` (recortadas del catálogo en baja resolución) por los originales en alta calidad.
+- [ ] Razón social y NIT en `LEGAL` (`business.ts`), y revisión de `/privacidad` y `/terminos` por un asesor legal.
 - [ ] Opcional: activar descuentos por paquete (`PACKAGE_DISCOUNTS`).

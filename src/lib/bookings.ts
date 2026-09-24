@@ -1,10 +1,11 @@
 import "server-only";
-import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
+import { randomInt } from "node:crypto";
 import { BUSINESS, POLICIES, SCHEDULE } from "@/content/business";
 import { getProfessional, PROFESSIONALS } from "@/content/professionals";
 import { getService } from "@/content/services";
 import { calendar, type BookingMeta, type CalendarEvent } from "./calendar";
 import { quote, formatCOP, type Quote } from "./pricing";
+import { safeEqual, sign } from "./signing";
 import {
   daySlots,
   rangeSlots,
@@ -171,15 +172,8 @@ export function formatCode(code: string): string {
   return `${code.slice(0, 4)}-${code.slice(4)}`;
 }
 
-function secret(): string {
-  const s = process.env.BOOKING_SECRET;
-  if (s) return s;
-  if (process.env.NODE_ENV === "production") throw new Error("Falta la variable de entorno BOOKING_SECRET");
-  return "amara-dev-secret";
-}
-
 export function manageToken(code: string): string {
-  return createHmac("sha256", secret()).update(`manage:${code}`).digest("base64url").slice(0, 24);
+  return sign(`manage:${code}`);
 }
 
 export function manageUrl(origin: string, code: string): string {
@@ -187,12 +181,6 @@ export function manageUrl(origin: string, code: string): string {
 }
 
 export type BookingAuth = { email?: string; token?: string };
-
-function safeEqual(a: string, b: string) {
-  const ab = Buffer.from(a);
-  const bb = Buffer.from(b);
-  return ab.length === bb.length && timingSafeEqual(ab, bb);
-}
 
 async function findAuthorized(rawCode: string, auth: BookingAuth) {
   const code = normalizeCode(rawCode);
@@ -333,15 +321,18 @@ export type CreateBookingInput = {
   email: string;
   phone: string;
   notes?: string;
+  /** Autorización expresa para tratar datos de salud incluidos en las notas (Ley 1581). */
+  healthConsent?: boolean;
 };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-function validateContact(input: { name: string; email: string; phone: string; notes?: string }) {
+function validateContact(input: { name: string; email: string; phone: string; notes?: string; healthConsent?: boolean }) {
   const name = String(input.name ?? "").trim().replace(/\s+/g, " ");
   const email = String(input.email ?? "").trim().toLowerCase();
   const phone = String(input.phone ?? "").trim();
-  const notes = String(input.notes ?? "").trim().replace(/\s+/g, " ").slice(0, 200);
+  // Sin autorización expresa, las notas (posibles datos de salud) no se guardan.
+  const notes = input.healthConsent === true ? String(input.notes ?? "").trim().replace(/\s+/g, " ").slice(0, 200) : "";
   if (name.length < 3 || name.length > 80) throw new BookingError("Escribe tu nombre completo.");
   if (!EMAIL_RE.test(email) || email.length > 120) throw new BookingError("Escribe un correo válido.");
   const digits = phone.replace(/\D/g, "");

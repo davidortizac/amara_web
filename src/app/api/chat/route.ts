@@ -1,5 +1,7 @@
 import { BUSINESS } from "@/content/business";
 import { limited } from "@/lib/api";
+import { clientIp } from "@/lib/rate-limit";
+import { hasValidChatPass, issueChatPass, turnstileEnabled, verifyTurnstile } from "@/lib/turnstile";
 import { dateContext, systemPrompt } from "@/lib/assistant/prompt";
 import { assistantProvider, type ChatTurn } from "@/lib/assistant/providers";
 import { formatTime12, localDate, localTime } from "@/lib/time";
@@ -10,6 +12,7 @@ export const maxDuration = 60;
 type StreamEvent =
   | { type: "text"; delta: string }
   | { type: "status"; message: string }
+  | { type: "rewind"; to: number }
   | { type: "done" }
   | { type: "error"; message: string };
 
@@ -31,10 +34,10 @@ function sanitize(raw: unknown): ChatTurn[] | null {
 }
 
 export async function POST(req: Request) {
-  const blocked = limited(req, "chat", 20);
+  const blocked = await limited(req, "chat");
   if (blocked) return blocked;
 
-  let body: { messages?: unknown };
+  let body: { messages?: unknown; turnstile?: string };
   try {
     body = await req.json();
   } catch {
@@ -42,6 +45,15 @@ export async function POST(req: Request) {
   }
   const history = sanitize(body.messages);
   if (!history) return Response.json({ error: "Conversación inválida." }, { status: 400 });
+
+  // Anti-bots: una verificación de Turnstile entrega un pase de 2 horas para el chat.
+  let setCookie: string | undefined;
+  if (turnstileEnabled() && !hasValidChatPass(req)) {
+    if (!(await verifyTurnstile(body.turnstile, clientIp(req)))) {
+      return Response.json({ error: "Verificación requerida.", code: "captcha" }, { status: 403 });
+    }
+    setCookie = issueChatPass();
+  }
 
   const encoder = new TextEncoder();
   const stream = new ReadableStream<Uint8Array>({
@@ -58,12 +70,21 @@ export async function POST(req: Request) {
 
       const now = new Date();
       const weekday = new Intl.DateTimeFormat("es-CO", { weekday: "long", timeZone: BUSINESS.timezone }).format(now);
+      let emitted = 0;
       try {
         await provider.run({
           system: systemPrompt(),
           context: dateContext(localDate(now), weekday, formatTime12(localTime(now))),
           history,
-          onText: (delta) => send({ type: "text", delta }),
+          onText: (delta) => {
+            emitted += delta.length;
+            send({ type: "text", delta });
+          },
+          checkpoint: () => emitted,
+          rewind: (to) => {
+            emitted = to;
+            send({ type: "rewind", to });
+          },
           onStatus: (message) => send({ type: "status", message }),
         });
         send({ type: "done" });
@@ -81,6 +102,7 @@ export async function POST(req: Request) {
       "Content-Type": "application/x-ndjson; charset=utf-8",
       "Cache-Control": "no-store",
       "X-Accel-Buffering": "no",
+      ...(setCookie ? { "Set-Cookie": setCookie } : {}),
     },
   });
 }

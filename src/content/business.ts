@@ -126,3 +126,14 @@ export function whatsappLink(text?: string) {
   const base = `https://wa.me/${BUSINESS.whatsapp}`;
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
+
+/**
+ * Datos del responsable del tratamiento de datos (Ley 1581 de 2012).
+ * TODO(propietario): completar y hacer revisar las páginas /privacidad y /terminos por un asesor legal.
+ */
+export const LEGAL = {
+  companyName: "Razón social por definir",
+  taxId: "NIT por definir",
+  privacyEmail: BUSINESS.email,
+  lastUpdated: "23 de septiembre de 2026",
+} as const;

@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { SOCIAL } from "@/content/business";
 import { ArrowUp, Close, GemHeart, SOCIAL_ICONS, Sparkle } from "../icons";
 import { RichText } from "./RichText";
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "../Turnstile";
 
 type Msg = { role: "user" | "assistant"; content: string };
 
@@ -35,7 +36,31 @@ export function ChatWidget() {
 
   // La conversación vive solo en memoria: se conserva al navegar entre páginas
   // (el widget está en el layout) y se reinicia al refrescar o abrir una sesión nueva.
-  const openChat = useCallback(() => setOpen(true), []);
+  const [hasOpened, setHasOpened] = useState(false);
+  const openChat = useCallback(() => {
+    setOpen(true);
+    setHasOpened(true);
+  }, []);
+
+  // Anti-bots: el primer mensaje lleva un token de Turnstile y el servidor
+  // responde con un pase de 2 horas; los siguientes mensajes ya no lo necesitan.
+  const captchaRef = useRef<TurnstileHandle>(null);
+  const tokenRef = useRef<string | null>(null);
+  const passedRef = useRef(false);
+  const waiters = useRef<((t: string | null) => void)[]>([]);
+  const onToken = useCallback((t: string | null) => {
+    tokenRef.current = t;
+    if (t) waiters.current.splice(0).forEach((resolve) => resolve(t));
+  }, []);
+  const getToken = useCallback((): Promise<string | null> => {
+    if (!TURNSTILE_SITE_KEY || passedRef.current) return Promise.resolve(null);
+    if (tokenRef.current) return Promise.resolve(tokenRef.current);
+    setStatus("Verificando la conexión…");
+    return new Promise((resolve) => {
+      waiters.current.push(resolve);
+      setTimeout(() => resolve(null), 20_000);
+    });
+  }, []);
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
@@ -62,16 +87,26 @@ export function ChatWidget() {
         setMessages((m) => [...m.slice(0, -1), { role: "assistant", content: value }]);
 
       try {
+        const turnstile = await getToken();
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history.filter((m) => m.content) }),
+          body: JSON.stringify({ messages: history.filter((m) => m.content), turnstile }),
           signal: controller.signal,
         });
+        if (turnstile) {
+          tokenRef.current = null;
+          captchaRef.current?.reset();
+        }
         if (!res.ok || !res.body) {
-          const err = (await res.json().catch(() => null)) as { error?: string } | null;
+          const err = (await res.json().catch(() => null)) as { error?: string; code?: string } | null;
+          if (err?.code === "captcha") {
+            passedRef.current = false;
+            throw new Error("Necesitamos confirmar que eres una persona. Envía tu mensaje de nuevo, por favor.");
+          }
           throw new Error(err?.error ?? "No pude responder en este momento.");
         }
+        passedRef.current = true;
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let buffer = "";
@@ -83,10 +118,14 @@ export function ChatWidget() {
           buffer = lines.pop() ?? "";
           for (const line of lines) {
             if (!line.trim()) continue;
-            const ev = JSON.parse(line) as { type: string; delta?: string; message?: string };
+            const ev = JSON.parse(line) as { type: string; delta?: string; message?: string; to?: number };
             if (ev.type === "text" && ev.delta) {
               answer += ev.delta;
               setStatus(null);
+              update(answer.replace(/^\s+/, ""));
+            } else if (ev.type === "rewind" && typeof ev.to === "number") {
+              // El servidor reintenta tras un corte: se descarta el texto a medias.
+              answer = answer.slice(0, ev.to);
               update(answer.replace(/^\s+/, ""));
             } else if (ev.type === "status" && ev.message) {
               setStatus(ev.message);
@@ -109,7 +148,7 @@ export function ChatWidget() {
         abortRef.current = null;
       }
     },
-    [busy, messages],
+    [busy, messages, getToken],
   );
 
   // Otras partes del sitio pueden abrir el chat con una pregunta: askAlma("...").
@@ -217,6 +256,7 @@ export function ChatWidget() {
           )}
         </div>
 
+        {hasOpened && <Turnstile ref={captchaRef} invisible action="chat" onToken={onToken} className="flex justify-center bg-rose-50 empty:hidden" />}
         <form
           className="border-t border-sand-200 bg-white/80 p-3"
           onSubmit={(e) => {
@@ -252,7 +292,10 @@ export function ChatWidget() {
           </div>
           <div className="mt-2 flex items-center justify-between px-1 text-[0.68rem] text-ink-soft">
             <span className="inline-flex items-center gap-1">
-              <Sparkle className="h-3 w-3 text-gold-500" /> Asistente con IA · puede cometer errores
+              <Sparkle className="h-3 w-3 text-gold-500" /> Asistente con IA · puede cometer errores ·{" "}
+              <a href="/privacidad" target="_blank" className="underline decoration-gold-400 underline-offset-2">
+                Privacidad
+              </a>
             </span>
             <span className="flex gap-2">
               {SOCIAL.map((s) => {

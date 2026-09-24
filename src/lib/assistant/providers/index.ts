@@ -13,7 +13,8 @@ export type { AssistantProvider, ChatTurn } from "./types";
  *   openai     → OpenAI (OPENAI_API_KEY)
  *   compatible → cualquier API compatible con OpenAI (AI_BASE_URL + AI_API_KEY)
  * Si AI_PROVIDER no está definido, se usa el primero que tenga clave configurada.
- * AI_MODEL permite cambiar el modelo sin tocar código.
+ * AI_MODEL permite cambiar el modelo sin tocar código. AI_FALLBACK_MODEL (Gemini) se usa
+ * si el modelo principal está saturado; por defecto gemini-flash-latest.
  */
 const DEFAULT_MODELS: Record<string, string> = {
   google: "gemini-flash-latest",
@@ -42,7 +43,10 @@ export function assistantProvider(): AssistantProvider | null {
   switch (id) {
     case "google":
     case "gemini":
-      cached = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY ? new GoogleProvider(model || DEFAULT_MODELS.google) : null;
+      cached =
+        process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY
+          ? new GoogleProvider(model || DEFAULT_MODELS.google, process.env.AI_FALLBACK_MODEL?.trim() || DEFAULT_MODELS.google)
+          : null;
       break;
     case "anthropic":
     case "claude":

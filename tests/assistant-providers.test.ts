@@ -29,6 +29,8 @@ async function runProvider(provider: { run: GoogleProvider["run"] }) {
     history: [{ role: "user", content: "¿Cuánto cuesta masaje y facial?" }],
     onText: (d) => (text += d),
     onStatus: (s) => statuses.push(s),
+    checkpoint: () => text.length,
+    rewind: (to) => (text = text.slice(0, to)),
   });
   return { text: text.trim(), statuses };
 }
@@ -69,6 +71,27 @@ describe("adaptador Gemini", () => {
     const fr = toolTurn.parts[0].functionResponse as { name: string; response: { output: string } };
     expect(fr.name).toBe("cotizar");
     expect(JSON.parse(fr.response.output).duracion_total_min).toBe(180);
+  });
+
+  it("reintenta cuando Google está saturado (503) sin duplicar texto", async () => {
+    stubFetch([
+      new Response(JSON.stringify({ error: { code: 503, message: "high demand", status: "UNAVAILABLE" } }), { status: 503 }),
+      sse([{ candidates: [{ content: { role: "model", parts: [{ text: "¡Hola! Con gusto te ayudo." }] }, finishReason: "STOP" }] }]),
+    ]);
+    const { text, statuses } = await runProvider(new GoogleProvider("gemini-flash-latest"));
+    expect(text).toBe("¡Hola! Con gusto te ayudo.");
+    expect(statuses).toContain("Un momento, por favor…");
+    expect(bodies).toHaveLength(2);
+  });
+
+  it("si el stream se corta a mitad de respuesta, borra el texto parcial y reintenta", async () => {
+    const cut = new Response('data: {"candidates":[{"content":{"role":"model","parts":[{"text":"Texto a me"}]}}]}\n\ndata: {"cand', {
+      status: 200,
+      headers: { "Content-Type": "text/event-stream" },
+    });
+    stubFetch([cut, sse([{ candidates: [{ content: { role: "model", parts: [{ text: "Respuesta completa." }] }, finishReason: "STOP" }] }])]);
+    const { text } = await runProvider(new GoogleProvider("gemini-flash-latest"));
+    expect(text).toBe("Respuesta completa.");
   });
 
   it("responde con cortesía si Gemini bloquea el contenido", async () => {

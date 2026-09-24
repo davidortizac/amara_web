@@ -12,6 +12,10 @@ export type RunArgs = {
   history: ChatTurn[];
   onText: (delta: string) => void;
   onStatus: (message: string) => void;
+  /** Cantidad de texto emitido hasta ahora (para poder deshacer un intento fallido). */
+  checkpoint: () => number;
+  /** Descarta el texto emitido después de `to` (el chat lo borra antes del reintento). */
+  rewind: (to: number) => void;
 };
 
 /** Contrato que cumple cada proveedor de IA (Google, Anthropic, OpenAI…). */
