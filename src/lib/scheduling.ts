@@ -158,7 +158,9 @@ export function daySlots(
   const closed = closedReason(date, now, rules);
   if (closed || items.length === 0) return { date, closed, slots: [] };
 
-  const earliest = addMinutes(now, rules.minNoticeHours * 60);
+  // Algunos servicios (p. ej. en pareja) piden más antelación que la regla general.
+  const noticeHours = Math.max(rules.minNoticeHours, ...items.map((i) => i.service.minNoticeHours ?? 0));
+  const earliest = addMinutes(now, noticeHours * 60);
   const duration = visitDuration(items);
   const slots: Slot[] = [];
 

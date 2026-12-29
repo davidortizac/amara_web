@@ -19,7 +19,8 @@ Configurables en [`src/content/business.ts`](src/content/business.ts) (`SCHEDULE
 - Lunes a viernes, primera sesión 8:00 a. m. y **última sesión a las 5:00 p. m.** (la sesión puede terminar después).
 - Horarios cada 30 min, pausa de 15 min entre citas, antelación mínima de 3 h y hasta 60 días en adelante.
 - Festivos de Colombia calculados automáticamente (Ley Emiliani), más fechas extra de cierre.
-- Una visita puede combinar hasta 4 servicios seguidos (máx. 4 h). Cada tramo se asigna a un profesional con la habilidad requerida; el masaje en pareja reserva **dos terapeutas** a la vez.
+- Los rituales en pareja exigen 24 h de antelación (`minNoticeHours` en [`services.ts`](src/content/services.ts)).
+- Una visita puede combinar hasta 4 servicios seguidos (máx. 4 h). Cada tramo se asigna a un profesional con la habilidad requerida; los rituales en pareja reservan **dos terapeutas** a la vez.
 - Cambios y cancelaciones en línea hasta 24 h antes.
 
 ### Cómo se calcula la disponibilidad
@@ -30,6 +31,12 @@ El calendario del propietario es la **única fuente de verdad**, así que no hay
 - **Cualquier otro evento del propietario** (reunión, vacaciones, cierre) **bloquea todo el spa** en ese horario. Si un evento no debe bloquear, márcalo como "Disponible/Libre".
 - Opcional: cada profesional puede tener su propio calendario (`calendarId` en [`professionals.ts`](src/content/professionals.ts)); sus eventos lo bloquean solo a él o ella.
 - Tras crear una reserva se vuelve a leer el día. Si otra reserva hecha segundos antes tomó el mismo espacio, la nueva se revierte y el cliente elige otro horario.
+
+## Catálogo, planes y procesos
+
+- **Servicios:** [`src/content/services.ts`](src/content/services.ts). Cinco secciones: Facial, Aromaterapia, Relajantes, Parejas y Corporal.
+- **Planes de varias sesiones:** [`src/content/plans.ts`](src/content/plans.ts). Se muestran en `/servicios#planes` y en cada servicio, y se venden por WhatsApp. La web no controla sesiones usadas, cuotas ni vigencia.
+- **Documentación de procesos:** [`docs/procesos.md`](docs/procesos.md). Se genera desde el contenido; tras cambiarlo ejecuta `npm run docs:procesos`.
 
 ## Puesta en marcha local
 
@@ -108,9 +115,9 @@ Para esta prueba con el calendario de prueba, agrega `ALLOW_MOCK_CALENDAR=true`.
 4. **Conectar GitHub (despliegue automático).** En *Workers & Pages → Create → Import a repository* elige `davidortizac/amara_web`:
    - Build command: `npx opennextjs-cloudflare build`
    - Deploy command: `npx opennextjs-cloudflare deploy`
-   - *Build variables*: `NEXT_PUBLIC_SITE_URL` (p. ej. `https://www.amaraspa.co`) y `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Se incrustan al compilar.
+   - *Build variables*: `NEXT_PUBLIC_SITE_URL` (p. ej. `https://amaraspa.com.co`) y `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Se incrustan al compilar.
 
-   Cada `git push` a `main` desplegará una nueva versión. Alternativa manual: `npx wrangler login` y luego `npm run deploy`.
+   Cada `git push` a `main` desplegará una nueva versión. Alternativa manual: `npx wrangler login` y luego `npm run deploy`, **desde una copia limpia sin `.env.local` ni `.dev.vars`**: OpenNext incrusta esas variables en el Worker, incluidas las claves y el calendario de prueba.
 5. **Secretos de runtime.** En el Worker `amara-web` → *Settings → Variables and Secrets*, agrégalos como tipo **Secret**: los secretos se conservan entre despliegues, las variables de texto creadas en el panel no.
 
    | Secreto | Valor |
@@ -123,7 +130,7 @@ Para esta prueba con el calendario de prueba, agrega `ALLOW_MOCK_CALENDAR=true`.
    | `AI_PROVIDER`, `GEMINI_API_KEY`, `AI_MODEL`, `AI_FALLBACK_MODEL` | asistente |
 
    Desde la terminal también funciona `npx wrangler secret put NOMBRE`.
-6. **Dominio del Worker.** En *Settings → Domains & Routes → Add → Custom domain* agrega `amaraspa.co` y `www.amaraspa.co`. Cloudflare emite el certificado HTTPS automáticamente.
+6. **Dominio del Worker.** `amaraspa.com.co` y `www.amaraspa.com.co` están en `routes` de [`wrangler.jsonc`](wrangler.jsonc): se crean al desplegar, con certificado HTTPS. `www` redirige al dominio principal.
 7. **Endurecer la zona** (gratis, en el panel del dominio):
    - *SSL/TLS → Edge Certificates*: activar **Always Use HTTPS**.
    - *Security → Bots*: activar **Bot Fight Mode**.
@@ -171,7 +178,7 @@ src/
 tests/            ← pruebas (vitest)
 wrangler.jsonc    ← configuración del Worker de Cloudflare (límites de solicitudes)
 open-next.config.ts
-scripts/          ← utilidades (token OAuth de Google)
+scripts/          ← utilidades (token OAuth de Google, documentación de procesos)
 ```
 
 ## Pendientes del propietario
@@ -179,9 +186,9 @@ scripts/          ← utilidades (token OAuth de Google)
 Todo está marcado con `TODO(propietario)` en el código:
 
 - [ ] Nombres, biografías y fotos reales del equipo (`src/content/professionals.ts`).
-- [ ] Dirección, WhatsApp, correo y usuarios reales de redes sociales (`src/content/business.ts`).
+- [ ] Dirección, correo de contacto (hoy no se muestra ninguno), Facebook y TikTok reales; confirmar que `@marcelaortizcosmetologa` es el Instagram (`src/content/business.ts`).
 - [ ] Confirmar medios de pago y si se exige abono en algún servicio (`PAYMENT`).
-- [ ] Revisar textos de preparación y contraindicaciones con el equipo de salud, sobre todo los de sueroterapia.
+- [ ] Resolver los puntos de "Por confirmar" en [`docs/procesos.md`](docs/procesos.md) (página Relajantes, duraciones, planes faciales, textos de salud).
 - [ ] Reemplazar las fotos de `public/images/` (recortadas del catálogo en baja resolución) por los originales en alta calidad.
 - [ ] Razón social y NIT en `LEGAL` (`business.ts`), y revisión de `/privacidad` y `/terminos` por un asesor legal.
 - [ ] Opcional: activar descuentos por paquete (`PACKAGE_DISCOUNTS`).

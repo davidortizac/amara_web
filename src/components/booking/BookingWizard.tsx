@@ -6,10 +6,10 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { PACKAGE_DISCOUNTS, POLICIES, SCHEDULE, whatsappLink } from "@/content/business";
 import { PROFESSIONALS } from "@/content/professionals";
-import { getService, SERVICES } from "@/content/services";
+import { CATEGORY_LABELS, CATEGORY_ORDER, getService, SERVICES } from "@/content/services";
 import type { BookingView } from "@/lib/bookings";
 import { formatCOP, quote, quoteAsText } from "@/lib/pricing";
-import { formatDuration, formatLongDate, formatTime12, minutesToTime, timeToMinutes } from "@/lib/time";
+import { addDays, formatDuration, formatLongDate, formatTime12, localDate, minutesToTime, timeToMinutes } from "@/lib/time";
 import { askAlma } from "../AskAlma";
 import { ArrowLeft, ArrowRight, Check, Clock, Close, GemHeart, Plus, Sparkle, User, Users, WhatsApp } from "../icons";
 import { BookingConfirmation } from "./BookingConfirmation";
@@ -33,8 +33,11 @@ function fromParams(params: URLSearchParams): Initial {
   const d = params.get("fecha");
   const t = params.get("hora");
   if (d && /^\d{4}-\d{2}-\d{2}$/.test(d)) {
-    init.date = d;
-    if (t && /^\d{2}:\d{2}$/.test(t)) init.time = t;
+    // Una fecha pasada o fuera del rango reservable se descarta: la persona elige otra.
+    const today = localDate(new Date());
+    const valid = d >= today && d <= addDays(today, SCHEDULE.maxDaysAhead);
+    if (valid) init.date = d;
+    if (valid && t && /^\d{2}:\d{2}$/.test(t)) init.time = t;
     init.step = 2;
   } else if (params.get("paquete") !== "1") {
     init.step = 1;
@@ -200,8 +203,10 @@ export function BookingWizard() {
               <p className="mt-3 text-ink-soft">
                 Elige una experiencia o combina hasta cuatro para crear tu propio paquete. Se realizan una tras otra en la misma visita.
               </p>
-              <div className="mt-8 grid gap-4">
-                {SERVICES.map((s) => {
+              {CATEGORY_ORDER.map((cat) => (
+              <div key={cat} role="group" aria-label={CATEGORY_LABELS[cat]} className="mt-8 grid gap-4">
+                <h3 className="text-2xl">{CATEGORY_LABELS[cat]}</h3>
+                {SERVICES.filter((s) => s.category === cat).map((s) => {
                   const on = selected.includes(s.id);
                   const order = selected.indexOf(s.id) + 1;
                   return (
@@ -231,6 +236,7 @@ export function BookingWizard() {
                               <Users className="h-4 w-4 text-gold-500" /> Pareja
                             </span>
                           )}
+                          {s.minNoticeHours && <span>Reserva con {s.minNoticeHours} h de antelación</span>}
                         </span>
                         <span className="mt-1 block font-display text-xl text-plum">{formatCOP(s.price)}</span>
                       </span>
@@ -245,6 +251,7 @@ export function BookingWizard() {
                   );
                 })}
               </div>
+              ))}
 
               {selected.length > 1 && (
                 <div className="mt-8 rounded-[24px] bg-rose-50 p-6 ring-1 ring-rose-200">

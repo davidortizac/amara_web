@@ -5,9 +5,11 @@ import { notFound } from "next/navigation";
 import { AskAlmaButton } from "@/components/AskAlma";
 import { GoldDust } from "@/components/GoldDust";
 import { Reveal } from "@/components/Reveal";
+import { PlanCard } from "@/components/PlanCard";
 import { ServiceCard } from "@/components/ServiceCard";
 import { ArrowLeft, ArrowRight, Check, Clock, Diamond, Leaf, Shield, Sparkle, Users } from "@/components/icons";
 import { PAYMENT, POLICIES } from "@/content/business";
+import { PLAN_HOW_TO, PLAN_TERMS, plansFor } from "@/content/plans";
 import { professionalsFor } from "@/content/professionals";
 import { getServiceBySlug, SERVICES } from "@/content/services";
 import { formatCOP } from "@/lib/pricing";
@@ -34,7 +36,11 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
   if (!service) notFound();
 
   const team = professionalsFor(service.skill);
-  const others = SERVICES.filter((s) => s.id !== service.id).slice(0, 3);
+  const plans = plansFor(service.id);
+  // Primero los de la misma sección del catálogo.
+  const others = SERVICES.filter((s) => s.id !== service.id)
+    .sort((a, b) => Number(b.category === service.category) - Number(a.category === service.category))
+    .slice(0, 3);
 
   const sections = [
     { title: "Qué incluye", icon: Sparkle, items: service.includes },
@@ -134,6 +140,9 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
               <p className="mt-2 text-sm text-ink-soft">
                 {formatDuration(service.durationMin)} · {service.guests === 2 ? "precio por pareja" : "precio por persona"}
               </p>
+              {service.minNoticeHours && (
+                <p className="mt-2 text-sm text-ink-soft">Reserva con al menos {service.minNoticeHours} horas de antelación.</p>
+              )}
               <Link href={`/reservar?servicios=${service.id}`} className="btn btn-primary mt-8 w-full">
                 Reservar esta experiencia
               </Link>
@@ -171,6 +180,18 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
           </div>
         </aside>
       </section>
+
+      {plans.length > 0 && (
+        <section className="mx-auto max-w-7xl px-5 pb-20 md:px-8">
+          <h2 className="text-4xl">Planes con este ritual</h2>
+          <p className="mt-3 max-w-3xl text-ink-soft">{PLAN_HOW_TO} {PLAN_TERMS[plans[0].category]}</p>
+          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {plans.map((p) => (
+              <PlanCard key={p.id} plan={p} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="mx-auto max-w-7xl px-5 md:px-8">
         <h2 className="text-4xl">También te puede encantar</h2>

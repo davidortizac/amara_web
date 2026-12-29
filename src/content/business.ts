@@ -10,14 +10,15 @@ export const BUSINESS = {
   name: "AMARA",
   tagline: "conecta tu interior",
   description:
-    "Spa de bienestar integral: masajes con aceites esenciales, rituales en pareja, limpieza facial y sueroterapia biorreguladora, en un espacio diseñado para que te sientas especial desde el primer momento.",
+    "Spa de bienestar integral: rituales faciales, aromaterapia, masajes relajantes, experiencias en pareja y moldeo corporal, en un espacio diseñado para que te sientas especial desde el primer momento.",
   city: "Colombia",
   address: "Dirección por definir",
   mapsUrl: "",
   phoneDisplay: "+57 3053422547",
   /** Solo dígitos, con indicativo de país. Se usa para enlaces de WhatsApp. */
-  whatsapp: "573053422747",
-  email: "reservas@amaraspa.co",
+  whatsapp: "573053422547",
+  /** Dominio público, sin barra final. */
+  siteUrl: "https://amaraspa.com.co",
   currency: "COP",
   locale: "es-CO",
   timezone: "America/Bogota",
@@ -25,8 +26,13 @@ export const BUSINESS = {
   utcOffset: "-05:00",
 } as const;
 
+/** URL base para metadatos, sitemap y robots. */
+export const SITE_URL = (
+  process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? BUSINESS.siteUrl : "http://localhost:3000")
+).replace(/\/$/, "");
+
 export const SOCIAL = [
-  { id: "instagram", label: "Instagram", handle: "@amara.spa", url: "https://instagram.com/" },
+  { id: "instagram", label: "Instagram", handle: "@marcelaortizcosmetologa", url: "https://instagram.com/marcelaortizcosmetologa" },
   { id: "facebook", label: "Facebook", handle: "AMARA Spa", url: "https://facebook.com/" },
   { id: "tiktok", label: "TikTok", handle: "@amara.spa", url: "https://tiktok.com/" },
 ] as const;
@@ -117,8 +123,16 @@ export const FAQS = [
     a: "Claro. Hasta 24 horas antes, sin costo, desde Mis reservas con tu código y correo, o escribiéndonos por WhatsApp.",
   },
   {
-    q: "¿La sueroterapia requiere algún requisito?",
-    a: "Sí. Realizamos una valoración previa y firmas un consentimiento informado. Ven con algo ligero en el estómago y trae la lista de medicamentos que tomas.",
+    q: "¿Tienen planes de varias sesiones?",
+    a: "Sí. Hay planes faciales y de moldeo corporal con un valor preferencial. Se compran por WhatsApp y cada sesión se agenda en una fecha distinta. Los de moldeo se pueden pagar en dos cuotas y tienen una vigencia de 3 meses.",
+  },
+  {
+    q: "¿Con cuánta anticipación reservamos un ritual en pareja?",
+    a: "Con mínimo 24 horas, para garantizar que las dos terapeutas estén disponibles al mismo tiempo.",
+  },
+  {
+    q: "¿Los tratamientos con microagujas o aparatología tienen requisitos?",
+    a: "Sí. Hacemos una valoración antes de empezar y hay casos en que no se recomiendan, como embarazo, marcapasos o infecciones activas en la zona. Cada servicio detalla los suyos.",
   },
 ] as const;
 
@@ -134,6 +148,6 @@ export function whatsappLink(text?: string) {
 export const LEGAL = {
   companyName: "Razón social por definir",
   taxId: "NIT por definir",
-  privacyEmail: BUSINESS.email,
-  lastUpdated: "23 de septiembre de 2026",
+  // TODO(propietario): agregar un correo de contacto cuando exista (también en /privacidad y /terminos).
+  lastUpdated: "28 de diciembre de 2026",
 } as const;

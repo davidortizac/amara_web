@@ -1,5 +1,6 @@
 import "server-only";
 import { z } from "zod";
+import { SCHEDULE } from "@/content/business";
 import { PROFESSIONALS } from "@/content/professionals";
 import { SERVICES, getService } from "@/content/services";
 import { BookingError, getAvailability, getBooking } from "../bookings";
@@ -131,6 +132,14 @@ function itemsWithPreference(servicios: string[], profesional?: string) {
   });
 }
 
+/** Los modelos a veces ponen el año en curso a una fecha del siguiente: se lleva a su próxima ocurrencia. */
+export function upcomingDate(date: string, today: string): string {
+  if (date >= today) return date;
+  const year = Number(today.slice(0, 4));
+  const sameYear = `${year}${date.slice(4)}`;
+  return sameYear >= today ? sameYear : `${year + 1}${date.slice(4)}`;
+}
+
 type ToolResult = { content: string; isError?: boolean };
 
 export async function runTool(name: string, rawInput: unknown): Promise<ToolResult> {
@@ -159,8 +168,9 @@ export async function runTool(name: string, rawInput: unknown): Promise<ToolResu
       case "consultar_disponibilidad": {
         const input = parsed.data as z.infer<typeof schemas.consultar_disponibilidad>;
         const today = localDate(new Date());
-        const from = input.fecha_desde < today ? today : input.fecha_desde;
-        let to = input.fecha_hasta ?? from;
+        // Un inicio pocos días atrás ("esta semana") se recorta a hoy; uno más lejano es un año equivocado.
+        const from = daysBetween(input.fecha_desde, today) > 7 ? upcomingDate(input.fecha_desde, today) : input.fecha_desde < today ? today : input.fecha_desde;
+        let to = input.fecha_hasta ? upcomingDate(input.fecha_hasta, today) : from;
         if (daysBetween(from, to) > 6) to = addDays(from, 6);
         if (to < from) to = from;
         const days = await getAvailability(from, to, itemsWithPreference(input.servicios, input.profesional));
@@ -183,9 +193,14 @@ export async function runTool(name: string, rawInput: unknown): Promise<ToolResu
         const input = parsed.data as z.infer<typeof schemas.crear_enlace_reserva>;
         const qs = new URLSearchParams({ servicios: input.servicios.join(",") });
         if (input.profesional) qs.set("profesional", input.profesional);
-        if (input.fecha) qs.set("fecha", input.fecha);
-        if (input.fecha && input.hora) qs.set("hora", input.hora);
-        return { content: JSON.stringify({ enlace: `/reservar?${qs}` }) };
+        const today = localDate(new Date());
+        const fecha = input.fecha && upcomingDate(input.fecha, today);
+        if (fecha && daysBetween(today, fecha) > SCHEDULE.maxDaysAhead) {
+          return { content: `Solo se puede reservar hasta ${SCHEDULE.maxDaysAhead} días en adelante. Pide otra fecha.`, isError: true };
+        }
+        if (fecha) qs.set("fecha", fecha);
+        if (fecha && input.hora) qs.set("hora", input.hora);
+        return { content: JSON.stringify({ enlace: `/reservar?${qs}`, ...(fecha ? { dia: formatLongDate(fecha) } : {}) }) };
       }
 
       case "consultar_reserva": {

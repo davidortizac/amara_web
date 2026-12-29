@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BUSINESS, HOURS_TEXT, SOCIAL, whatsappLink } from "@/content/business";
 import { GoldDust } from "./GoldDust";
 import { Logo } from "./Logo";
-import { Clock, Mail, MapPin, SOCIAL_ICONS, WhatsApp } from "./icons";
+import { Clock, MapPin, SOCIAL_ICONS, WhatsApp } from "./icons";
 import { TornEdge } from "./TornEdge";
 
 export function Footer() {
@@ -68,12 +68,6 @@ export function Footer() {
                 <WhatsApp className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" />
                 <a href={whatsappLink("Hola AMARA, quisiera información.")} target="_blank" rel="noopener noreferrer" className="hover:text-gold-300">
                   {BUSINESS.phoneDisplay}
-                </a>
-              </li>
-              <li className="flex gap-3">
-                <Mail className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" />
-                <a href={`mailto:${BUSINESS.email}`} className="hover:text-gold-300">
-                  {BUSINESS.email}
                 </a>
               </li>
             </ul>

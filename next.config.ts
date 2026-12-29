@@ -37,6 +37,17 @@ const nextConfig: NextConfig = {
   // Las fotos ya están optimizadas (JPG < 150 KB); se sirven tal cual desde los
   // assets de Cloudflare, sin costo de transformación de imágenes.
   images: { unoptimized: true },
+  // Una sola dirección canónica: www lleva al dominio principal.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.amaraspa.com.co" }],
+        destination: "https://amaraspa.com.co/:path*",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

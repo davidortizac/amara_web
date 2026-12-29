@@ -3,15 +3,15 @@ import { formatCOP, quote } from "@/lib/pricing";
 
 describe("cotización", () => {
   it("suma precios y duraciones de lista", () => {
-    const q = quote(["masaje-aceites", "limpieza-facial"]);
-    expect(q.subtotal).toBe(360_000);
-    expect(q.total).toBe(360_000);
+    const q = quote(["masaje-aceites", "purificacion-profunda"]);
+    expect(q.subtotal).toBe(340_000);
+    expect(q.total).toBe(340_000);
     expect(q.durationMin).toBe(180);
     expect(q.isPackage).toBe(true);
   });
 
   it("ignora ids repetidos o desconocidos", () => {
-    const q = quote(["sueroterapia", "sueroterapia", "no-existe"]);
+    const q = quote(["ritual-porcelana", "ritual-porcelana", "no-existe"]);
     expect(q.lines).toHaveLength(1);
     expect(q.total).toBe(250_000);
   });

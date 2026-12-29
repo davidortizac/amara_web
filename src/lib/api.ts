@@ -29,9 +29,7 @@ export function originOf(req: Request): string {
 }
 
 export async function readJson<T>(req: Request): Promise<T> {
-  try {
-    return (await req.json()) as T;
-  } catch {
-    throw new BookingError("Solicitud inválida.");
-  }
+  const body: unknown = await req.json().catch(() => null);
+  if (!body || typeof body !== "object" || Array.isArray(body)) throw new BookingError("Solicitud inválida.");
+  return body as T;
 }

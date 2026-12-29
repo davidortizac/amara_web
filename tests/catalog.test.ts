@@ -1,0 +1,37 @@
+import { existsSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { BUSINESS } from "@/content/business";
+import { PLANS, planSavings } from "@/content/plans";
+import { professionalsFor } from "@/content/professionals";
+import { SERVICES } from "@/content/services";
+
+describe("catálogo", () => {
+  it("tiene ids y slugs únicos, imágenes existentes y equipo suficiente", () => {
+    expect(new Set(SERVICES.map((s) => s.id)).size).toBe(SERVICES.length);
+    expect(new Set(SERVICES.map((s) => s.slug)).size).toBe(SERVICES.length);
+    for (const s of SERVICES) {
+      expect(existsSync(`public${s.image}`), s.image).toBe(true);
+      expect(professionalsFor(s.skill).length, s.id).toBeGreaterThanOrEqual(s.professionalsRequired);
+    }
+  });
+
+  it("los ahorros de los planes de moldeo coinciden con los impresos en el catálogo", () => {
+    const savings = Object.fromEntries(PLANS.filter((p) => p.category === "corporal").map((p) => [p.id, planSavings(p)]));
+    expect(savings).toEqual({
+      "silueta-5": 75_000,
+      "silueta-10": 310_000,
+      "seda-5": 75_000,
+      "seda-10": 300_000,
+      "escultura-5": 125_000,
+      "escultura-8": 320_000,
+    });
+  });
+
+  it("todos los planes son más económicos que las sesiones sueltas", () => {
+    for (const p of PLANS) expect(planSavings(p), p.id).toBeGreaterThan(0);
+  });
+
+  it("el enlace de WhatsApp usa el mismo número que se muestra", () => {
+    expect(BUSINESS.phoneDisplay.replace(/\D/g, "")).toBe(BUSINESS.whatsapp);
+  });
+});

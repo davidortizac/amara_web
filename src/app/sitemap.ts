@@ -1,8 +1,9 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/content/business";
 import { SERVICES } from "@/content/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const base = SITE_URL;
   return [
     { url: base, priority: 1 },
     { url: `${base}/servicios`, priority: 0.9 },

@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/content/business";
 
 export default function robots(): MetadataRoute.Robots {
-  const base = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const base = SITE_URL;
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/mis-reservas"] },
     sitemap: `${base}/sitemap.xml`,

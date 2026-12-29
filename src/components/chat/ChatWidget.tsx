@@ -15,7 +15,7 @@ const SUGGESTIONS = [
   "¿Qué experiencia me recomiendas para relajarme?",
   "Quiero cotizar un plan en pareja",
   "¿Qué horarios tienen esta semana?",
-  "¿Cómo me preparo para la sueroterapia?",
+  "¿Qué planes tienen de moldeo corporal?",
 ];
 
 export function ChatWidget() {

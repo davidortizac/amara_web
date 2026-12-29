@@ -22,14 +22,15 @@ import {
 } from "@/components/icons";
 import { FAQS, HOURS_TEXT, SOCIAL } from "@/content/business";
 import { PROFESSIONALS } from "@/content/professionals";
-import { SERVICES } from "@/content/services";
+import { CATEGORY_ORDER, SERVICES } from "@/content/services";
 import { formatCOP } from "@/lib/pricing";
+import { formatDuration } from "@/lib/time";
 
 const PILLARS = [
   {
     icon: Leaf,
     title: "Bienestar consciente",
-    text: "Aceites esenciales puros, protocolos biorreguladores y técnicas que respetan el ritmo natural de tu cuerpo.",
+    text: "Aceites esenciales puros, hierbas, extractos botánicos y técnicas que respetan el ritmo natural de tu cuerpo.",
   },
   {
     icon: Heart,
@@ -39,7 +40,7 @@ const PILLARS = [
   {
     icon: Shield,
     title: "Manos expertas",
-    text: "Un equipo con formación certificada y años de experiencia, incluido personal de salud para la sueroterapia.",
+    text: "Un equipo con formación certificada y años de experiencia, que valora tu caso antes de cada tratamiento con aparatología.",
   },
 ];
 
@@ -52,7 +53,12 @@ const JOURNEY = [
 
 export default function Home() {
   const totalYears = PROFESSIONALS.reduce((s, p) => s + p.years, 0);
-  const featured = SERVICES.find((s) => s.id === "ritual-sensorial")!;
+  const featured = SERVICES.find((s) => s.id === "calma-compartida-completa")!;
+  // Una experiencia por sección del catálogo; el resto está en /servicios.
+  const highlights = CATEGORY_ORDER.map((c) => {
+    const items = SERVICES.filter((s) => s.category === c);
+    return items.find((s) => s.badge) ?? items[0];
+  });
 
   return (
     <>
@@ -69,7 +75,7 @@ export default function Home() {
               <span className="font-light italic text-plum">tu interior</span>
             </h1>
             <p className="mt-8 max-w-xl animate-fade-up text-lg leading-relaxed text-ink-soft [animation-delay:240ms] md:text-xl">
-              Rituales de masaje, cuidado facial y bienestar desde adentro, creados para devolverte la calma, renovar
+              Rituales de relajación, moldeo corporal y renovación facial, creados para devolverte la calma, renovar
               tu energía y hacerte sentir especial desde el primer instante.
             </p>
             <div className="mt-10 flex animate-fade-up flex-wrap gap-4 [animation-delay:360ms]">
@@ -88,7 +94,7 @@ export default function Home() {
                 <Shield className="h-4 w-4 text-gold-500" /> Profesionales certificados
               </li>
               <li className="inline-flex items-center gap-2">
-                <Diamond className="h-4 w-4 text-gold-500" /> Protocolos Heel
+                <Diamond className="h-4 w-4 text-gold-500" /> Aromaterapia botánica
               </li>
             </ul>
           </div>
@@ -111,7 +117,7 @@ export default function Home() {
               <p className="eyebrow !text-[0.6rem]">Experiencia cumbre</p>
               <p className="mt-2 font-display text-xl leading-tight text-wine-800">{featured.shortName}</p>
               <p className="mt-2 text-sm text-ink-soft">
-                2 horas · <span className="text-wine-700">{formatCOP(featured.price)}</span>
+                {formatDuration(featured.durationMin)} · <span className="text-wine-700">{formatCOP(featured.price)}</span>
               </p>
             </div>
             <div className="card-glass absolute -right-1 top-8 flex animate-float items-center gap-3 rounded-2xl px-4 py-3 [animation-delay:1.5s] sm:right-2">
@@ -153,11 +159,11 @@ export default function Home() {
       <section id="servicios" className="relative bg-sand-100 py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <SectionHeading eyebrow="Catálogo 2026" title={<>Experiencias <span className="italic text-plum">de autor</span></>}>
-            Cinco rituales pensados para relajar, celebrar, renovar tu piel y recargar tu energía. Elige uno o combínalos
-            en tu propio paquete.
+            {SERVICES.length} rituales para relajarte, celebrar en pareja, renovar tu piel y cuidar tu figura. Elige uno, combínalos
+            en una visita o conoce nuestros planes de varias sesiones.
           </SectionHeading>
           <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {SERVICES.map((s, i) => (
+            {highlights.map((s, i) => (
               <Reveal key={s.id} delay={(i % 3) * 120} className="h-full">
                 <ServiceCard service={s} />
               </Reveal>
@@ -178,6 +184,14 @@ export default function Home() {
                 </Link>
               </div>
             </Reveal>
+          </div>
+          <div className="mt-12 flex flex-wrap justify-center gap-4">
+            <Link href="/servicios" className="btn btn-primary">
+              Ver todo el catálogo <ArrowRight className="h-4 w-4" />
+            </Link>
+            <Link href="/servicios#planes" className="btn btn-ghost">
+              Planes de varias sesiones
+            </Link>
           </div>
         </div>
       </section>
@@ -251,7 +265,7 @@ export default function Home() {
             </Reveal>
             <Reveal delay={150} className="grid grid-cols-3 gap-4 text-center">
               {[
-                ["2 h", "de ritual inmersivo"],
+                [`${featured.durationMin}′`, "de ritual para dos"],
                 ["2", "terapeutas sincronizados"],
                 ["100%", "privado para ustedes"],
               ].map(([n, l]) => (
@@ -270,10 +284,10 @@ export default function Home() {
       <section id="equipo" className="py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <SectionHeading eyebrow="Nuestro equipo" title={<>Manos que <span className="italic text-plum">saben cuidar</span></>}>
-            Más de {totalYears} años de experiencia combinada en masoterapia, estética facial y terapias biorreguladoras.
+            Más de {totalYears} años de experiencia combinada en masoterapia, estética facial y tratamientos corporales.
             Puedes elegir a tu profesional al reservar.
           </SectionHeading>
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PROFESSIONALS.map((p, i) => (
               <Reveal key={p.id} delay={i * 100} className="group rounded-[28px] bg-white p-7 text-center ring-1 ring-sand-200 transition-all duration-700 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(82,26,52,0.45)]">
                 <div className="relative mx-auto h-24 w-24">

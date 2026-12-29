@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LegalPage } from "@/components/LegalPage";
 import { BUSINESS, HOURS_TEXT, LEGAL, PAYMENT, POLICIES, SCHEDULE } from "@/content/business";
+import { PLAN_HOW_TO, PLAN_TERMS } from "@/content/plans";
 
 export const metadata: Metadata = {
   title: "Términos del servicio",
@@ -33,6 +34,8 @@ export default function TerminosPage() {
           </li>
         ))}
         <li>{PAYMENT.depositText}</li>
+        <li>Planes de varias sesiones: {PLAN_HOW_TO}</li>
+        <li>Planes de moldeo corporal: {PLAN_TERMS.corporal}</li>
         <li>{PAYMENT.invoiceText}</li>
       </ul>
 
@@ -51,7 +54,7 @@ export default function TerminosPage() {
       <ul>
         <li>{POLICIES.health}</li>
         <li>Revisa en cada servicio las indicaciones de preparación y los casos en que no se recomienda. Podemos adaptar o reprogramar la sesión por tu seguridad.</li>
-        <li>La sueroterapia requiere valoración previa por nuestro personal de salud y la firma de un consentimiento informado.</li>
+        <li>Los tratamientos con microagujas o aparatología requieren una valoración previa. Los resultados varían en cada persona.</li>
         <li>{POLICIES.minimumAge}</li>
       </ul>
 
@@ -76,8 +79,8 @@ export default function TerminosPage() {
 
       <h2>8. Ley aplicable y contacto</h2>
       <p>
-        Estos términos se rigen por las leyes de la República de Colombia. Para cualquier inquietud escríbenos a{" "}
-        <strong>{BUSINESS.email}</strong> o al WhatsApp <strong>{BUSINESS.phoneDisplay}</strong>.
+        Estos términos se rigen por las leyes de la República de Colombia. Para cualquier inquietud escríbenos al WhatsApp{" "}
+        <strong>{BUSINESS.phoneDisplay}</strong>.
       </p>
     </LegalPage>
   );

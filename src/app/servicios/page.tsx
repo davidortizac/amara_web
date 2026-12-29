@@ -5,14 +5,16 @@ import { GoldDust } from "@/components/GoldDust";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCard } from "@/components/ServiceCard";
 import { ArrowRight } from "@/components/icons";
-import { CATEGORY_LABELS, SERVICES, type ServiceCategory } from "@/content/services";
+import { PlanCard } from "@/components/PlanCard";
+import { PLAN_HOW_TO, PLAN_LABELS, PLAN_TERMS, PLANS, type Plan } from "@/content/plans";
+import { CATEGORY_INTROS, CATEGORY_LABELS, CATEGORY_ORDER, SERVICES } from "@/content/services";
 
 export const metadata: Metadata = {
   title: "Servicios",
-  description: "Masajes con aceites esenciales, rituales en pareja, limpieza facial revitalizante y sueroterapia biorreguladora.",
+  description: "Rituales faciales, aromaterapia, masajes relajantes, experiencias en pareja y moldeo corporal, con planes de varias sesiones.",
 };
 
-const ORDER: ServiceCategory[] = ["masajes", "rituales", "facial", "bienestar-interior"];
+const PLAN_ORDER: Plan["category"][] = ["facial", "corporal"];
 
 export default function ServiciosPage() {
   return (
@@ -29,17 +31,20 @@ export default function ServiciosPage() {
             varias en tu propio paquete.
           </p>
           <nav aria-label="Categorías" className="mt-10 flex animate-fade-up flex-wrap justify-center gap-2 [animation-delay:360ms]">
-            {ORDER.map((c) => (
+            {CATEGORY_ORDER.map((c) => (
               <a key={c} href={`#${c}`} className="rounded-full border border-wine-700/20 bg-white/60 px-5 py-2 text-sm text-wine-800 backdrop-blur transition-colors hover:border-gold-500 hover:bg-white">
                 {CATEGORY_LABELS[c]}
               </a>
             ))}
+            <a href="#planes" className="rounded-full border border-wine-700/20 bg-white/60 px-5 py-2 text-sm text-wine-800 backdrop-blur transition-colors hover:border-gold-500 hover:bg-white">
+              Planes
+            </a>
           </nav>
         </div>
       </section>
 
       <div className="mx-auto max-w-7xl space-y-24 px-5 py-20 md:px-8">
-        {ORDER.map((cat) => {
+        {CATEGORY_ORDER.map((cat) => {
           const items = SERVICES.filter((s) => s.category === cat);
           if (!items.length) return null;
           return (
@@ -48,16 +53,35 @@ export default function ServiciosPage() {
                 <h2 className="text-4xl md:text-5xl">{CATEGORY_LABELS[cat]}</h2>
                 <span className="text-sm text-ink-soft">{items.length} {items.length === 1 ? "experiencia" : "experiencias"}</span>
               </Reveal>
+              {CATEGORY_INTROS[cat] && <p className="mt-5 max-w-3xl leading-relaxed text-ink-soft">{CATEGORY_INTROS[cat]}</p>}
               <div className="mt-10 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((s, i) => (
                   <Reveal key={s.id} delay={i * 120} className="h-full">
-                    <ServiceCard service={s} priority={cat === "masajes"} />
+                    <ServiceCard service={s} priority={cat === CATEGORY_ORDER[0]} />
                   </Reveal>
                 ))}
               </div>
             </section>
           );
         })}
+
+        <section id="planes" className="scroll-mt-28">
+          <Reveal className="border-b border-sand-200 pb-5">
+            <h2 className="text-4xl md:text-5xl">Planes de varias sesiones</h2>
+            <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">Constancia que se nota y se siente. {PLAN_HOW_TO}</p>
+          </Reveal>
+          {PLAN_ORDER.map((cat) => (
+            <div key={cat} className="mt-12">
+              <h3 className="text-3xl">{PLAN_LABELS[cat]}</h3>
+              <p className="mt-2 text-sm text-ink-soft">{PLAN_TERMS[cat]}</p>
+              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {PLANS.filter((p) => p.category === cat).map((p) => (
+                  <PlanCard key={p.id} plan={p} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
       </div>
 
       <section className="px-5 md:px-8">

@@ -50,6 +50,7 @@ export function toVisitItems(items: ItemRequest[]): VisitItem[] {
   const seen = new Set<string>();
   const out: VisitItem[] = [];
   for (const it of items) {
+    if (!it || typeof it.serviceId !== "string") throw new BookingError("Servicio inválido.");
     const service = getService(it.serviceId);
     if (!service) throw new BookingError(`Servicio desconocido: ${it.serviceId}`);
     if (seen.has(service.id)) continue;
@@ -183,6 +184,10 @@ export function manageUrl(origin: string, code: string): string {
 export type BookingAuth = { email?: string; token?: string };
 
 async function findAuthorized(rawCode: string, auth: BookingAuth) {
+  if (typeof rawCode !== "string") throw new BookingError("Código de reserva inválido.", 404);
+  if ((auth.email && typeof auth.email !== "string") || (auth.token && typeof auth.token !== "string")) {
+    throw new BookingError("Solicitud inválida.");
+  }
   const code = normalizeCode(rawCode);
   if (code.length !== 8) throw new BookingError("Código de reserva inválido.", 404);
   const tokenOk = auth.token ? safeEqual(auth.token, manageToken(code)) : false;

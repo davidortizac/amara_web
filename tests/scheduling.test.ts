@@ -28,7 +28,7 @@ describe("disponibilidad", () => {
 
   it("un evento personal del propietario bloquea a todo el equipo", () => {
     const busy: BusyBlock[] = [{ start: toInstant(DAY, "12:00"), end: toInstant(DAY, "13:00"), professionals: "all" }];
-    const times = daySlots(DAY, [item("limpieza-facial")], busy, NOW).slots.map((s) => s.time);
+    const times = daySlots(DAY, [item("purificacion-profunda")], busy, NOW).slots.map((s) => s.time);
     expect(times).not.toContain("11:00"); // terminaría 12:30
     expect(times).not.toContain("12:30");
     expect(times).toContain("13:30"); // 13:00 + 15 min de pausa
@@ -38,10 +38,19 @@ describe("disponibilidad", () => {
     const busy: BusyBlock[] = [
       { start: toInstant(DAY, "08:00"), end: toInstant(DAY, "12:00"), professionals: ["terapeuta-1", "terapeuta-2"] },
     ];
-    const day = daySlots(DAY, [item("masaje-pareja")], busy, NOW);
+    const day = daySlots(DAY, [item("hechizo-herbal")], busy, NOW);
     // Solo queda la esteticista con habilidad de masaje: no alcanza hasta las 12:15.
     expect(day.slots[0].time).toBe("12:30");
     expect(day.slots[0].segments[0].professionalIds).toHaveLength(2);
+  });
+
+  it("los rituales en pareja exigen 24 horas de antelación, también dentro de un paquete", () => {
+    const now = toInstant("2026-10-05", "10:10");
+    const pair = item("calma-compartida");
+    expect(daySlots("2026-10-05", [pair], [], now).slots).toHaveLength(0);
+    expect(daySlots("2026-10-06", [pair], [], now).slots[0].time).toBe("10:30");
+    expect(daySlots("2026-10-06", [item("ritual-luminoso"), pair], [], now).slots[0].time).toBe("10:30");
+    expect(daySlots("2026-10-06", [item("ritual-luminoso")], [], now).slots[0].time).toBe("08:00");
   });
 
   it("respeta el profesional elegido por el cliente", () => {
@@ -52,10 +61,10 @@ describe("disponibilidad", () => {
   });
 
   it("encadena servicios de un paquete con profesionales distintos", () => {
-    const day = daySlots(DAY, [item("limpieza-facial"), item("sueroterapia")], [], NOW);
+    const day = daySlots(DAY, [item("purificacion-profunda"), item("ritual-herbolario", "terapeuta-1")], [], NOW);
     const slot = day.slots.find((s) => s.time === "09:00")!;
     expect(slot.segments[0].professionalIds).toEqual(["esteticista-1"]);
-    expect(slot.segments[1].professionalIds).toEqual(["salud-1"]);
+    expect(slot.segments[1].professionalIds).toEqual(["terapeuta-1"]);
     expect(slot.segments[1].start.toISOString()).toBe(toInstant(DAY, "10:30").toISOString());
   });
 });

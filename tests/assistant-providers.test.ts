@@ -51,17 +51,17 @@ describe("adaptador Gemini", () => {
             {
               content: {
                 role: "model",
-                parts: [{ functionCall: { name: "cotizar", args: { servicios: ["masaje-aceites", "limpieza-facial"] } }, thoughtSignature: "firma-123" }],
+                parts: [{ functionCall: { name: "cotizar", args: { servicios: ["masaje-aceites", "purificacion-profunda"] } }, thoughtSignature: "firma-123" }],
               },
               finishReason: "STOP",
             },
           ],
         },
       ]),
-      sse([{ candidates: [{ content: { role: "model", parts: [{ text: "El total es $360.000." }] }, finishReason: "STOP" }] }]),
+      sse([{ candidates: [{ content: { role: "model", parts: [{ text: "El total es $340.000." }] }, finishReason: "STOP" }] }]),
     ]);
     const { text, statuses } = await runProvider(new GoogleProvider("gemini-flash-latest"));
-    expect(text).toBe("El total es $360.000.");
+    expect(text).toBe("El total es $340.000.");
     expect(statuses).toEqual(["Preparando tu cotización…"]);
 
     const second = bodies[1] as { contents: { role: string; parts: Record<string, unknown>[] }[] };
@@ -114,7 +114,7 @@ describe("adaptador OpenAI / compatibles", () => {
       sse(
         [
           chunk({ role: "assistant", tool_calls: [{ index: 0, id: "call_1", type: "function", function: { name: "cotizar", arguments: '{"servicios":' } }] }),
-          chunk({ tool_calls: [{ index: 0, function: { arguments: '["sueroterapia"]}' } }] }),
+          chunk({ tool_calls: [{ index: 0, function: { arguments: '["ritual-porcelana"]}' } }] }),
           chunk({}, "tool_calls"),
         ],
         true,
