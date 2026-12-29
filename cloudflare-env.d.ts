@@ -6,6 +6,7 @@ interface __BaseEnv_CloudflareEnv {
 	RL_CHAT: RateLimit;
 	RL_BOOK: RateLimit;
 	RL_ACCOUNT: RateLimit;
+	USAGE_DB: D1Database;
 	ASSETS: Fetcher;
 	BOOKING_SECRET: string;
 	CALENDAR_PROVIDER: string;

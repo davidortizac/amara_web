@@ -20,10 +20,14 @@
       "service": "amara-web"
     }
   ],
+  // Contadores de consumo del asistente de IA (ver src/lib/assistant/usage.ts).
+  "d1_databases": [
+    { "binding": "USAGE_DB", "database_name": "amara-uso", "database_id": "d57f9c13-1f10-4a69-8876-ceceabd8b208" }
+  ],
   // Límites de solicitudes por IP (periodo en segundos: solo 10 o 60).
   "ratelimits": [
     { "name": "RL_GENERAL", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } },
-    { "name": "RL_CHAT", "namespace_id": "1002", "simple": { "limit": 15, "period": 60 } },
+    { "name": "RL_CHAT", "namespace_id": "1002", "simple": { "limit": 8, "period": 60 } },
     { "name": "RL_BOOK", "namespace_id": "1003", "simple": { "limit": 3, "period": 60 } },
     { "name": "RL_ACCOUNT", "namespace_id": "1004", "simple": { "limit": 6, "period": 60 } }
   ],

@@ -64,6 +64,25 @@ export const SCHEDULE = {
   extraClosedDates: [] as string[],
 } as const;
 
+/**
+ * Límites de consumo del asistente de IA. Al alcanzarlos, Alma no llama a la IA
+ * y remite a WhatsApp. Una pregunta gasta entre 8.000 y 20.000 tokens, porque
+ * cada llamada incluye el catálogo completo.
+ */
+export const CHAT_LIMITS = {
+  /** Mensajes por visitante (IP) al día. El límite por minuto está en rate-limit.ts y wrangler.jsonc. */
+  messagesPerVisitorDay: 40,
+  /** Presupuesto total de tokens, entre todos los visitantes. */
+  tokensPerDay: 2_000_000,
+  tokensPerMonth: 20_000_000,
+  /** Largo máximo de cada respuesta de la IA (incluye su razonamiento). */
+  maxOutputTokens: 2048,
+  /** Mensajes recientes de la conversación que se envían a la IA. */
+  historyMessages: 12,
+  /** Caracteres por mensaje. */
+  maxChars: 800,
+} as const;
+
 export const HOURS_TEXT = "Lunes a viernes · 8:00 a. m. a 5:00 p. m. (inicio de la última sesión)";
 
 /**

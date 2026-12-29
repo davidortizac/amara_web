@@ -142,7 +142,8 @@ Para esta prueba con el calendario de prueba, agrega `ALLOW_MOCK_CALENDAR=true`.
 | Capa | Dónde |
 | --- | --- |
 | HTTPS, DDoS y WAF | Cloudflare (zona) |
-| Límite de solicitudes por IP (reservas 3/min, consultas 6/min, chat 15/min, disponibilidad 60/min) | `ratelimits` en [`wrangler.jsonc`](wrangler.jsonc) + [`src/lib/rate-limit.ts`](src/lib/rate-limit.ts) |
+| Límite de solicitudes por IP (reservas 3/min, consultas 6/min, chat 8/min, disponibilidad 60/min) | `ratelimits` en [`wrangler.jsonc`](wrangler.jsonc) + [`src/lib/rate-limit.ts`](src/lib/rate-limit.ts) |
+| Tope de consumo de IA: 40 mensajes por visitante al día, 2 millones de tokens al día y 20 millones al mes (al llegar, Alma remite a WhatsApp) | `CHAT_LIMITS` en [`business.ts`](src/content/business.ts) + D1 `amara-uso`, [`src/lib/assistant/usage.ts`](src/lib/assistant/usage.ts). Consumo: `npm run uso:chat` |
 | Anti-bots en reservas y chat (el chat entrega un pase de 2 h tras la primera verificación) | Turnstile, [`src/lib/turnstile.ts`](src/lib/turnstile.ts) |
 | CSP, HSTS, anti-clickjacking, nosniff, Referrer y Permissions-Policy | [`next.config.ts`](next.config.ts) |
 | Enlaces de gestión firmados (HMAC) y códigos de reserva aleatorios | [`src/lib/signing.ts`](src/lib/signing.ts) |

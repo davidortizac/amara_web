@@ -11,7 +11,7 @@ export type Bucket = "general" | "chat" | "book" | "account";
 
 const LIMITS: Record<Bucket, { binding: keyof CloudflareEnv; limit: number }> = {
   general: { binding: "RL_GENERAL", limit: 60 },
-  chat: { binding: "RL_CHAT", limit: 15 },
+  chat: { binding: "RL_CHAT", limit: 8 },
   book: { binding: "RL_BOOK", limit: 3 },
   account: { binding: "RL_ACCOUNT", limit: 6 },
 };

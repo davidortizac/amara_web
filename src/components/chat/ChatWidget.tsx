@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { SOCIAL } from "@/content/business";
+import { CHAT_LIMITS, SOCIAL } from "@/content/business";
 import { ArrowUp, Close, GemHeart, SOCIAL_ICONS, Sparkle } from "../icons";
 import { RichText } from "./RichText";
 import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "../Turnstile";
@@ -269,7 +269,7 @@ export function ChatWidget() {
               ref={inputRef}
               rows={1}
               value={input}
-              maxLength={1500}
+              maxLength={CHAT_LIMITS.maxChars}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && !e.shiftKey) {

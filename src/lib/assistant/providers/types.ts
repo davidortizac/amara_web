@@ -12,6 +12,8 @@ export type RunArgs = {
   history: ChatTurn[];
   onText: (delta: string) => void;
   onStatus: (message: string) => void;
+  /** Tokens consumidos en cada llamada al modelo (entrada + salida). */
+  onUsage?: (tokens: number) => void;
   /** Cantidad de texto emitido hasta ahora (para poder deshacer un intento fallido). */
   checkpoint: () => number;
   /** Descarta el texto emitido después de `to` (el chat lo borra antes del reintento). */
@@ -25,7 +27,7 @@ export interface AssistantProvider {
   run(args: RunArgs): Promise<void>;
 }
 
-export const MAX_TOOL_ROUNDS = 6;
+export const MAX_TOOL_ROUNDS = 3;
 
 export const REFUSAL_TEXT = `Prefiero no responder a eso, pero con gusto te ayudo con todo lo relacionado con ${BUSINESS.name}: servicios, precios, horarios o tu reserva. 🌿`;
 

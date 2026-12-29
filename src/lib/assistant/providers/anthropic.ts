@@ -1,5 +1,6 @@
 import "server-only";
 import Anthropic from "@anthropic-ai/sdk";
+import { CHAT_LIMITS } from "@/content/business";
 import { TOOL_DEFS } from "../tools";
 import { executeTools, MAX_TOOL_ROUNDS, REFUSAL_TEXT, type AssistantProvider, type RunArgs } from "./types";
 
@@ -32,7 +33,7 @@ export class AnthropicProvider implements AssistantProvider {
     private readonly effort: "low" | "medium" | "high",
   ) {}
 
-  async run({ system, context, history, onText, onStatus }: RunArgs) {
+  async run({ system, context, history, onText, onStatus, onUsage }: RunArgs) {
     const systemBlocks: Anthropic.Beta.BetaTextBlockParam[] = [
       // Bloque estable: se cachea entre conversaciones.
       { type: "text", text: system, cache_control: { type: "ephemeral" } },
@@ -43,7 +44,7 @@ export class AnthropicProvider implements AssistantProvider {
     for (let round = 0; round <= MAX_TOOL_ROUNDS; round++) {
       const stream = this.client.beta.messages.stream({
         model: this.model,
-        max_tokens: 16000,
+        max_tokens: CHAT_LIMITS.maxOutputTokens * 2,
         betas: ["server-side-fallback-2026-07-01"],
         fallbacks: "default",
         thinking: { type: "adaptive" },
@@ -62,6 +63,9 @@ export class AnthropicProvider implements AssistantProvider {
         if (err instanceof Anthropic.APIError || round === MAX_TOOL_ROUNDS) throw err;
         continue;
       }
+
+      const u = message.usage;
+      onUsage?.(u.input_tokens + u.output_tokens + (u.cache_creation_input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0));
 
       if (message.stop_reason === "refusal") {
         onText(REFUSAL_TEXT);

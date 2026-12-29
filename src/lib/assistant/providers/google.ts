@@ -1,5 +1,6 @@
 import "server-only";
 import { ApiError, FinishReason, GoogleGenAI, type Content, type FunctionCall, type Part } from "@google/genai";
+import { CHAT_LIMITS } from "@/content/business";
 import { TOOL_DEFS } from "../tools";
 import { executeTools, MAX_TOOL_ROUNDS, REFUSAL_TEXT, type AssistantProvider, type RunArgs } from "./types";
 
@@ -39,16 +40,19 @@ export class GoogleProvider implements AssistantProvider {
   ) {}
 
   /** Una vuelta de conversación con streaming. Emite texto a medida que llega. */
-  private async round(model: string, contents: Content[], systemInstruction: string, onText: (d: string) => void, emitted: { value: boolean }): Promise<RoundResult> {
+  private async round(model: string, contents: Content[], systemInstruction: string, onText: (d: string) => void, emitted: { value: boolean }, onUsage?: (tokens: number) => void): Promise<RoundResult> {
     const stream = await this.client.models.generateContentStream({
       model,
       contents,
-      config: { systemInstruction, tools: [{ functionDeclarations: FUNCTIONS }] },
+      config: { systemInstruction, maxOutputTokens: CHAT_LIMITS.maxOutputTokens, tools: [{ functionDeclarations: FUNCTIONS }] },
     });
     // Se conservan las partes tal cual (incluidas las firmas de pensamiento),
     // porque Gemini las necesita de vuelta junto a las respuestas de funciones.
     const result: RoundResult = { parts: [], calls: [], promptBlocked: false };
+    let tokens = 0;
     for await (const chunk of stream) {
+      // Cada fragmento trae el acumulado de esta llamada.
+      tokens = chunk.usageMetadata?.totalTokenCount ?? tokens;
       if (chunk.promptFeedback?.blockReason) result.promptBlocked = true;
       const candidate = chunk.candidates?.[0];
       result.finish = candidate?.finishReason ?? result.finish;
@@ -61,6 +65,7 @@ export class GoogleProvider implements AssistantProvider {
         }
       }
     }
+    if (tokens) onUsage?.(tokens);
     return result;
   }
 
@@ -74,7 +79,7 @@ export class GoogleProvider implements AssistantProvider {
         const emitted = { value: false };
         const mark = args.checkpoint();
         try {
-          return await this.round(model, contents, systemInstruction, onText, emitted);
+          return await this.round(model, contents, systemInstruction, onText, emitted, args.onUsage);
         } catch (err) {
           lastError = err;
           if (!isTransient(err)) throw err;

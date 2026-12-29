@@ -1,5 +1,6 @@
 import "server-only";
 import OpenAI from "openai";
+import { CHAT_LIMITS } from "@/content/business";
 import { TOOL_DEFS } from "../tools";
 import { executeTools, MAX_TOOL_ROUNDS, REFUSAL_TEXT, type AssistantProvider, type RunArgs } from "./types";
 
@@ -23,7 +24,7 @@ export class OpenAIProvider implements AssistantProvider {
     this.client = new OpenAI({ apiKey: opts.apiKey, baseURL: opts.baseURL });
   }
 
-  async run({ system, context, history, onText, onStatus }: RunArgs) {
+  async run({ system, context, history, onText, onStatus, onUsage }: RunArgs) {
     const messages: OpenAI.Chat.Completions.ChatCompletionMessageParam[] = [
       { role: "system", content: `${system}\n\n${context}` },
       ...history.map((m) => ({ role: m.role, content: m.content })),
@@ -35,12 +36,15 @@ export class OpenAIProvider implements AssistantProvider {
         messages,
         tools: TOOLS,
         stream: true,
+        stream_options: { include_usage: true },
+        max_completion_tokens: CHAT_LIMITS.maxOutputTokens,
       });
 
       let text = "";
       let finish: string | null = null;
       const calls = new Map<number, { id: string; name: string; args: string }>();
       for await (const chunk of stream) {
+        if (chunk.usage) onUsage?.(chunk.usage.total_tokens);
         const choice = chunk.choices[0];
         if (!choice) continue;
         if (choice.delta.content) {

@@ -1,9 +1,10 @@
-import { BUSINESS } from "@/content/business";
+import { BUSINESS, CHAT_LIMITS } from "@/content/business";
 import { limited } from "@/lib/api";
 import { clientIp } from "@/lib/rate-limit";
 import { hasValidChatPass, issueChatPass, turnstileEnabled, verifyTurnstile } from "@/lib/turnstile";
 import { dateContext, systemPrompt } from "@/lib/assistant/prompt";
 import { assistantProvider, type ChatTurn } from "@/lib/assistant/providers";
+import { estimateTokens, reserveUsage, type LimitReason } from "@/lib/assistant/usage";
 import { formatTime12, localDate, localTime } from "@/lib/time";
 
 export const maxDuration = 60;
@@ -18,19 +19,26 @@ type StreamEvent =
 
 const FALLBACK_MESSAGE = `En este momento no puedo responder por aquí. Escríbenos por WhatsApp al ${BUSINESS.phoneDisplay} y con gusto te atendemos, o reserva directamente en [Reservar](/reservar). 🤍`;
 
+const LIMIT_MESSAGES: Record<LimitReason, string> = {
+  visitante: `Por hoy llegamos al máximo de mensajes de este chat. Escríbenos por WhatsApp al ${BUSINESS.phoneDisplay} y seguimos ayudándote, o reserva en [Reservar](/reservar). 🤍`,
+  presupuesto: FALLBACK_MESSAGE,
+  "sin-control": FALLBACK_MESSAGE,
+};
+
 function sanitize(raw: unknown): ChatTurn[] | null {
-  if (!Array.isArray(raw) || raw.length === 0 || raw.length > 40) return null;
+  if (!Array.isArray(raw) || raw.length === 0 || raw.length > 200) return null;
   const out: ChatTurn[] = [];
-  for (const m of raw) {
+  // Solo viaja lo reciente: una conversación larga no debe costar cada vez más.
+  for (const m of raw.slice(-CHAT_LIMITS.historyMessages)) {
     if (!m || (m.role !== "user" && m.role !== "assistant") || typeof m.content !== "string") return null;
-    const content = m.content.trim().slice(0, 2000);
+    const content = m.content.trim().slice(0, m.role === "user" ? CHAT_LIMITS.maxChars : 2000);
     if (!content) continue;
     out.push({ role: m.role, content });
   }
   // La conversación debe empezar y terminar con el usuario.
   while (out.length && out[0].role !== "user") out.shift();
   if (!out.length || out[out.length - 1].role !== "user") return null;
-  return out.slice(-24);
+  return out;
 }
 
 export async function POST(req: Request) {
@@ -70,11 +78,25 @@ export async function POST(req: Request) {
 
       const now = new Date();
       const weekday = new Intl.DateTimeFormat("es-CO", { weekday: "long", timeZone: BUSINESS.timezone }).format(now);
+      const system = systemPrompt();
+      const context = dateContext(localDate(now), weekday, formatTime12(localTime(now)));
+      const chars = system.length + context.length + history.reduce((sum, m) => sum + m.content.length, 0);
+
+      const usage = await reserveUsage(clientIp(req), estimateTokens(chars), now);
+      if (!usage.ok) {
+        send({ type: "text", delta: LIMIT_MESSAGES[usage.reason] });
+        send({ type: "done" });
+        controller.close();
+        return;
+      }
+
       let emitted = 0;
+      let tokens = 0;
+      let failed = true;
       try {
         await provider.run({
-          system: systemPrompt(),
-          context: dateContext(localDate(now), weekday, formatTime12(localTime(now))),
+          system,
+          context,
           history,
           onText: (delta) => {
             emitted += delta.length;
@@ -86,13 +108,26 @@ export async function POST(req: Request) {
             send({ type: "rewind", to });
           },
           onStatus: (message) => send({ type: "status", message }),
+          onUsage: (n) => {
+            tokens += n;
+          },
         });
+        failed = false;
         send({ type: "done" });
       } catch (err) {
         console.error(`[chat:${provider.id}/${provider.model}]`, err instanceof Error ? err.message : err);
-        send({ type: "error", message: FALLBACK_MESSAGE });
+        try {
+          send({ type: "error", message: FALLBACK_MESSAGE });
+        } catch {
+          // El visitante cerró la página.
+        }
       } finally {
-        controller.close();
+        await usage.settle(tokens, failed);
+        try {
+          controller.close();
+        } catch {
+          // Ya estaba cerrado.
+        }
       }
     },
   });

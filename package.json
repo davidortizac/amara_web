@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "docs:procesos": "node scripts/generar-procesos.mjs",
     "verificar:despliegue": "node scripts/verificar-despliegue.mjs",
+    "uso:chat": "wrangler d1 execute amara-uso --remote --command \"SELECT clave, total FROM uso WHERE clave LIKE 'tokens-%' ORDER BY clave DESC LIMIT 40\"",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
     "deploy": "opennextjs-cloudflare build && npm run verificar:despliegue && opennextjs-cloudflare deploy",
     "upload": "opennextjs-cloudflare build && npm run verificar:despliegue && opennextjs-cloudflare upload",
