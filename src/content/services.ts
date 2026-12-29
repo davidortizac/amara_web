@@ -472,7 +472,7 @@ export const SERVICES: Service[] = [
     guests: 1,
     professionalsRequired: 1,
     skill: "corporal",
-    image: "/images/corporal-silueta.jpg",
+    image: "/images/corporal-equipo.jpg",
     imageAlt: "Tratamiento con equipo de radiofrecuencia sobre el abdomen",
     includes: ["Valoración del tejido y de tus antecedentes", "Cavitación en la zona", "Radiofrecuencia", "Recomendaciones de hidratación y hábitos"],
     benefits: ["Ayuda a movilizar la grasa localizada", "Mejora la firmeza de la piel", "Ayuda a estilizar el contorno abdominal"],
