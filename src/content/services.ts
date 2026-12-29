@@ -93,7 +93,7 @@ const CBD_NOTE =
   "Usa extracto botánico de CBD de aplicación externa. Si tomas medicamentos o te hacen controles de sustancias, cuéntanos antes de reservar.";
 
 const COUPLE_PREPARATION = [
-  "Reserven con al menos 24 horas de antelación, para contar con ambas terapeutas.",
+  "Reserven con al menos 24 horas de antelación, para coordinar la agenda.",
   "Lleguen 10 minutos antes para instalarse juntos.",
   "Eviten comidas pesadas durante las 2 horas previas.",
   "Infórmennos alergias, lesiones o embarazo de cualquiera de los dos.",
@@ -380,7 +380,7 @@ export const SERVICES: Service[] = [
     includes: [
       "Cabina privada para dos",
       "Prueba de temperatura de las pindas",
-      "Masaje simultáneo con pindas y dos terapeutas",
+      "Masaje para dos con pindas",
       "Cierre de relajación",
     ],
     benefits: ["Suelten tensiones al mismo tiempo", "Relaja los músculos y estimula la circulación", "Tiempo de conexión sin ruido"],
@@ -408,7 +408,7 @@ export const SERVICES: Service[] = [
     imageAlt: "Pareja recibiendo un masaje relajante a la luz de las velas",
     includes: [
       "Cabina privada para dos",
-      "Masaje simultáneo con dos terapeutas",
+      "Masaje para dos",
       "Aceite esencial de lavanda y extracto botánico de CBD",
       "Cierre de relajación",
     ],

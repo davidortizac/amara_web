@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
+import { SCHEDULE } from "@/content/business";
+import type { Professional } from "@/content/professionals";
 import { getService } from "@/content/services";
-import { daySlots, type BusyBlock, type VisitItem } from "@/lib/scheduling";
+import { daySlots as slotsFor, type BusyBlock, type VisitItem } from "@/lib/scheduling";
 import { toInstant } from "@/lib/time";
 
 const item = (id: string, professionalId?: string): VisitItem => ({ service: getService(id)!, professionalId });
+// Equipo de prueba: el motor debe funcionar con varias personas aunque hoy atienda una.
+const pro = (id: string, skills: Professional["skills"]): Professional => ({ id, skills, name: id, role: "", bio: "", years: 1, specialties: [], initials: "" });
+const TEAM = [pro("terapeuta-1", ["masaje"]), pro("terapeuta-2", ["masaje"]), pro("esteticista-1", ["facial", "corporal", "masaje"])];
+const daySlots = (date: string, items: VisitItem[], busy: BusyBlock[], now: Date) => slotsFor(date, items, busy, now, SCHEDULE, TEAM);
 // Lunes 5 de octubre de 2026, consultado el jueves anterior.
 const DAY = "2026-10-05";
 const NOW = toInstant("2026-10-01", "09:00");

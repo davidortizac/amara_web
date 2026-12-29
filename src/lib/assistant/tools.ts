@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { SCHEDULE } from "@/content/business";
-import { PROFESSIONALS } from "@/content/professionals";
+import { bookableOnline, PROFESSIONALS } from "@/content/professionals";
 import { SERVICES, getService } from "@/content/services";
 import { BookingError, getAvailability, getBooking } from "../bookings";
 import { CalendarError } from "../calendar";
@@ -191,6 +191,9 @@ export async function runTool(name: string, rawInput: unknown): Promise<ToolResu
 
       case "crear_enlace_reserva": {
         const input = parsed.data as z.infer<typeof schemas.crear_enlace_reserva>;
+        if (input.servicios.some((id) => !bookableOnline(getService(id)!))) {
+          return { content: "Los rituales en pareja no se reservan en línea: se coordinan por WhatsApp. No entregues enlace de reserva.", isError: true };
+        }
         const qs = new URLSearchParams({ servicios: input.servicios.join(",") });
         if (input.profesional) qs.set("profesional", input.profesional);
         const today = localDate(new Date());

@@ -20,7 +20,7 @@ Configurables en [`src/content/business.ts`](src/content/business.ts) (`SCHEDULE
 - Horarios cada 30 min, pausa de 15 min entre citas, antelación mínima de 3 h y hasta 60 días en adelante.
 - Festivos de Colombia calculados automáticamente (Ley Emiliani), más fechas extra de cierre.
 - Los rituales en pareja exigen 24 h de antelación (`minNoticeHours` en [`services.ts`](src/content/services.ts)).
-- Una visita puede combinar hasta 4 servicios seguidos (máx. 4 h). Cada tramo se asigna a un profesional con la habilidad requerida; los rituales en pareja reservan **dos terapeutas** a la vez.
+- Una visita puede combinar hasta 4 servicios seguidos (máx. 4 h). Cada tramo se asigna a un profesional con la habilidad requerida; los rituales en pareja requieren **dos** y, mientras el equipo sea de una persona, se coordinan por WhatsApp (`bookableOnline`).
 - Cambios y cancelaciones en línea hasta 24 h antes.
 
 ### Cómo se calcula la disponibilidad
@@ -185,7 +185,7 @@ scripts/          ← utilidades (token OAuth de Google, documentación de proce
 
 Todo está marcado con `TODO(propietario)` en el código:
 
-- [ ] Nombres, biografías y fotos reales del equipo (`src/content/professionals.ts`).
+- [ ] Biografía y foto de Lina Marcela Ortiz (`src/content/professionals.ts`).
 - [ ] Dirección, correo de contacto, Facebook y TikTok (hoy no se muestran); confirmar que `@marcelaortizcosmetologa` es el Instagram (`src/content/business.ts`).
 - [ ] Confirmar medios de pago y si se exige abono en algún servicio (`PAYMENT`).
 - [ ] Resolver los puntos de "Por confirmar" en [`docs/procesos.md`](docs/procesos.md) (página Relajantes, duraciones, planes faciales, textos de salud).

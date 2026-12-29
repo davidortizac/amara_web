@@ -34,7 +34,7 @@ ${s.description}
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| ${cop(s.price)} ${s.guests === 2 ? "por pareja" : "por persona"} | ${min(s)} | ${s.guests} | ${s.professionalsRequired} (${team}) | ${s.minNoticeHours ?? c.SCHEDULE.minNoticeHours} h |
+| ${cop(s.price)} ${s.guests === 2 ? "por pareja" : "por persona"} | ${min(s)} | ${s.guests} | ${c.bookableOnline(s) ? `${s.professionalsRequired} (${team})` : `${team} · por WhatsApp`} | ${s.minNoticeHours ?? c.SCHEDULE.minNoticeHours} h |
 ${s.note ? `\n> **Importante:** ${s.note}\n` : ""}
 **Desarrollo de la sesión**
 
@@ -104,8 +104,8 @@ ${plans}
 
 ### Ritual en pareja
 
-1. Se reserva con mínimo 24 horas. La agenda no muestra horarios más próximos.
-2. El sistema bloquea a dos terapeutas a la vez.
+1. Se coordina por WhatsApp, con mínimo 24 horas. La web no lo agenda mientras el equipo tenga una sola persona.
+2. El equipo define cómo atender a las dos personas y bloquea ese espacio en el calendario del propietario.
 3. En la experiencia completa, el equipo confirma al recibirlos el masaje (pindas o lavanda y CBD), la bebida y las restricciones alimentarias.
 
 ### Tratamiento con microagujas o aparatología
@@ -124,6 +124,7 @@ ${plans}
 ## Por confirmar
 
 - [ ] Página 05 del catálogo, **Relajantes**: no se recibió. Se conserva el masaje relajante con aceites del catálogo anterior.
+- [ ] Cómo se atienden los rituales en pareja: el catálogo habla de "ambas terapeutas" y hoy el equipo es una sola persona.
 - [ ] Duraciones marcadas con \\*.
 - [ ] Nombre del ritual de ${cop(360000)}: el catálogo repite "Ritual calma compartida"; aquí se llama "Experiencia completa".
 - [ ] Forma de pago y vigencia de los planes faciales. El catálogo solo las define para moldeo.

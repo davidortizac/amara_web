@@ -20,8 +20,8 @@ import {
   SOCIAL_ICONS,
   Sparkle,
 } from "@/components/icons";
-import { FAQS, HOURS_TEXT, SOCIAL } from "@/content/business";
-import { PROFESSIONALS } from "@/content/professionals";
+import { FAQS, HOURS_TEXT, SOCIAL, whatsappLink } from "@/content/business";
+import { bookableOnline, PROFESSIONALS } from "@/content/professionals";
 import { CATEGORY_ORDER, SERVICES } from "@/content/services";
 import { formatCOP } from "@/lib/pricing";
 import { formatDuration } from "@/lib/time";
@@ -40,19 +40,19 @@ const PILLARS = [
   {
     icon: Shield,
     title: "Manos expertas",
-    text: "Un equipo con formación certificada y años de experiencia, que valora tu caso antes de cada tratamiento con aparatología.",
+    text: "Más de 5 años de experiencia en cosmetología y bienestar, y una valoración antes de cada tratamiento con aparatología.",
   },
 ];
 
 const JOURNEY = [
-  { icon: Calendar, title: "Reserva en minutos", text: "Elige tu experiencia, tu profesional y el horario que prefieras. La confirmación llega a tu correo al instante." },
+  { icon: Calendar, title: "Reserva en minutos", text: "Elige tu experiencia y el horario que prefieras. La confirmación llega a tu correo al instante." },
   { icon: Cup, title: "Te recibimos", text: "Una bienvenida cálida, una infusión y un espacio sereno para que dejes el día afuera." },
   { icon: Sparkle, title: "Tu ritual", text: "Nos adaptamos a lo que tu cuerpo pide hoy. Tú solo respiras y te dejas cuidar." },
   { icon: Leaf, title: "Cuidado posterior", text: "Te llevas recomendaciones personalizadas para prolongar los beneficios en casa." },
 ];
 
 export default function Home() {
-  const totalYears = PROFESSIONALS.reduce((s, p) => s + p.years, 0);
+  const totalYears = Math.max(...PROFESSIONALS.map((p) => p.years));
   const featured = SERVICES.find((s) => s.id === "calma-compartida-completa")!;
   // Una experiencia por sección del catálogo; el resto está en /servicios.
   const highlights = CATEGORY_ORDER.map((c) => {
@@ -91,7 +91,7 @@ export default function Home() {
                 <Clock className="h-4 w-4 text-gold-500" /> Lunes a viernes, 8 a. m. – 5 p. m.
               </li>
               <li className="inline-flex items-center gap-2">
-                <Shield className="h-4 w-4 text-gold-500" /> Profesionales certificados
+                <Shield className="h-4 w-4 text-gold-500" /> Atención personalizada
               </li>
               <li className="inline-flex items-center gap-2">
                 <Diamond className="h-4 w-4 text-gold-500" /> Aromaterapia botánica
@@ -255,9 +255,15 @@ export default function Home() {
                 {featured.description}
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
-                <Link href={`/reservar?servicios=${featured.id}`} className="btn btn-light">
-                  Reservar en pareja
-                </Link>
+                {bookableOnline(featured) ? (
+                  <Link href={`/reservar?servicios=${featured.id}`} className="btn btn-light">
+                    Reservar en pareja
+                  </Link>
+                ) : (
+                  <a href={whatsappLink(`Hola AMARA, quiero reservar: ${featured.name}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-light">
+                    Reservar por WhatsApp
+                  </a>
+                )}
                 <Link href={`/servicios/${featured.slug}`} className="btn border border-gold-300/50 text-cream hover:border-gold-300 hover:bg-white/5">
                   Conocer el ritual
                 </Link>
@@ -266,7 +272,7 @@ export default function Home() {
             <Reveal delay={150} className="grid grid-cols-3 gap-4 text-center">
               {[
                 [`${featured.durationMin}′`, "de ritual para dos"],
-                ["2", "terapeutas sincronizados"],
+                ["60′", "de masaje de aromaterapia"],
                 ["100%", "privado para ustedes"],
               ].map(([n, l]) => (
                 <div key={l} className="rounded-3xl border border-gold-300/25 bg-white/5 px-3 py-8 backdrop-blur">
@@ -283,11 +289,10 @@ export default function Home() {
       {/* EQUIPO */}
       <section id="equipo" className="py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading eyebrow="Nuestro equipo" title={<>Manos que <span className="italic text-plum">saben cuidar</span></>}>
-            Más de {totalYears} años de experiencia combinada en masoterapia, estética facial y tratamientos corporales.
-            Puedes elegir a tu profesional al reservar.
+          <SectionHeading eyebrow="Quien te atiende" title={<>Manos que <span className="italic text-plum">saben cuidar</span></>}>
+            Más de {totalYears} años de experiencia en cuidado facial, masajes y tratamientos corporales.
           </SectionHeading>
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-16 flex flex-wrap justify-center gap-6 *:w-full *:max-w-md">
             {PROFESSIONALS.map((p, i) => (
               <Reveal key={p.id} delay={i * 100} className="group rounded-[28px] bg-white p-7 text-center ring-1 ring-sand-200 transition-all duration-700 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(82,26,52,0.45)]">
                 <div className="relative mx-auto h-24 w-24">
@@ -300,7 +305,7 @@ export default function Home() {
                 <p className="mt-1 text-sm uppercase tracking-[0.16em] text-gold-600">{p.role}</p>
                 <p className="mt-4 text-sm leading-relaxed text-ink-soft">{p.bio}</p>
                 <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-rose-50 px-4 py-1.5 text-xs text-wine-700">
-                  <Diamond className="h-3.5 w-3.5 text-gold-500" /> {p.years} años de experiencia
+                  <Diamond className="h-3.5 w-3.5 text-gold-500" /> Más de {p.years} años de experiencia
                 </p>
               </Reveal>
             ))}

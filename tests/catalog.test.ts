@@ -2,7 +2,7 @@ import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BUSINESS } from "@/content/business";
 import { PLANS, planSavings } from "@/content/plans";
-import { professionalsFor } from "@/content/professionals";
+import { bookableOnline, professionalsFor } from "@/content/professionals";
 import { SERVICES } from "@/content/services";
 
 describe("catálogo", () => {
@@ -11,7 +11,8 @@ describe("catálogo", () => {
     expect(new Set(SERVICES.map((s) => s.slug)).size).toBe(SERVICES.length);
     for (const s of SERVICES) {
       expect(existsSync(`public${s.image}`), s.image).toBe(true);
-      expect(professionalsFor(s.skill).length, s.id).toBeGreaterThanOrEqual(s.professionalsRequired);
+      expect(professionalsFor(s.skill).length, s.id).toBeGreaterThan(0);
+      if (s.professionalsRequired === 1) expect(bookableOnline(s), s.id).toBe(true);
     }
   });
 

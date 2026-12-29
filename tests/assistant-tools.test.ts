@@ -27,14 +27,23 @@ describe("herramientas de Alma", () => {
   it("genera un enlace de reserva precargado", async () => {
     const fecha = addDays(localDate(new Date()), 10);
     const r = await runTool("crear_enlace_reserva", {
-      servicios: ["calma-compartida-completa"],
+      servicios: ["ritual-luminoso"],
       fecha,
       hora: "10:00",
-      profesional: "terapeuta-1",
+      profesional: "lina-ortiz",
     });
     expect(JSON.parse(r.content).enlace).toBe(
-      `/reservar?servicios=calma-compartida-completa&profesional=terapeuta-1&fecha=${fecha}&hora=10%3A00`,
+      `/reservar?servicios=ritual-luminoso&profesional=lina-ortiz&fecha=${fecha}&hora=10%3A00`,
     );
+  });
+
+  it("no ofrece reserva en línea de los rituales en pareja con una sola profesional", async () => {
+    const link = await runTool("crear_enlace_reserva", { servicios: ["hechizo-herbal"] });
+    expect(link.isError).toBe(true);
+    const day = addDays(localDate(new Date()), 5);
+    const slots = await runTool("consultar_disponibilidad", { servicios: ["hechizo-herbal"], fecha_desde: day });
+    expect(slots.isError).toBe(true);
+    expect(slots.content).toMatch(/WhatsApp/);
   });
 
   it("corrige el año cuando el modelo entrega una fecha pasada", async () => {

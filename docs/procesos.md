@@ -33,7 +33,7 @@ Limpieza superficial y suave para renovar tu piel, finalizada con mascarillas hi
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $100.000 por persona | 60 min \* | 1 | 1 (Esteticista facial y corporal) | 3 h |
+| $100.000 por persona | 60 min \* | 1 | 1 (Lina Marcela Ortiz) | 3 h |
 
 **Desarrollo de la sesión**
 
@@ -66,7 +66,7 @@ Limpieza con extracción detallada e hidratación personalizada, potenciada con 
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $160.000 por persona | 90 min \* | 1 | 1 (Esteticista facial y corporal) | 3 h |
+| $160.000 por persona | 90 min \* | 1 | 1 (Lina Marcela Ortiz) | 3 h |
 
 **Desarrollo de la sesión**
 
@@ -101,7 +101,7 @@ Limpieza profunda seguida de microagujas con principios activos que promueven la
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $250.000 por persona | 90 min \* | 1 | 1 (Esteticista facial y corporal) | 3 h |
+| $250.000 por persona | 90 min \* | 1 | 1 (Lina Marcela Ortiz) | 3 h |
 
 > **Importante:** Usa microagujas, por lo que requiere valoración previa. Si tu piel no está lista ese día, adaptamos la sesión o la reprogramamos.
 
@@ -148,7 +148,7 @@ Masaje con pindas: saquitos de tela calientes rellenos de hierbas aromáticas, f
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $160.000 por persona | 60 min | 1 | 1 (Terapeuta de masaje senior, Terapeuta de masaje, Esteticista facial y corporal) | 3 h |
+| $160.000 por persona | 60 min | 1 | 1 (Lina Marcela Ortiz) | 3 h |
 
 **Desarrollo de la sesión**
 
@@ -181,7 +181,7 @@ Una experiencia de relajación superior que combina maniobras suaves y descontra
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $170.000 por persona | 60 min | 1 | 1 (Terapeuta de masaje senior, Terapeuta de masaje, Esteticista facial y corporal) | 3 h |
+| $170.000 por persona | 60 min | 1 | 1 (Lina Marcela Ortiz) | 3 h |
 
 > **Importante:** Usa extracto botánico de CBD de aplicación externa. Si tomas medicamentos o te hacen controles de sustancias, cuéntanos antes de reservar.
 
@@ -218,7 +218,7 @@ Utilizamos exclusivas sinergias de aceites esenciales puros que funden la tensi�
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $180.000 por persona | 90 min | 1 | 1 (Terapeuta de masaje senior, Terapeuta de masaje, Esteticista facial y corporal) | 3 h |
+| $180.000 por persona | 90 min | 1 | 1 (Lina Marcela Ortiz) | 3 h |
 
 **Desarrollo de la sesión**
 
@@ -255,18 +255,18 @@ Masaje para dos con pindas: saquitos de tela calientes rellenos de hierbas arom�
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $160.000 por pareja | 60 min \* | 2 | 2 (Terapeuta de masaje senior, Terapeuta de masaje, Esteticista facial y corporal) | 24 h |
+| $160.000 por pareja | 60 min \* | 2 | Lina Marcela Ortiz · por WhatsApp | 24 h |
 
 **Desarrollo de la sesión**
 
 1. Cabina privada para dos
 2. Prueba de temperatura de las pindas
-3. Masaje simultáneo con pindas y dos terapeutas
+3. Masaje para dos con pindas
 4. Cierre de relajación
 
 **Preparación**
 
-- Reserven con al menos 24 horas de antelación, para contar con ambas terapeutas.
+- Reserven con al menos 24 horas de antelación, para coordinar la agenda.
 - Lleguen 10 minutos antes para instalarse juntos.
 - Eviten comidas pesadas durante las 2 horas previas.
 - Infórmennos alergias, lesiones o embarazo de cualquiera de los dos.
@@ -289,20 +289,20 @@ Una experiencia de relajación superior para dos que combina maniobras suaves y 
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $170.000 por pareja | 60 min \* | 2 | 2 (Terapeuta de masaje senior, Terapeuta de masaje, Esteticista facial y corporal) | 24 h |
+| $170.000 por pareja | 60 min \* | 2 | Lina Marcela Ortiz · por WhatsApp | 24 h |
 
 > **Importante:** Usa extracto botánico de CBD de aplicación externa. Si tomas medicamentos o te hacen controles de sustancias, cuéntanos antes de reservar.
 
 **Desarrollo de la sesión**
 
 1. Cabina privada para dos
-2. Masaje simultáneo con dos terapeutas
+2. Masaje para dos
 3. Aceite esencial de lavanda y extracto botánico de CBD
 4. Cierre de relajación
 
 **Preparación**
 
-- Reserven con al menos 24 horas de antelación, para contar con ambas terapeutas.
+- Reserven con al menos 24 horas de antelación, para coordinar la agenda.
 - Lleguen 10 minutos antes para instalarse juntos.
 - Eviten comidas pesadas durante las 2 horas previas.
 - Infórmennos alergias, lesiones o embarazo de cualquiera de los dos.
@@ -325,7 +325,7 @@ Masaje de aromaterapia en pareja, a elección entre pindas o lavanda y CBD, con 
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $360.000 por pareja | 90 min \* | 2 | 2 (Terapeuta de masaje senior, Terapeuta de masaje, Esteticista facial y corporal) | 24 h |
+| $360.000 por pareja | 90 min \* | 2 | Lina Marcela Ortiz · por WhatsApp | 24 h |
 
 > **Importante:** Si eligen lavanda y CBD, tengan en cuenta que usa extracto botánico de aplicación externa. El vino es solo para mayores de 18 años.
 
@@ -339,7 +339,7 @@ Masaje de aromaterapia en pareja, a elección entre pindas o lavanda y CBD, con 
 
 **Preparación**
 
-- Reserven con al menos 24 horas de antelación, para contar con ambas terapeutas.
+- Reserven con al menos 24 horas de antelación, para coordinar la agenda.
 - Lleguen 10 minutos antes para instalarse juntos.
 - Eviten comidas pesadas durante las 2 horas previas.
 - Infórmennos alergias, lesiones o embarazo de cualquiera de los dos.
@@ -370,7 +370,7 @@ Terapia focalizada que combina cavitación y radiofrecuencia para movilizar la g
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $130.000 por persona | 60 min \* | 1 | 1 (Esteticista facial y corporal) | 3 h |
+| $130.000 por persona | 60 min \* | 1 | 1 (Lina Marcela Ortiz) | 3 h |
 
 > **Importante:** Hacemos una valoración antes de usar aparatología. Los resultados varían según el tipo de tejido (grasa, líquido o flacidez) y se potencian con hidratación y buenos hábitos.
 
@@ -410,7 +410,7 @@ Protocolo diseñado para mejorar la textura y apariencia de la piel de naranja. 
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $145.000 por persona | 60 min \* | 1 | 1 (Esteticista facial y corporal) | 3 h |
+| $145.000 por persona | 60 min \* | 1 | 1 (Lina Marcela Ortiz) | 3 h |
 
 > **Importante:** Hacemos una valoración antes de usar aparatología. Los resultados varían según el tipo de tejido (grasa, líquido o flacidez) y se potencian con hidratación y buenos hábitos.
 
@@ -450,7 +450,7 @@ Sesión intensiva de 2 horas con aparatología personalizada según tu necesidad
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $210.000 por persona | 120 min | 1 | 1 (Esteticista facial y corporal) | 3 h |
+| $210.000 por persona | 120 min | 1 | 1 (Lina Marcela Ortiz) | 3 h |
 
 > **Importante:** Hacemos una valoración antes de usar aparatología. Los resultados varían según el tipo de tejido (grasa, líquido o flacidez) y se potencian con hidratación y buenos hábitos.
 
@@ -523,8 +523,8 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 
 ### Ritual en pareja
 
-1. Se reserva con mínimo 24 horas. La agenda no muestra horarios más próximos.
-2. El sistema bloquea a dos terapeutas a la vez.
+1. Se coordina por WhatsApp, con mínimo 24 horas. La web no lo agenda mientras el equipo tenga una sola persona.
+2. El equipo define cómo atender a las dos personas y bloquea ese espacio en el calendario del propietario.
 3. En la experiencia completa, el equipo confirma al recibirlos el masaje (pindas o lavanda y CBD), la bebida y las restricciones alimentarias.
 
 ### Tratamiento con microagujas o aparatología
@@ -543,6 +543,7 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 ## Por confirmar
 
 - [ ] Página 05 del catálogo, **Relajantes**: no se recibió. Se conserva el masaje relajante con aceites del catálogo anterior.
+- [ ] Cómo se atienden los rituales en pareja: el catálogo habla de "ambas terapeutas" y hoy el equipo es una sola persona.
 - [ ] Duraciones marcadas con \*.
 - [ ] Nombre del ritual de $360.000: el catálogo repite "Ritual calma compartida"; aquí se llama "Experiencia completa".
 - [ ] Forma de pago y vigencia de los planes faciales. El catálogo solo las define para moldeo.

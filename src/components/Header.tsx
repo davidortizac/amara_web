@@ -9,7 +9,7 @@ import { Close, Menu } from "./icons";
 const NAV = [
   { href: "/servicios", label: "Servicios" },
   { href: "/#experiencia", label: "Experiencia" },
-  { href: "/#equipo", label: "Equipo" },
+  { href: "/#equipo", label: "Tu especialista" },
   { href: "/mis-reservas", label: "Mis reservas" },
 ];
 

@@ -104,7 +104,7 @@ export const POLICIES = {
 export const FAQS = [
   {
     q: "¿Cómo reservo mi cita?",
-    a: "Desde la sección Reservar eliges uno o varios servicios, tu profesional (o te asignamos el ideal), el día y la hora. La cita queda confirmada al instante y te llega la invitación a tu correo.",
+    a: "Desde la sección Reservar eliges uno o varios servicios, el día y la hora. La cita queda confirmada al instante y te llega la invitación a tu correo.",
   },
   {
     q: "¿Puedo combinar varios servicios en una misma visita?",
@@ -128,7 +128,7 @@ export const FAQS = [
   },
   {
     q: "¿Con cuánta anticipación reservamos un ritual en pareja?",
-    a: "Con mínimo 24 horas, para garantizar que las dos terapeutas estén disponibles al mismo tiempo.",
+    a: "Con mínimo 24 horas. Escríbenos por WhatsApp y coordinamos contigo el día y la hora.",
   },
   {
     q: "¿Los tratamientos con microagujas o aparatología tienen requisitos?",

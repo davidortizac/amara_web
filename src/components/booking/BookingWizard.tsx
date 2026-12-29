@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { PACKAGE_DISCOUNTS, POLICIES, SCHEDULE, whatsappLink } from "@/content/business";
-import { PROFESSIONALS } from "@/content/professionals";
+import { bookableOnline, PROFESSIONALS, SOLO } from "@/content/professionals";
 import { CATEGORY_LABELS, CATEGORY_ORDER, getService, SERVICES } from "@/content/services";
 import type { BookingView } from "@/lib/bookings";
 import { formatCOP, quote, quoteAsText } from "@/lib/pricing";
@@ -18,13 +18,20 @@ import { DateTimePicker } from "./DateTimePicker";
 
 const STEPS = ["Experiencia", "Profesional", "Fecha y hora", "Tus datos"] as const;
 
+/** Con una sola profesional, el paso 2 (índice 1) se omite. */
+const VISIBLE_STEPS = STEPS.map((label, i) => ({ label, i })).filter(({ i }) => !(SOLO && i === 1));
+const stepFrom = (step: number, dir: 1 | -1) => (SOLO && step + dir === 1 ? step + 2 * dir : step + dir);
+
 type Contact = { name: string; email: string; phone: string; notes: string; accept: boolean; healthConsent: boolean; website: string };
 
 type Initial = { step: number; selected: string[]; prefs: Record<string, string>; date: string | null; time: string | null };
 
 /** Estado inicial a partir de la URL (enlaces de servicios o del asistente). */
 function fromParams(params: URLSearchParams): Initial {
-  const ids = [...new Set((params.get("servicios") ?? "").split(",").filter((id) => getService(id)))].slice(0, 4);
+  const ids = [...new Set((params.get("servicios") ?? "").split(",").filter((id) => {
+    const s = getService(id);
+    return s && bookableOnline(s);
+  }))].slice(0, 4);
   const init: Initial = { step: 0, selected: ids, prefs: {}, date: null, time: null };
   if (!ids.length) return init;
   const pro = PROFESSIONALS.find((p) => p.id === params.get("profesional"));
@@ -40,7 +47,7 @@ function fromParams(params: URLSearchParams): Initial {
     if (valid && t && /^\d{2}:\d{2}$/.test(t)) init.time = t;
     init.step = 2;
   } else if (params.get("paquete") !== "1") {
-    init.step = 1;
+    init.step = SOLO ? 2 : 1;
   }
   return init;
 }
@@ -164,7 +171,7 @@ export function BookingWizard() {
     <div ref={topRef} className="scroll-mt-28">
       {/* Pasos */}
       <ol className="mx-auto mb-12 flex max-w-3xl items-center justify-between gap-2">
-        {STEPS.map((label, i) => {
+        {VISIBLE_STEPS.map(({ label, i }, n) => {
           const done = i < step;
           const active = i === step;
           return (
@@ -184,11 +191,11 @@ export function BookingWizard() {
                         : "border-sand-200 bg-white/60 text-ink-soft"
                   }`}
                 >
-                  {done ? <Check className="h-4 w-4" /> : i + 1}
+                  {done ? <Check className="h-4 w-4" /> : n + 1}
                 </span>
                 <span className={`text-[0.68rem] uppercase tracking-[0.16em] sm:text-xs ${active ? "text-wine-800" : "text-ink-soft"}`}>{label}</span>
               </button>
-              {i < STEPS.length - 1 && <span className={`mx-1 hidden h-px flex-1 sm:block ${done ? "bg-gold-400" : "bg-sand-200"}`} />}
+              {n < VISIBLE_STEPS.length - 1 && <span className={`mx-1 hidden h-px flex-1 sm:block ${done ? "bg-gold-400" : "bg-sand-200"}`} />}
             </li>
           );
         })}
@@ -203,10 +210,10 @@ export function BookingWizard() {
               <p className="mt-3 text-ink-soft">
                 Elige una experiencia o combina hasta cuatro para crear tu propio paquete. Se realizan una tras otra en la misma visita.
               </p>
-              {CATEGORY_ORDER.map((cat) => (
+              {CATEGORY_ORDER.filter((cat) => SERVICES.some((s) => s.category === cat && bookableOnline(s))).map((cat) => (
               <div key={cat} role="group" aria-label={CATEGORY_LABELS[cat]} className="mt-8 grid gap-4">
                 <h3 className="text-2xl">{CATEGORY_LABELS[cat]}</h3>
-                {SERVICES.filter((s) => s.category === cat).map((s) => {
+                {SERVICES.filter((s) => s.category === cat && bookableOnline(s)).map((s) => {
                   const on = selected.includes(s.id);
                   const order = selected.indexOf(s.id) + 1;
                   return (
@@ -252,6 +259,16 @@ export function BookingWizard() {
                 })}
               </div>
               ))}
+
+              {SERVICES.some((s) => !bookableOnline(s)) && (
+                <p className="mt-8 rounded-[24px] bg-rose-50 p-6 text-sm text-wine-800 ring-1 ring-rose-200">
+                  ¿Buscas un ritual en pareja? Lo coordinamos contigo por{" "}
+                  <a href={whatsappLink("Hola AMARA, quiero reservar un ritual en pareja.")} target="_blank" rel="noopener noreferrer" className="text-plum underline decoration-gold-400 underline-offset-2">
+                    WhatsApp
+                  </a>
+                  , con mínimo 24 horas de antelación.
+                </p>
+              )}
 
               {selected.length > 1 && (
                 <div className="mt-8 rounded-[24px] bg-rose-50 p-6 ring-1 ring-rose-200">
@@ -426,7 +443,7 @@ export function BookingWizard() {
           {step < 3 && (
             <div className="mt-10 flex items-center justify-between gap-4">
               {step > 0 ? (
-                <button type="button" onClick={() => goTo(step - 1)} className="btn btn-ghost">
+                <button type="button" onClick={() => goTo(stepFrom(step, -1))} className="btn btn-ghost">
                   <ArrowLeft className="h-4 w-4" /> Atrás
                 </button>
               ) : (
@@ -434,7 +451,7 @@ export function BookingWizard() {
                   ¿Dudas? Pregúntale a Alma
                 </button>
               )}
-              <button type="button" disabled={!canContinue} onClick={() => goTo(step + 1)} className="btn btn-primary">
+              <button type="button" disabled={!canContinue} onClick={() => goTo(stepFrom(step, 1))} className="btn btn-primary">
                 Continuar <ArrowRight className="h-4 w-4" />
               </button>
             </div>

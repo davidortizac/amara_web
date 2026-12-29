@@ -1,6 +1,6 @@
 import { BUSINESS, FAQS, HOURS_TEXT, PACKAGE_DISCOUNTS, PAYMENT, POLICIES, SCHEDULE, SOCIAL } from "@/content/business";
 import { PLAN_HOW_TO, PLAN_LABELS, PLAN_TERMS, PLANS, planContents, planSavings } from "@/content/plans";
-import { PROFESSIONALS } from "@/content/professionals";
+import { bookableOnline, PROFESSIONALS, SOLO } from "@/content/professionals";
 import { CATEGORY_LABELS, SERVICES } from "@/content/services";
 import { formatCOP } from "../pricing";
 
@@ -19,6 +19,7 @@ function servicesBlock(): string {
       `- Cuidados posteriores: ${s.aftercare.join(" ")}`,
       `- No recomendado si: ${s.contraindications.join("; ")}`,
       s.minNoticeHours ? `- Antelación mínima: ${s.minNoticeHours} horas` : "",
+      bookableOnline(s) ? "" : `- Reserva: no se agenda en línea. Se coordina por WhatsApp ${BUSINESS.phoneDisplay}`,
       s.note ? `- Importante: ${s.note}` : "",
       `- Página: /servicios/${s.slug}`,
     ]
@@ -35,7 +36,7 @@ function plansBlock(): string {
 
 function teamBlock(): string {
   return PROFESSIONALS.map(
-    (p) => `- ${p.name} (id: ${p.id}) — ${p.role}. ${p.years} años de experiencia. Atiende: ${p.specialties.join(", ")}.`,
+    (p) => `- ${p.name} (id: ${p.id}) — ${p.role}. Más de ${p.years} años de experiencia. Atiende: ${p.specialties.join(", ")}.`,
   ).join("\n");
 }
 
@@ -92,7 +93,7 @@ ${PLAN_HOW_TO} No se pueden comprar ni reservar completos en la web: para compra
 ${plansBlock()}
 
 ## Equipo
-Si la persona no tiene preferencia, el sistema asigna al profesional ideal disponible. Los rituales en pareja se realizan con dos terapeutas a la vez.
+${SOLO ? "Una sola persona atiende todos los servicios; no preguntes por preferencia de profesional." : "Si la persona no tiene preferencia, el sistema asigna al profesional ideal disponible."}
 ${teamBlock()}
 
 ## Pagos

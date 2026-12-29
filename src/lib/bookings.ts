@@ -1,7 +1,7 @@
 import "server-only";
 import { randomInt } from "node:crypto";
 import { BUSINESS, POLICIES, SCHEDULE } from "@/content/business";
-import { getProfessional, PROFESSIONALS } from "@/content/professionals";
+import { bookableOnline, getProfessional, PROFESSIONALS } from "@/content/professionals";
 import { getService } from "@/content/services";
 import { calendar, type BookingMeta, type CalendarEvent } from "./calendar";
 import { quote, formatCOP, type Quote } from "./pricing";
@@ -53,6 +53,9 @@ export function toVisitItems(items: ItemRequest[]): VisitItem[] {
     if (!it || typeof it.serviceId !== "string") throw new BookingError("Servicio inválido.");
     const service = getService(it.serviceId);
     if (!service) throw new BookingError(`Servicio desconocido: ${it.serviceId}`);
+    if (!bookableOnline(service)) {
+      throw new BookingError(`${service.name} se coordina por WhatsApp (${BUSINESS.phoneDisplay}), con mínimo ${service.minNoticeHours ?? SCHEDULE.minNoticeHours} horas de antelación.`);
+    }
     if (seen.has(service.id)) continue;
     seen.add(service.id);
     let professionalId: string | undefined;

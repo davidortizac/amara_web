@@ -19,7 +19,7 @@ export default function ReservarPage() {
             Tu momento <span className="italic text-plum">empieza aquí</span>
           </h1>
           <p className="mx-auto mt-5 max-w-xl animate-fade-up text-lg text-ink-soft [animation-delay:240ms]">
-            Diseña tu visita en cuatro pasos. Verás la disponibilidad real y tu cotización en todo momento.
+            Diseña tu visita en pocos pasos. Verás la disponibilidad real y tu cotización en todo momento.
           </p>
         </div>
       </section>
