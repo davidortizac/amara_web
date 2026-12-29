@@ -10,9 +10,10 @@
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "docs:procesos": "node scripts/generar-procesos.mjs",
+    "verificar:despliegue": "node scripts/verificar-despliegue.mjs",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
-    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "deploy": "opennextjs-cloudflare build && npm run verificar:despliegue && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && npm run verificar:despliegue && opennextjs-cloudflare upload",
     "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts"
   },
   "dependencies": {

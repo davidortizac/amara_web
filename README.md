@@ -114,10 +114,10 @@ Para esta prueba con el calendario de prueba, agrega `ALLOW_MOCK_CALENDAR=true`.
 3. **Turnstile.** En *Turnstile → Add widget* registra el dominio (y `localhost` para pruebas). Obtienes una *site key* (pública) y una *secret key*.
 4. **Conectar GitHub (despliegue automático).** En *Workers & Pages → Create → Import a repository* elige `davidortizac/amara_web`:
    - Build command: `npx opennextjs-cloudflare build`
-   - Deploy command: `npx opennextjs-cloudflare deploy`
+   - Deploy command: `npm run verificar:despliegue && npx opennextjs-cloudflare deploy`
    - *Build variables*: `NEXT_PUBLIC_SITE_URL` (p. ej. `https://amaraspa.com.co`) y `NEXT_PUBLIC_TURNSTILE_SITE_KEY`. Se incrustan al compilar.
 
-   Cada `git push` a `main` desplegará una nueva versión. Alternativa manual: `npx wrangler login` y luego `npm run deploy`, **desde una copia limpia sin `.env.local` ni `.dev.vars`**: OpenNext incrusta esas variables en el Worker, incluidas las claves y el calendario de prueba.
+   Cada `git push` a `main` desplegará una nueva versión. Alternativa manual: `npx wrangler login` y luego `npm run deploy`, **desde una copia limpia sin `.env.local` ni `.dev.vars`**: OpenNext incrusta esas variables en el Worker, incluidas las claves y el calendario de prueba. `npm run deploy` se detiene si las encuentra.
 5. **Secretos de runtime.** En el Worker `amara-web` → *Settings → Variables and Secrets*, agrégalos como tipo **Secret**: los secretos se conservan entre despliegues, las variables de texto creadas en el panel no.
 
    | Secreto | Valor |
@@ -186,7 +186,7 @@ scripts/          ← utilidades (token OAuth de Google, documentación de proce
 Todo está marcado con `TODO(propietario)` en el código:
 
 - [ ] Nombres, biografías y fotos reales del equipo (`src/content/professionals.ts`).
-- [ ] Dirección, correo de contacto (hoy no se muestra ninguno), Facebook y TikTok reales; confirmar que `@marcelaortizcosmetologa` es el Instagram (`src/content/business.ts`).
+- [ ] Dirección, correo de contacto, Facebook y TikTok (hoy no se muestran); confirmar que `@marcelaortizcosmetologa` es el Instagram (`src/content/business.ts`).
 - [ ] Confirmar medios de pago y si se exige abono en algún servicio (`PAYMENT`).
 - [ ] Resolver los puntos de "Por confirmar" en [`docs/procesos.md`](docs/procesos.md) (página Relajantes, duraciones, planes faciales, textos de salud).
 - [ ] Reemplazar las fotos de `public/images/` (recortadas del catálogo en baja resolución) por los originales en alta calidad.

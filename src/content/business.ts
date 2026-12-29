@@ -12,7 +12,8 @@ export const BUSINESS = {
   description:
     "Spa de bienestar integral: rituales faciales, aromaterapia, masajes relajantes, experiencias en pareja y moldeo corporal, en un espacio diseñado para que te sientas especial desde el primer momento.",
   city: "Colombia",
-  address: "Dirección por definir",
+  // TODO(propietario): reemplazar por la dirección real.
+  address: "Te compartimos la ubicación por WhatsApp",
   mapsUrl: "",
   phoneDisplay: "+57 3053422547",
   /** Solo dígitos, con indicativo de país. Se usa para enlaces de WhatsApp. */
@@ -33,8 +34,7 @@ export const SITE_URL = (
 
 export const SOCIAL = [
   { id: "instagram", label: "Instagram", handle: "@marcelaortizcosmetologa", url: "https://instagram.com/marcelaortizcosmetologa" },
-  { id: "facebook", label: "Facebook", handle: "AMARA Spa", url: "https://facebook.com/" },
-  { id: "tiktok", label: "TikTok", handle: "@amara.spa", url: "https://tiktok.com/" },
+  // TODO(propietario): agregar Facebook y TikTok (ids "facebook" y "tiktok") cuando existan las cuentas.
 ] as const;
 
 /**
