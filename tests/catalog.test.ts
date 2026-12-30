@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { BUSINESS } from "@/content/business";
 import { PLANS, planSavings } from "@/content/plans";
 import { bookableOnline, professionalsFor } from "@/content/professionals";
-import { SERVICES } from "@/content/services";
+import { CATEGORY_ORDER, getService, SERVICES } from "@/content/services";
 
 describe("catálogo", () => {
   it("tiene ids y slugs únicos, imágenes existentes y equipo suficiente", () => {
@@ -14,6 +14,13 @@ describe("catálogo", () => {
       expect(professionalsFor(s.skill).length, s.id).toBeGreaterThan(0);
       if (s.professionalsRequired === 1) expect(bookableOnline(s), s.id).toBe(true);
     }
+  });
+
+  it("no deja secciones vacías y respeta los precios por pareja", () => {
+    for (const c of CATEGORY_ORDER) expect(SERVICES.some((s) => s.category === c), c).toBe(true);
+    expect(getService("masaje-aceites")).toBeUndefined();
+    expect(getService("hechizo-herbal")!.price).toBe(235_000);
+    expect(getService("calma-compartida")!.price).toBe(290_000);
   });
 
   it("los ahorros de los planes de moldeo coinciden con los impresos en el catálogo", () => {

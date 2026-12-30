@@ -123,7 +123,6 @@ ${plans}
 
 ## Por confirmar
 
-- [ ] Página 05 del catálogo, **Relajantes**: no se recibió. Se conserva el masaje relajante con aceites del catálogo anterior.
 - [ ] Cómo se atienden los rituales en pareja: el catálogo habla de "ambas terapeutas" y hoy el equipo es una sola persona.
 - [ ] Duraciones marcadas con \\*.
 - [ ] Nombre del ritual de ${cop(360000)}: el catálogo repite "Ritual calma compartida"; aquí se llama "Experiencia completa".

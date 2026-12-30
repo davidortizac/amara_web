@@ -7,7 +7,7 @@
  * `npm run docs:procesos`. Los planes de varias sesiones están en plans.ts.
  */
 
-export type ServiceCategory = "facial" | "aromaterapia" | "masajes" | "parejas" | "corporal";
+export type ServiceCategory = "facial" | "aromaterapia" | "parejas" | "corporal";
 
 export type Service = {
   id: string;
@@ -46,12 +46,11 @@ export type Service = {
 export type Skill = "masaje" | "facial" | "corporal";
 
 /** Orden y nombres de las secciones, como en el catálogo. */
-export const CATEGORY_ORDER: ServiceCategory[] = ["facial", "aromaterapia", "masajes", "parejas", "corporal"];
+export const CATEGORY_ORDER: ServiceCategory[] = ["facial", "aromaterapia", "parejas", "corporal"];
 
 export const CATEGORY_LABELS: Record<ServiceCategory, string> = {
   facial: "Facial",
   aromaterapia: "Aromaterapia",
-  masajes: "Relajantes",
   parejas: "Parejas",
   corporal: "Corporal",
 };
@@ -311,53 +310,6 @@ export const SERVICES: Service[] = [
     note: CBD_NOTE,
   },
 
-  /* -------------------------- Relajantes --------------------------
-   * La página 05 del catálogo (Relajantes) no se ha recibido: se conserva el
-   * masaje del catálogo anterior hasta tenerla. */
-  {
-    id: "masaje-aceites",
-    slug: "masaje-relajante-aceites-esenciales",
-    name: "Masaje relajante con aceites esenciales",
-    shortName: "Masaje relajante",
-    category: "masajes",
-    tagline: "Un viaje sensorial hacia la calma absoluta.",
-    description:
-      "Utilizamos exclusivas sinergias de aceites esenciales puros que funden la tensión muscular, equilibran tu energía y guían tu cuerpo hacia un estado de paz profunda.",
-    durationMin: 90,
-    price: 180_000,
-    guests: 1,
-    professionalsRequired: 1,
-    skill: "masaje",
-    image: "/images/masaje-aceites.jpg",
-    imageAlt: "Terapeuta realizando un masaje relajante de espalda con aceites esenciales",
-    includes: [
-      "Consulta breve para elegir tu sinergia de aceites",
-      "Masaje de cuerpo completo con maniobras relajantes",
-      "Aromaterapia y música ambiental",
-      "Infusión de cortesía al finalizar",
-    ],
-    benefits: [
-      "Libera la tensión muscular acumulada",
-      "Reduce el estrés y mejora la calidad del sueño",
-      "Equilibra la energía y el estado de ánimo",
-    ],
-    preparation: [
-      "Llega 10 minutos antes para instalarte con calma.",
-      "Evita comidas pesadas durante las 2 horas previas.",
-      "Cuéntanos si tienes alergias a aceites, fragancias o frutos secos.",
-      "Informa lesiones, cirugías recientes o si estás en embarazo.",
-    ],
-    aftercare: [
-      "Hidrátate muy bien durante el resto del día.",
-      "Si puedes, evita la ducha caliente inmediata para prolongar el efecto de los aceites.",
-    ],
-    contraindications: [
-      "Fiebre o procesos infecciosos activos",
-      "Lesiones o heridas abiertas en la zona a tratar",
-      "Trombosis o problemas circulatorios no controlados",
-    ],
-    badge: "Favorito",
-  },
   /* ---------------------------- Parejas ---------------------------- */
   {
     id: "hechizo-herbal",
@@ -370,7 +322,7 @@ export const SERVICES: Service[] = [
       "Masaje para dos con pindas: saquitos de tela calientes rellenos de hierbas aromáticas, flores y especias. El calor suave y los aceites que liberan relajan los músculos tensos y brindan una sensación envolvente de paz y calidez.",
     durationMin: 60,
     durationEstimated: true,
-    price: 160_000,
+    price: 235_000,
     guests: 2,
     professionalsRequired: 2,
     skill: "masaje",
@@ -399,7 +351,7 @@ export const SERVICES: Service[] = [
       "Una experiencia de relajación superior para dos que combina maniobras suaves y descontracturantes con aceite esencial de lavanda y extracto botánico de CBD. Ideal cuando ambos acumulan estrés o fatiga muscular y quieren descansar mejor.",
     durationMin: 60,
     durationEstimated: true,
-    price: 170_000,
+    price: 290_000,
     guests: 2,
     professionalsRequired: 2,
     skill: "masaje",

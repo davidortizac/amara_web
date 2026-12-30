@@ -15,9 +15,8 @@ Fuente de precios, nombres y descripciones: catálogo de diciembre de 2026 (imá
 | Facial | Ritual Porcelana | $250.000 | 90 min \* |
 | Aromaterapia | Ritual herbolario | $160.000 | 60 min |
 | Aromaterapia | Ritual pura calma | $170.000 | 60 min |
-| Relajantes | Masaje relajante con aceites esenciales | $180.000 | 90 min |
-| Parejas | Ritual hechizo herbal en pareja | $160.000 por pareja | 60 min \* |
-| Parejas | Ritual calma compartida en pareja | $170.000 por pareja | 60 min \* |
+| Parejas | Ritual hechizo herbal en pareja | $235.000 por pareja | 60 min \* |
+| Parejas | Ritual calma compartida en pareja | $290.000 por pareja | 60 min \* |
 | Parejas | Ritual calma compartida · Experiencia completa | $360.000 por pareja | 90 min \* |
 | Corporal | Ritual silueta definida | $130.000 | 60 min \* |
 | Corporal | Ritual Piel de Seda | $145.000 | 60 min \* |
@@ -210,41 +209,6 @@ Una experiencia de relajación superior que combina maniobras suaves y descontra
 - Tratamientos médicos en curso, sin consultar antes con tu médico
 - Fiebre, procesos infecciosos o heridas en la zona a tratar
 
-## Relajantes
-
-### Masaje relajante con aceites esenciales
-
-Utilizamos exclusivas sinergias de aceites esenciales puros que funden la tensión muscular, equilibran tu energía y guían tu cuerpo hacia un estado de paz profunda.
-
-| Precio | Duración | Personas | Profesionales | Antelación mínima |
-| --- | --- | --- | --- | --- |
-| $180.000 por persona | 90 min | 1 | 1 (Lina Marcela Ortiz) | 3 h |
-
-**Desarrollo de la sesión**
-
-1. Consulta breve para elegir tu sinergia de aceites
-2. Masaje de cuerpo completo con maniobras relajantes
-3. Aromaterapia y música ambiental
-4. Infusión de cortesía al finalizar
-
-**Preparación**
-
-- Llega 10 minutos antes para instalarte con calma.
-- Evita comidas pesadas durante las 2 horas previas.
-- Cuéntanos si tienes alergias a aceites, fragancias o frutos secos.
-- Informa lesiones, cirugías recientes o si estás en embarazo.
-
-**Cuidados posteriores**
-
-- Hidrátate muy bien durante el resto del día.
-- Si puedes, evita la ducha caliente inmediata para prolongar el efecto de los aceites.
-
-**No recomendado, o requiere consulta previa**
-
-- Fiebre o procesos infecciosos activos
-- Lesiones o heridas abiertas en la zona a tratar
-- Trombosis o problemas circulatorios no controlados
-
 ## Parejas
 
 Compartir la calma multiplica el bienestar. Rituales para dos en cabina privada, con reserva mínima de 24 horas.
@@ -255,7 +219,7 @@ Masaje para dos con pindas: saquitos de tela calientes rellenos de hierbas arom�
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $160.000 por pareja | 60 min \* | 2 | Lina Marcela Ortiz · por WhatsApp | 24 h |
+| $235.000 por pareja | 60 min \* | 2 | Lina Marcela Ortiz · por WhatsApp | 24 h |
 
 **Desarrollo de la sesión**
 
@@ -289,7 +253,7 @@ Una experiencia de relajación superior para dos que combina maniobras suaves y 
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $170.000 por pareja | 60 min \* | 2 | Lina Marcela Ortiz · por WhatsApp | 24 h |
+| $290.000 por pareja | 60 min \* | 2 | Lina Marcela Ortiz · por WhatsApp | 24 h |
 
 > **Importante:** Usa extracto botánico de CBD de aplicación externa. Si tomas medicamentos o te hacen controles de sustancias, cuéntanos antes de reservar.
 
@@ -542,7 +506,6 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 
 ## Por confirmar
 
-- [ ] Página 05 del catálogo, **Relajantes**: no se recibió. Se conserva el masaje relajante con aceites del catálogo anterior.
 - [ ] Cómo se atienden los rituales en pareja: el catálogo habla de "ambas terapeutas" y hoy el equipo es una sola persona.
 - [ ] Duraciones marcadas con \*.
 - [ ] Nombre del ritual de $360.000: el catálogo repite "Ritual calma compartida"; aquí se llama "Experiencia completa".

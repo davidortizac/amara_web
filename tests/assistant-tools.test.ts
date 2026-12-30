@@ -13,10 +13,10 @@ describe("herramientas de Alma", () => {
   });
 
   it("cotiza un paquete con precios de lista", async () => {
-    const r = await runTool("cotizar", { servicios: ["masaje-aceites", "purificacion-profunda"] });
+    const r = await runTool("cotizar", { servicios: ["ritual-herbolario", "purificacion-profunda"] });
     const data = JSON.parse(r.content);
-    expect(data.total.replace(/\s/g, " ")).toMatch(/340\.000/);
-    expect(data.duracion_total_min).toBe(180);
+    expect(data.total.replace(/\s/g, " ")).toMatch(/320\.000/);
+    expect(data.duracion_total_min).toBe(150);
   });
 
   it("rechaza servicios inexistentes", async () => {
@@ -61,7 +61,7 @@ describe("herramientas de Alma", () => {
   it("consulta disponibilidad real y limita el rango a 7 días", async () => {
     const from = addDays(localDate(new Date()), 1);
     const r = await runTool("consultar_disponibilidad", {
-      servicios: ["masaje-aceites"],
+      servicios: ["ritual-herbolario"],
       fecha_desde: from,
       fecha_hasta: addDays(from, 30),
     });

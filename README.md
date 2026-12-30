@@ -34,7 +34,7 @@ El calendario del propietario es la **única fuente de verdad**, así que no hay
 
 ## Catálogo, planes y procesos
 
-- **Servicios:** [`src/content/services.ts`](src/content/services.ts). Cinco secciones: Facial, Aromaterapia, Relajantes, Parejas y Corporal.
+- **Servicios:** [`src/content/services.ts`](src/content/services.ts). Cuatro secciones: Facial, Aromaterapia, Parejas y Corporal.
 - **Planes de varias sesiones:** [`src/content/plans.ts`](src/content/plans.ts). Se muestran en `/servicios#planes` y en cada servicio, y se venden por WhatsApp. La web no controla sesiones usadas, cuotas ni vigencia.
 - **Documentación de procesos:** [`docs/procesos.md`](docs/procesos.md). Se genera desde el contenido; tras cambiarlo ejecuta `npm run docs:procesos`.
 
@@ -189,7 +189,7 @@ Todo está marcado con `TODO(propietario)` en el código:
 - [ ] Biografía y foto de Lina Marcela Ortiz (`src/content/professionals.ts`).
 - [ ] Dirección, correo de contacto, Facebook y TikTok (hoy no se muestran); confirmar que `@marcelaortizcosmetologa` es el Instagram (`src/content/business.ts`).
 - [ ] Confirmar medios de pago y si se exige abono en algún servicio (`PAYMENT`).
-- [ ] Resolver los puntos de "Por confirmar" en [`docs/procesos.md`](docs/procesos.md) (página Relajantes, duraciones, planes faciales, textos de salud).
+- [ ] Resolver los puntos de "Por confirmar" en [`docs/procesos.md`](docs/procesos.md) (duraciones, planes faciales, textos de salud).
 - [ ] Reemplazar las fotos de `public/images/` (recortadas del catálogo en baja resolución) por los originales en alta calidad.
 - [ ] Razón social y NIT en `LEGAL` (`business.ts`), y revisión de `/privacidad` y `/terminos` por un asesor legal.
 - [ ] Opcional: activar descuentos por paquete (`PACKAGE_DISCOUNTS`).

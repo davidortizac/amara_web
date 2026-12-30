@@ -46,6 +46,12 @@ const nextConfig: NextConfig = {
         destination: "https://amaraspa.com.co/:path*",
         permanent: true,
       },
+      // Servicio retirado del catálogo: los enlaces antiguos llevan al catálogo.
+      {
+        source: "/servicios/masaje-relajante-aceites-esenciales",
+        destination: "/servicios",
+        permanent: false,
+      },
     ];
   },
   async headers() {

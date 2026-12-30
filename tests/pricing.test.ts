@@ -3,10 +3,10 @@ import { formatCOP, quote } from "@/lib/pricing";
 
 describe("cotización", () => {
   it("suma precios y duraciones de lista", () => {
-    const q = quote(["masaje-aceites", "purificacion-profunda"]);
-    expect(q.subtotal).toBe(340_000);
-    expect(q.total).toBe(340_000);
-    expect(q.durationMin).toBe(180);
+    const q = quote(["ritual-herbolario", "purificacion-profunda"]);
+    expect(q.subtotal).toBe(320_000);
+    expect(q.total).toBe(320_000);
+    expect(q.durationMin).toBe(150);
     expect(q.isPackage).toBe(true);
   });
 

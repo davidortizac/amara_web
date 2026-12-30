@@ -168,7 +168,7 @@ export default function Home() {
                 <ServiceCard service={s} />
               </Reveal>
             ))}
-            <Reveal delay={240} className="h-full">
+            <Reveal delay={240} className="h-full sm:col-span-2">
               <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br from-wine-800 to-plum p-8 text-cream">
                 <GoldDust count={40} seed={23} className="opacity-60" />
                 <div className="relative">

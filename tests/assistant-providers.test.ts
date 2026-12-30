@@ -51,7 +51,7 @@ describe("adaptador Gemini", () => {
             {
               content: {
                 role: "model",
-                parts: [{ functionCall: { name: "cotizar", args: { servicios: ["masaje-aceites", "purificacion-profunda"] } }, thoughtSignature: "firma-123" }],
+                parts: [{ functionCall: { name: "cotizar", args: { servicios: ["ritual-herbolario", "purificacion-profunda"] } }, thoughtSignature: "firma-123" }],
               },
               finishReason: "STOP",
             },
@@ -70,7 +70,7 @@ describe("adaptador Gemini", () => {
     expect(modelTurn.parts[0].thoughtSignature).toBe("firma-123");
     const fr = toolTurn.parts[0].functionResponse as { name: string; response: { output: string } };
     expect(fr.name).toBe("cotizar");
-    expect(JSON.parse(fr.response.output).duracion_total_min).toBe(180);
+    expect(JSON.parse(fr.response.output).duracion_total_min).toBe(150);
   });
 
   it("reintenta cuando Google está saturado (503) sin duplicar texto", async () => {
