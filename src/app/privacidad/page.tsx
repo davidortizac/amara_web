@@ -64,7 +64,7 @@ export default function PrivacidadPage() {
       <p>
         Para prestar el servicio usamos proveedores tecnológicos que actúan como encargados del tratamiento y pueden
         almacenar información fuera de Colombia, con estándares de seguridad adecuados: el servicio de calendario donde se
-        registran las citas (Google o Microsoft), la infraestructura de alojamiento y seguridad del sitio (Cloudflare) y el
+        registran las citas (Google o Microsoft), la infraestructura de alojamiento, seguridad y medición de visitas del sitio (Cloudflare) y el
         proveedor de inteligencia artificial del asistente. Al aceptar esta política autorizas dicha transmisión para las
         finalidades aquí descritas.
       </p>

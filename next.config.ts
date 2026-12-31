@@ -6,15 +6,16 @@ const isDev = process.env.NODE_ENV === "development";
 /**
  * Política de seguridad de contenido. Next.js inyecta scripts en línea para la
  * hidratación, por eso script-src necesita 'unsafe-inline'. Turnstile se carga
- * desde challenges.cloudflare.com.
+ * desde challenges.cloudflare.com y el medidor de visitas (Web Analytics) desde
+ * static.cloudflareinsights.com, que reporta a cloudflareinsights.com.
  */
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${isDev ? " 'unsafe-eval'" : ""}`,
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com${isDev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  `connect-src 'self'${isDev ? " ws:" : ""}`,
+  `connect-src 'self' https://cloudflareinsights.com${isDev ? " ws:" : ""}`,
   "frame-src https://challenges.cloudflare.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
