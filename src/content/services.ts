@@ -254,8 +254,8 @@ export const SERVICES: Service[] = [
     guests: 1,
     professionalsRequired: 1,
     skill: "masaje",
-    image: "/images/aromaterapia-lavanda.jpg",
-    imageAlt: "Flores de lavanda y hierbas aromáticas frescas",
+    image: "/images/aromaterapia-pindas.jpg",
+    imageAlt: "Masaje con una pinda, un saquito de tela relleno de hierbas, sobre el hombro",
     includes: [
       "Conversación breve sobre tensiones, alergias y sensibilidad al calor",
       "Prueba de temperatura de las pindas",
