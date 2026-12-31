@@ -4,7 +4,7 @@ Fotos de [Unsplash](https://unsplash.com/license) (uso comercial gratuito, sin a
 
 | Archivo | Autor | Origen |
 | --- | --- | --- |
-| `aromaterapia-pindas.jpg` | Charanjeet Dhiman | https://unsplash.com/photos/YeekhTXpTgY |
+| `aromaterapia-hierbas.jpg` | Hanna Balan | https://unsplash.com/photos/S0JXrvAGex4 |
 | `corporal-equipo.jpg` | Patient Perfect | https://unsplash.com/photos/FIkfmwPTKqM |
 | `corporal-seda.jpg` | Mat Kilkeary | https://unsplash.com/photos/yBLLzNcA6GU |
 | `corporal-escultura.jpg` | Icons8 Team | https://unsplash.com/photos/y2T5hT7pWx4 |
