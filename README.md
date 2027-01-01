@@ -34,6 +34,7 @@ El calendario del propietario es la **única fuente de verdad**, así que no hay
 
 ## Catálogo, planes y procesos
 
+- **Guía de cuidado facial** (`/cuidados`): textos por ritual en `services.ts` (`preparation`, `aftercare`, `expect`); señales de alarma y fotos en [`src/content/care.ts`](src/content/care.ts).
 - **Servicios:** [`src/content/services.ts`](src/content/services.ts). Cuatro secciones: Facial, Aromaterapia, Parejas y Corporal.
 - **Planes de varias sesiones:** [`src/content/plans.ts`](src/content/plans.ts). Se muestran en `/servicios#planes` y en cada servicio, y se venden por WhatsApp. La web no controla sesiones usadas, cuotas ni vigencia.
 - **Documentación de procesos:** [`docs/procesos.md`](docs/procesos.md). Se genera desde el contenido; tras cambiarlo ejecuta `npm run docs:procesos`.

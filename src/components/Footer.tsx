@@ -41,6 +41,7 @@ export function Footer() {
             <ul className="mt-5 space-y-3">
               {[
                 ["/servicios", "Servicios"],
+                ["/cuidados", "Guía de cuidado facial"],
                 ["/reservar", "Reservar"],
                 ["/mis-reservas", "Mis reservas"],
                 ["/#experiencia", "La experiencia"],

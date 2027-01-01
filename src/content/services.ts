@@ -1,8 +1,9 @@
 /**
  * Catálogo de servicios AMARA (edición diciembre de 2026).
  * Nombres, precios y descripciones: catálogo oficial (imágenes en docs/).
- * Preparación, cuidados y contraindicaciones: redacción propuesta, pendiente de
- * validar por el equipo (ver docs/procesos.md).
+ * Preparación y cuidados faciales: "Guía de cuidado facial" de AMARA. Los de los
+ * demás servicios y las contraindicaciones son una redacción propuesta, pendiente
+ * de validar por el equipo (ver docs/procesos.md).
  * Para agregar un servicio basta con añadir un objeto a `SERVICES` y ejecutar
  * `npm run docs:procesos`. Los planes de varias sesiones están en plans.ts.
  */
@@ -36,7 +37,11 @@ export type Service = {
   includes: string[];
   benefits: string[];
   preparation: string[];
+  /** Periodo que cubren los cuidados posteriores, p. ej. "primera semana". */
+  aftercareWindow?: string;
   aftercare: string[];
+  /** Qué es normal sentir los días siguientes. Solo servicios con guía de cuidado (ver care.ts). */
+  expect?: string[];
   contraindications: string[];
   /** Nota destacada (p. ej. requisitos de valoración). */
   note?: string;
@@ -64,12 +69,6 @@ export const CATEGORY_INTROS: Partial<Record<ServiceCategory, string>> = {
 
 /* Indicaciones compartidas por varios servicios. */
 
-const FACIAL_PREPARATION = [
-  "Ven preferiblemente sin maquillaje (si no es posible, nosotros lo retiramos).",
-  "Suspende retinoides o exfoliantes fuertes 3 a 5 días antes.",
-  "Evita depilar o rasurar el rostro las 24 horas previas.",
-  "Cuéntanos si tienes piel sensible, acné activo o tratamientos dermatológicos.",
-];
 const FACIAL_CONTRAINDICATIONS = [
   "Quemaduras solares o heridas en el rostro",
   "Procesos infecciosos activos en la piel",
@@ -151,10 +150,19 @@ export const SERVICES: Service[] = [
       "Recomendaciones de cuidado en casa",
     ],
     benefits: ["Piel fresca e hidratada", "Aspecto más luminoso", "Mantenimiento suave entre tratamientos más profundos"],
-    preparation: FACIAL_PREPARATION,
+    preparation: [
+      "Ven preferiblemente con el rostro limpio o con maquillaje ligero.",
+      "Cuéntanos si tienes alguna irritación activa o alergia a algún ingrediente cosmético.",
+    ],
     aftercare: [
-      "Usa protector solar todos los días.",
-      "Evita exfoliantes durante las 24 horas siguientes.",
+      "Evita tocar el rostro innecesariamente durante las primeras horas.",
+      "Mantén la hidratación y usa protector solar (SPF 30–50+) a diario.",
+      "Dale un respiro a tu piel por 24 horas: solo hidratación suave, agua tibia y protector solar.",
+      "Puedes retomar tu rutina habitual y el maquillaje al día siguiente.",
+    ],
+    expect: [
+      "Piel más fresca, suave e hidratada desde el primer día.",
+      "Si tu piel es reactiva, puede haber una leve sensibilidad o un enrojecimiento muy pasajero, que desaparece en pocas horas.",
     ],
     contraindications: FACIAL_CONTRAINDICATIONS,
   },
@@ -183,11 +191,22 @@ export const SERVICES: Service[] = [
       "Hidratación personalizada",
     ],
     benefits: ["Piel más limpia y oxigenada", "Poros visiblemente más refinados", "Textura más suave y uniforme"],
-    preparation: FACIAL_PREPARATION,
+    preparation: [
+      "Suspende exfoliantes granulados, ácidos (glicólico, salicílico) o retinoides 48 a 72 horas antes.",
+      "No te depiles con cera ni expongas la zona a sol intenso los días previos.",
+      "Avísanos si tienes un brote activo de herpes labial: recomendamos reprogramar hasta que sane.",
+    ],
+    aftercareWindow: "primeras 48 a 72 horas",
     aftercare: [
-      "Usa protector solar y evita la exposición directa al sol por 48 horas.",
-      "No te maquilles durante las 12 horas siguientes.",
-      "Evita piscinas, sauna y exfoliantes durante 2 días.",
+      "No uses maquillaje pesado ni toques los puntos de extracción durante las primeras 24 horas.",
+      "Evita sauna, turco, jacuzzi, piscina, sol directo y ejercicio intenso con sudoración excesiva durante las primeras 24 a 48 horas.",
+      "Usa únicamente limpiador suave (agua tibia, secar a toques), crema hidratante calmante y protector solar SPF 50+ reaplicado cada 3 a 4 horas.",
+      "Pausa ácidos y retinoides durante 3 a 5 días.",
+    ],
+    expect: [
+      "Enrojecimiento leve en las zonas de extracción durante 24 a 48 horas, con ligera sensibilidad al tacto o sequedad superficial.",
+      "Posibles pequeñas costras puntiformes que caen solas: no las arranques.",
+      "A partir del día 2 o 3, la piel suele verse mucho más limpia y luminosa.",
     ],
     contraindications: FACIAL_CONTRAINDICATIONS,
     badge: "Esencial",
@@ -217,16 +236,22 @@ export const SERVICES: Service[] = [
     ],
     benefits: ["Mejora la textura de la piel", "Tono más uniforme", "Ayuda a atenuar la apariencia de marcas"],
     preparation: [
-      ...FACIAL_PREPARATION,
-      "Ven sin quemaduras de sol ni bronceado reciente.",
+      "Suspende retinoides, ácidos exfoliantes, peróxido de benzoilo y productos despigmentantes 3 días antes.",
+      "Evita el sol directo, las camas de bronceado y los autobronceadores 3 días antes. No se puede realizar si hay quemadura solar o herpes activo.",
+      "Evita peelings químicos o depilación facial con cera 2 semanas antes.",
       "Si sueles tener herpes labial o tomas anticoagulantes, avísanos antes de reservar.",
     ],
+    aftercareWindow: "primera semana",
     aftercare: [
-      "Es normal un enrojecimiento leve durante 24 a 48 horas.",
-      "No te maquilles ni toques la zona durante 24 horas.",
-      "Usa protector solar a diario y evita el sol directo por una semana.",
-      "Evita retinoides, exfoliantes, piscina, sauna y ejercicio intenso los días que te indiquemos.",
-      "Si notas dolor, pus o inflamación que aumenta, consulta a un médico y escríbenos.",
+      "Primeras 24 horas: no apliques maquillaje ni laves el rostro hasta la indicación dada en cabina. Duerme con una funda de almohada limpia.",
+      "Días 1 a 4: usa únicamente limpiador suave sin fragancia, crema reparadora o calmante (por ejemplo, pantenol, centella o ceramidas) y agua tibia. Seca a toques, sin frotar.",
+      "Protección solar estricta: evita el sol directo al menos 14 días. Usa protector mineral o de amplio espectro SPF 30–50+ desde el día siguiente y reaplícalo cada 2 horas al aire libre.",
+      "Pausa por 7 días: retinol, vitamina C, ácidos exfoliantes, cepillos limpiadores, tónicos con alcohol, ejercicio intenso, sauna, turco y piscina.",
+    ],
+    expect: [
+      "Días 0 a 2: enrojecimiento similar a una quemadura solar leve, sensación de calor, tirantez y ligera hinchazón que disminuyen progresivamente.",
+      "Días 3 a 7: sequedad, ligera aspereza o descamación fina. No hales ni exfolies los pellejitos.",
+      "Semanas 2 a 4: la piel luce más uniforme, suave y luminosa a medida que avanza la renovación celular y la síntesis de colágeno.",
     ],
     contraindications: [
       "Embarazo o lactancia",

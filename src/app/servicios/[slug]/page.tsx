@@ -3,12 +3,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AskAlmaButton } from "@/components/AskAlma";
+import { CareText } from "@/components/CareText";
 import { GoldDust } from "@/components/GoldDust";
 import { Reveal } from "@/components/Reveal";
 import { PlanCard } from "@/components/PlanCard";
 import { ServiceCard } from "@/components/ServiceCard";
-import { ArrowLeft, ArrowRight, Check, Clock, Diamond, Leaf, Shield, Sparkle, Users } from "@/components/icons";
+import { ArrowLeft, ArrowRight, Check, Clock, Diamond, Heart, Leaf, Shield, Sparkle, Users } from "@/components/icons";
 import { PAYMENT, POLICIES, whatsappLink } from "@/content/business";
+import { hasCareGuide } from "@/content/care";
 import { PLAN_HOW_TO, PLAN_TERMS, plansFor } from "@/content/plans";
 import { bookableOnline, professionalsFor } from "@/content/professionals";
 import { getServiceBySlug, SERVICES } from "@/content/services";
@@ -47,7 +49,8 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
     { title: "Qué incluye", icon: Sparkle, items: service.includes },
     { title: "Beneficios", icon: Leaf, items: service.benefits },
     { title: "Cómo prepararte", icon: Clock, items: service.preparation },
-    { title: "Después de tu sesión", icon: Diamond, items: service.aftercare },
+    { title: "Después de tu sesión", hint: service.aftercareWindow, icon: Diamond, items: service.aftercare },
+    ...(service.expect ? [{ title: "Qué esperar en los próximos días", icon: Heart, items: service.expect }] : []),
   ];
 
   return (
@@ -108,23 +111,36 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
           )}
           <div className="grid gap-6 md:grid-cols-2">
             {sections.map((sec, i) => (
-              <Reveal key={sec.title} delay={(i % 2) * 100} className="rounded-[28px] bg-white p-8 ring-1 ring-sand-200">
+              <Reveal key={sec.title} delay={(i % 2) * 100} className={`rounded-[28px] bg-white p-8 ring-1 ring-sand-200 ${i === 4 ? "md:col-span-2" : ""}`}>
                 <div className="flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-rose-100 text-plum">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rose-100 text-plum">
                     <sec.icon className="h-5 w-5" />
                   </span>
-                  <h2 className="text-2xl">{sec.title}</h2>
+                  <h2 className="text-2xl">
+                    {sec.title}
+                    {"hint" in sec && sec.hint && <span className="block font-sans text-sm tracking-normal text-ink-soft">{sec.hint}</span>}
+                  </h2>
                 </div>
                 <ul className="mt-6 space-y-3">
                   {sec.items.map((it) => (
                     <li key={it} className="flex gap-3 leading-relaxed text-ink-soft">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-gold-500" /> {it}
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-gold-500" /> <CareText>{it}</CareText>
                     </li>
                   ))}
                 </ul>
               </Reveal>
             ))}
           </div>
+          {hasCareGuide(service.id) && (
+            <p className="flex flex-wrap gap-x-8 gap-y-3 px-2">
+              <Link href={`/cuidados#${service.slug}`} className="text-wine-800 underline decoration-gold-400 underline-offset-4 hover:text-plum">
+                Ver la guía de cuidado facial
+              </Link>
+              <Link href="/cuidados#medico" className="text-wine-800 underline decoration-gold-400 underline-offset-4 hover:text-plum">
+                ¿Cuándo acudir al médico?
+              </Link>
+            </p>
+          )}
           <Reveal className="rounded-[28px] bg-rose-50 p-8 ring-1 ring-rose-200">
             <h2 className="text-2xl">Antes de reservar, cuéntanos si…</h2>
             <p className="mt-2 text-sm text-ink-soft">Por tu bienestar, adaptamos o reprogramamos la sesión en estos casos:</p>

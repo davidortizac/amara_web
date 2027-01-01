@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BUSINESS } from "@/content/business";
+import { CARE_GUIDES } from "@/content/care";
 import { PLANS, planSavings } from "@/content/plans";
 import { bookableOnline, professionalsFor } from "@/content/professionals";
 import { CATEGORY_ORDER, getService, SERVICES } from "@/content/services";
@@ -21,6 +22,11 @@ describe("catálogo", () => {
     expect(getService("masaje-aceites")).toBeUndefined();
     expect(getService("hechizo-herbal")!.price).toBe(235_000);
     expect(getService("calma-compartida")!.price).toBe(290_000);
+  });
+
+  it("todos los rituales faciales tienen guía de cuidado con foto", () => {
+    expect(CARE_GUIDES.map((g) => g.service.id)).toEqual(SERVICES.filter((s) => s.category === "facial").map((s) => s.id));
+    for (const g of CARE_GUIDES) expect(existsSync(`public${g.image}`), g.image).toBe(true);
   });
 
   it("los ahorros de los planes de moldeo coinciden con los impresos en el catálogo", () => {

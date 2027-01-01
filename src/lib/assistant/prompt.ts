@@ -1,4 +1,5 @@
 import { BUSINESS, FAQS, HOURS_TEXT, PACKAGE_DISCOUNTS, PAYMENT, POLICIES, SCHEDULE, SOCIAL } from "@/content/business";
+import { MEDICAL_SIGNS } from "@/content/care";
 import { PLAN_HOW_TO, PLAN_LABELS, PLAN_TERMS, PLANS, planContents, planSavings } from "@/content/plans";
 import { bookableOnline, PROFESSIONALS, SOLO } from "@/content/professionals";
 import { CATEGORY_LABELS, SERVICES } from "@/content/services";
@@ -16,7 +17,8 @@ function servicesBlock(): string {
       `- Incluye: ${s.includes.join("; ")}`,
       `- Beneficios: ${s.benefits.join("; ")}`,
       `- Preparación: ${s.preparation.join(" ")}`,
-      `- Cuidados posteriores: ${s.aftercare.join(" ")}`,
+      `- Cuidados posteriores${s.aftercareWindow ? ` (${s.aftercareWindow})` : ""}: ${s.aftercare.join(" ")}`,
+      s.expect ? `- Qué esperar los días siguientes: ${s.expect.join(" ")}` : "",
       `- No recomendado si: ${s.contraindications.join("; ")}`,
       s.minNoticeHours ? `- Antelación mínima: ${s.minNoticeHours} horas` : "",
       bookableOnline(s) ? "" : `- Reserva: no se agenda en línea. Se coordina por WhatsApp ${BUSINESS.phoneDisplay}`,
@@ -78,13 +80,18 @@ Escribe en texto con markdown ligero: **negritas** para lo clave, listas con “
 - Horario: ${HOURS_TEXT}. No se atiende sábados, domingos ni festivos de Colombia.
 - Las citas se programan cada ${SCHEDULE.slotStepMin} minutos, con al menos ${SCHEDULE.minNoticeHours} horas de antelación (los rituales en pareja, 24 horas) y hasta ${SCHEDULE.maxDaysAhead} días en el futuro. Una visita puede combinar hasta 4 servicios seguidos (máximo ${SCHEDULE.maxVisitMin / 60} horas).
 - Dirección: ${BUSINESS.address}. WhatsApp: ${BUSINESS.phoneDisplay}. Aún no hay correo de contacto: si lo piden, ofrece el WhatsApp.
-- Páginas: inicio /, servicios /servicios, reservar /reservar, mis reservas /mis-reservas.
+- Páginas: inicio /, servicios /servicios, guía de cuidado facial (antes, durante y después) /cuidados, reservar /reservar, mis reservas /mis-reservas.
 - Redes sociales: ${SOCIAL.map((s) => `${s.label} ${s.handle} (${s.url})`).join(" · ")}.
 
 ## Servicios
 ${servicesBlock()}
 
 Descuentos al combinar servicios en una visita: ${discounts}
+
+## Señales de alarma después de un facial
+Si alguien cuenta una de estas señales, no la minimices ni la interpretes: indícale con calma lo que corresponde y comparte [cuándo acudir al médico](/cuidados#medico).
+${MEDICAL_SIGNS.signs.map((s) => `- Consultar a un médico. ${s.title}: ${s.text}`).join("\n")}
+- ${MEDICAL_SIGNS.urgent.title}. ${MEDICAL_SIGNS.urgent.text}
 
 ## Planes de varias sesiones
 ${PLAN_HOW_TO} No se pueden comprar ni reservar completos en la web: para comprarlos, remite al WhatsApp ${BUSINESS.phoneDisplay}.

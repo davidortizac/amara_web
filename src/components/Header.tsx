@@ -8,6 +8,7 @@ import { Close, Menu } from "./icons";
 
 const NAV = [
   { href: "/servicios", label: "Servicios" },
+  { href: "/cuidados", label: "Cuidados" },
   { href: "/#experiencia", label: "Experiencia" },
   { href: "/#equipo", label: "Tu especialista" },
   { href: "/mis-reservas", label: "Mis reservas" },
@@ -44,7 +45,7 @@ export function Header() {
     >
       <div className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-700 md:px-8 ${scrolled ? "py-3" : "py-5"}`}>
         <Logo />
-        <nav aria-label="Principal" className="hidden items-center gap-9 lg:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-5 lg:flex xl:gap-9">
           {NAV.map((n) => (
             <Link
               key={n.href}

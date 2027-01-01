@@ -2,7 +2,7 @@
 
 # AMARA · Catálogo y procesos
 
-Fuente de precios, nombres y descripciones: catálogo de diciembre de 2026 (imágenes en `docs/`). El desarrollo detallado, la preparación, los cuidados y las contraindicaciones no vienen en el catálogo: **son una propuesta que el equipo debe validar antes de publicar**.
+Fuente de precios, nombres y descripciones: catálogo de diciembre de 2026 (imágenes en `docs/`). La preparación, los cuidados y qué esperar de los rituales faciales vienen de la "Guía de cuidado facial" de AMARA, publicada en `/cuidados`. En los demás servicios, esas indicaciones, el desarrollo detallado y todas las contraindicaciones **son una propuesta que el equipo debe validar**.
 
 \* Duración estimada: el catálogo no la indica.
 
@@ -43,15 +43,20 @@ Limpieza superficial y suave para renovar tu piel, finalizada con mascarillas hi
 
 **Preparación**
 
-- Ven preferiblemente sin maquillaje (si no es posible, nosotros lo retiramos).
-- Suspende retinoides o exfoliantes fuertes 3 a 5 días antes.
-- Evita depilar o rasurar el rostro las 24 horas previas.
-- Cuéntanos si tienes piel sensible, acné activo o tratamientos dermatológicos.
+- Ven preferiblemente con el rostro limpio o con maquillaje ligero.
+- Cuéntanos si tienes alguna irritación activa o alergia a algún ingrediente cosmético.
 
 **Cuidados posteriores**
 
-- Usa protector solar todos los días.
-- Evita exfoliantes durante las 24 horas siguientes.
+- Evita tocar el rostro innecesariamente durante las primeras horas.
+- Mantén la hidratación y usa protector solar (SPF 30–50+) a diario.
+- Dale un respiro a tu piel por 24 horas: solo hidratación suave, agua tibia y protector solar.
+- Puedes retomar tu rutina habitual y el maquillaje al día siguiente.
+
+**Qué esperar**
+
+- Piel más fresca, suave e hidratada desde el primer día.
+- Si tu piel es reactiva, puede haber una leve sensibilidad o un enrojecimiento muy pasajero, que desaparece en pocas horas.
 
 **No recomendado, o requiere consulta previa**
 
@@ -77,16 +82,22 @@ Limpieza con extracción detallada e hidratación personalizada, potenciada con 
 
 **Preparación**
 
-- Ven preferiblemente sin maquillaje (si no es posible, nosotros lo retiramos).
-- Suspende retinoides o exfoliantes fuertes 3 a 5 días antes.
-- Evita depilar o rasurar el rostro las 24 horas previas.
-- Cuéntanos si tienes piel sensible, acné activo o tratamientos dermatológicos.
+- Suspende exfoliantes granulados, ácidos (glicólico, salicílico) o retinoides 48 a 72 horas antes.
+- No te depiles con cera ni expongas la zona a sol intenso los días previos.
+- Avísanos si tienes un brote activo de herpes labial: recomendamos reprogramar hasta que sane.
 
-**Cuidados posteriores**
+**Cuidados posteriores (primeras 48 a 72 horas)**
 
-- Usa protector solar y evita la exposición directa al sol por 48 horas.
-- No te maquilles durante las 12 horas siguientes.
-- Evita piscinas, sauna y exfoliantes durante 2 días.
+- No uses maquillaje pesado ni toques los puntos de extracción durante las primeras 24 horas.
+- Evita sauna, turco, jacuzzi, piscina, sol directo y ejercicio intenso con sudoración excesiva durante las primeras 24 a 48 horas.
+- Usa únicamente limpiador suave (agua tibia, secar a toques), crema hidratante calmante y protector solar SPF 50+ reaplicado cada 3 a 4 horas.
+- Pausa ácidos y retinoides durante 3 a 5 días.
+
+**Qué esperar**
+
+- Enrojecimiento leve en las zonas de extracción durante 24 a 48 horas, con ligera sensibilidad al tacto o sequedad superficial.
+- Posibles pequeñas costras puntiformes que caen solas: no las arranques.
+- A partir del día 2 o 3, la piel suele verse mucho más limpia y luminosa.
 
 **No recomendado, o requiere consulta previa**
 
@@ -113,20 +124,23 @@ Limpieza profunda seguida de microagujas con principios activos que promueven la
 
 **Preparación**
 
-- Ven preferiblemente sin maquillaje (si no es posible, nosotros lo retiramos).
-- Suspende retinoides o exfoliantes fuertes 3 a 5 días antes.
-- Evita depilar o rasurar el rostro las 24 horas previas.
-- Cuéntanos si tienes piel sensible, acné activo o tratamientos dermatológicos.
-- Ven sin quemaduras de sol ni bronceado reciente.
+- Suspende retinoides, ácidos exfoliantes, peróxido de benzoilo y productos despigmentantes 3 días antes.
+- Evita el sol directo, las camas de bronceado y los autobronceadores 3 días antes. No se puede realizar si hay quemadura solar o herpes activo.
+- Evita peelings químicos o depilación facial con cera 2 semanas antes.
 - Si sueles tener herpes labial o tomas anticoagulantes, avísanos antes de reservar.
 
-**Cuidados posteriores**
+**Cuidados posteriores (primera semana)**
 
-- Es normal un enrojecimiento leve durante 24 a 48 horas.
-- No te maquilles ni toques la zona durante 24 horas.
-- Usa protector solar a diario y evita el sol directo por una semana.
-- Evita retinoides, exfoliantes, piscina, sauna y ejercicio intenso los días que te indiquemos.
-- Si notas dolor, pus o inflamación que aumenta, consulta a un médico y escríbenos.
+- Primeras 24 horas: no apliques maquillaje ni laves el rostro hasta la indicación dada en cabina. Duerme con una funda de almohada limpia.
+- Días 1 a 4: usa únicamente limpiador suave sin fragancia, crema reparadora o calmante (por ejemplo, pantenol, centella o ceramidas) y agua tibia. Seca a toques, sin frotar.
+- Protección solar estricta: evita el sol directo al menos 14 días. Usa protector mineral o de amplio espectro SPF 30–50+ desde el día siguiente y reaplícalo cada 2 horas al aire libre.
+- Pausa por 7 días: retinol, vitamina C, ácidos exfoliantes, cepillos limpiadores, tónicos con alcohol, ejercicio intenso, sauna, turco y piscina.
+
+**Qué esperar**
+
+- Días 0 a 2: enrojecimiento similar a una quemadura solar leve, sensación de calor, tirantez y ligera hinchazón que disminuyen progresivamente.
+- Días 3 a 7: sequedad, ligera aspereza o descamación fina. No hales ni exfolies los pellejitos.
+- Semanas 2 a 4: la piel luce más uniforme, suave y luminosa a medida que avanza la renovación celular y la síntesis de colágeno.
 
 **No recomendado, o requiere consulta previa**
 
@@ -497,6 +511,14 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 2. Si hay una contraindicación, la sesión se adapta o se reprograma.
 3. Se explican los resultados esperables, que varían en cada persona, y los cuidados posteriores.
 
+### Seguimiento después de un facial
+
+1. Al terminar, comparte con la persona el enlace de su ritual en `/cuidados`.
+2. Las reacciones leves tras tu sesión suelen ceder poco a poco cada día. Sin embargo, tu bienestar es lo más importante: te recomendamos consultar a un médico si notas alguno de estos signos.
+   - **Si la zona parece estar irritándose o infectándose:** Dolor que aumenta en lugar de mejorar, enrojecimiento o calor que se extiende más allá de la zona tratada, hinchazón que crece, costras amarillentas, secreción o fiebre.
+   - **Si tu piel reacciona de forma inusual:** Pequeñas ampollas agrupadas con líquido, picor intenso, una erupción fuera de la zona trabajada o bultos duros que no desaparecen con el paso de las semanas.
+3. **Acude de inmediato a urgencias.** Si presentas dificultad para respirar, hinchazón repentina en labios, lengua o garganta, ronchas en todo el cuerpo acompañadas de mareo o cambios en tu visión.
+
 ### Venta y seguimiento de un plan
 
 1. La persona elige el plan en `/servicios#planes` o con Alma y escribe por WhatsApp.
@@ -510,7 +532,8 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 - [ ] Duraciones marcadas con \*.
 - [ ] Nombre del ritual de $360.000: el catálogo repite "Ritual calma compartida"; aquí se llama "Experiencia completa".
 - [ ] Forma de pago y vigencia de los planes faciales. El catálogo solo las define para moldeo.
-- [ ] Preparación, cuidados y contraindicaciones, en especial microagujas, CBD y aparatología.
+- [ ] Nombre del facial con microagujas: el catálogo dice "Ritual Porcelana" y la guía de cuidado, "Ritual piel de porcelana". La web usa el del catálogo.
+- [ ] Preparación y cuidados de aromaterapia, parejas y corporal, y las contraindicaciones de todos los servicios.
 - [ ] Requisitos sanitarios vigentes en Colombia para microagujas, aparatología y productos con CBD, con un asesor.
 - [ ] La frase "hasta aproximadamente 2 cm desde la primera sesión" (Escultura Total): tener sustento, porque es publicidad.
 - [ ] En el catálogo impreso, corregir "capitación" por "cavitación" (página Corporal).

@@ -7,7 +7,7 @@ import { build } from "esbuild";
 
 const { outputFiles } = await build({
   stdin: {
-    contents: `export * from "@/content/services"; export * from "@/content/plans"; export * from "@/content/business"; export * from "@/content/professionals"; export { formatCOP } from "@/lib/pricing";`,
+    contents: `export * from "@/content/services"; export * from "@/content/plans"; export * from "@/content/care"; export * from "@/content/business"; export * from "@/content/professionals"; export { formatCOP } from "@/lib/pricing";`,
     resolveDir: process.cwd(),
   },
   bundle: true,
@@ -44,10 +44,14 @@ ${steps(s.includes)}
 
 ${list(s.preparation)}
 
-**Cuidados posteriores**
+**Cuidados posteriores${s.aftercareWindow ? ` (${s.aftercareWindow})` : ""}**
 
 ${list(s.aftercare)}
+${s.expect ? `
+**Qué esperar**
 
+${list(s.expect)}
+` : ""}
 **No recomendado, o requiere consulta previa**
 
 ${list(s.contraindications)}`;
@@ -73,7 +77,7 @@ const md = `<!-- Archivo generado: no lo edites a mano. Cambia src/content y eje
 
 # AMARA · Catálogo y procesos
 
-Fuente de precios, nombres y descripciones: catálogo de diciembre de 2026 (imágenes en \`docs/\`). El desarrollo detallado, la preparación, los cuidados y las contraindicaciones no vienen en el catálogo: **son una propuesta que el equipo debe validar antes de publicar**.
+Fuente de precios, nombres y descripciones: catálogo de diciembre de 2026 (imágenes en \`docs/\`). La preparación, los cuidados y qué esperar de los rituales faciales vienen de la "Guía de cuidado facial" de AMARA, publicada en \`/cuidados\`. En los demás servicios, esas indicaciones, el desarrollo detallado y todas las contraindicaciones **son una propuesta que el equipo debe validar**.
 
 \\* Duración estimada: el catálogo no la indica.
 
@@ -114,6 +118,13 @@ ${plans}
 2. Si hay una contraindicación, la sesión se adapta o se reprograma.
 3. Se explican los resultados esperables, que varían en cada persona, y los cuidados posteriores.
 
+### Seguimiento después de un facial
+
+1. Al terminar, comparte con la persona el enlace de su ritual en \`/cuidados\`.
+2. ${c.MEDICAL_SIGNS.intro}
+${c.MEDICAL_SIGNS.signs.map((s) => `   - **${s.title}:** ${s.text}`).join("\n")}
+3. **${c.MEDICAL_SIGNS.urgent.title}.** ${c.MEDICAL_SIGNS.urgent.text}
+
 ### Venta y seguimiento de un plan
 
 1. La persona elige el plan en \`/servicios#planes\` o con Alma y escribe por WhatsApp.
@@ -127,7 +138,8 @@ ${plans}
 - [ ] Duraciones marcadas con \\*.
 - [ ] Nombre del ritual de ${cop(360000)}: el catálogo repite "Ritual calma compartida"; aquí se llama "Experiencia completa".
 - [ ] Forma de pago y vigencia de los planes faciales. El catálogo solo las define para moldeo.
-- [ ] Preparación, cuidados y contraindicaciones, en especial microagujas, CBD y aparatología.
+- [ ] Nombre del facial con microagujas: el catálogo dice "Ritual Porcelana" y la guía de cuidado, "Ritual piel de porcelana". La web usa el del catálogo.
+- [ ] Preparación y cuidados de aromaterapia, parejas y corporal, y las contraindicaciones de todos los servicios.
 - [ ] Requisitos sanitarios vigentes en Colombia para microagujas, aparatología y productos con CBD, con un asesor.
 - [ ] La frase "hasta aproximadamente 2 cm desde la primera sesión" (Escultura Total): tener sustento, porque es publicidad.
 - [ ] En el catálogo impreso, corregir "capitación" por "cavitación" (página Corporal).
