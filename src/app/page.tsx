@@ -1,7 +1,9 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AskAlmaButton } from "@/components/AskAlma";
 import { Petals } from "@/components/Petals";
+import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -23,7 +25,13 @@ import { FAQS, HOURS_TEXT, SOCIAL, whatsappLink } from "@/content/business";
 import { bookableOnline, PROFESSIONALS } from "@/content/professionals";
 import { CATEGORY_ORDER, SERVICES } from "@/content/services";
 import { formatCOP } from "@/lib/pricing";
+import { faqJsonLd, spaJsonLd } from "@/lib/seo";
 import { formatDuration } from "@/lib/time";
+
+export const metadata: Metadata = {
+  description: "Limpieza facial, aromaterapia, masajes en pareja y moldeo corporal con atención personalizada. Conoce los precios y reserva tu cita en AMARA Spa.",
+  alternates: { canonical: "/" },
+};
 
 const PILLARS = [
   {
@@ -61,6 +69,7 @@ export default function Home() {
 
   return (
     <>
+      <JsonLd data={[spaJsonLd(), faqJsonLd()]} />
       {/* HERO */}
       <section className="bg-blush relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
         <Petals className="-right-24 -top-10 h-[420px] w-[420px] text-rose-200/45" />

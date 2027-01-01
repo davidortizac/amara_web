@@ -183,6 +183,10 @@ open-next.config.ts
 scripts/          ← utilidades (token OAuth de Google, documentación de procesos)
 ```
 
+## SEO
+
+Estrategia, búsquedas por página y pendientes: [`docs/seo.md`](docs/seo.md).
+
 ## Pendientes del propietario
 
 Todo está marcado con `TODO(propietario)` en el código:

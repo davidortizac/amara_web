@@ -15,6 +15,8 @@ export type Service = {
   slug: string;
   name: string;
   shortName: string;
+  /** Cómo lo busca la gente en Google; completa el título de la página (SEO). */
+  searchName: string;
   category: ServiceCategory;
   tagline: string;
   description: string;
@@ -131,6 +133,7 @@ export const SERVICES: Service[] = [
     slug: "ritual-luminoso",
     name: "Ritual luminoso",
     shortName: "Ritual luminoso",
+    searchName: "limpieza facial hidratante",
     category: "facial",
     tagline: "Frescura y vitalidad para tu piel.",
     description:
@@ -171,6 +174,7 @@ export const SERVICES: Service[] = [
     slug: "ritual-purificacion-profunda",
     name: "Ritual purificación profunda",
     shortName: "Purificación profunda",
+    searchName: "limpieza facial profunda",
     category: "facial",
     tagline: "Limpieza a fondo, a la medida de tu piel.",
     description:
@@ -216,6 +220,7 @@ export const SERVICES: Service[] = [
     slug: "ritual-porcelana",
     name: "Ritual Porcelana",
     shortName: "Ritual Porcelana",
+    searchName: "microagujas faciales",
     category: "facial",
     tagline: "Textura y uniformidad, sesión a sesión.",
     description:
@@ -270,6 +275,7 @@ export const SERVICES: Service[] = [
     slug: "ritual-herbolario",
     name: "Ritual herbolario",
     shortName: "Ritual herbolario",
+    searchName: "masaje con pindas calientes",
     category: "aromaterapia",
     tagline: "El calor de las hierbas que abraza.",
     description:
@@ -304,6 +310,7 @@ export const SERVICES: Service[] = [
     slug: "ritual-pura-calma",
     name: "Ritual pura calma",
     shortName: "Pura calma",
+    searchName: "masaje relajante con lavanda y CBD",
     category: "aromaterapia",
     tagline: "Lavanda y CBD para soltar el día.",
     description:
@@ -341,6 +348,7 @@ export const SERVICES: Service[] = [
     slug: "ritual-hechizo-herbal-pareja",
     name: "Ritual hechizo herbal en pareja",
     shortName: "Hechizo herbal",
+    searchName: "masaje en pareja con pindas",
     category: "parejas",
     tagline: "Pindas calientes para soltar juntos.",
     description:
@@ -370,6 +378,7 @@ export const SERVICES: Service[] = [
     slug: "ritual-calma-compartida-pareja",
     name: "Ritual calma compartida en pareja",
     shortName: "Calma compartida",
+    searchName: "masaje en pareja con lavanda y CBD",
     category: "parejas",
     tagline: "Lavanda y CBD, a dos ritmos.",
     description:
@@ -401,6 +410,7 @@ export const SERVICES: Service[] = [
     // El catálogo usa el mismo nombre que el ritual anterior; se distingue como "experiencia completa".
     name: "Ritual calma compartida · Experiencia completa",
     shortName: "Calma compartida completa",
+    searchName: "masaje y facial en pareja",
     category: "parejas",
     tagline: "Masaje, rostro y un brindis para dos.",
     description:
@@ -439,6 +449,7 @@ export const SERVICES: Service[] = [
     slug: "ritual-silueta-definida",
     name: "Ritual silueta definida",
     shortName: "Silueta definida",
+    searchName: "cavitación y radiofrecuencia",
     category: "corporal",
     tagline: "Contorno y firmeza en el abdomen.",
     description:
@@ -463,6 +474,7 @@ export const SERVICES: Service[] = [
     slug: "ritual-piel-de-seda",
     name: "Ritual Piel de Seda",
     shortName: "Piel de Seda",
+    searchName: "tratamiento para piel de naranja",
     category: "corporal",
     tagline: "Suavidad y firmeza para tu piel.",
     description:
@@ -487,6 +499,7 @@ export const SERVICES: Service[] = [
     slug: "ritual-escultura-total",
     name: "Ritual Escultura Total",
     shortName: "Escultura Total",
+    searchName: "moldeo corporal",
     category: "corporal",
     tagline: "Dos horas dedicadas a tu figura.",
     description:

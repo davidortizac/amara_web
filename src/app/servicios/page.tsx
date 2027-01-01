@@ -10,7 +10,8 @@ import { PLAN_HOW_TO, PLAN_LABELS, PLAN_TERMS, PLANS, type Plan } from "@/conten
 import { CATEGORY_INTROS, CATEGORY_LABELS, CATEGORY_ORDER, SERVICES } from "@/content/services";
 
 export const metadata: Metadata = {
-  title: "Servicios",
+  title: "Servicios y precios: faciales, masajes y moldeo corporal",
+  alternates: { canonical: "/servicios" },
   description: "Rituales faciales, aromaterapia, masajes relajantes, experiencias en pareja y moldeo corporal, con planes de varias sesiones.",
 };
 

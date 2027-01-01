@@ -10,7 +10,8 @@ import { whatsappLink } from "@/content/business";
 import { CARE_GUIDES, MEDICAL_SIGNS } from "@/content/care";
 
 export const metadata: Metadata = {
-  title: "Guía de cuidado facial",
+  title: "Guía de cuidado facial: antes y después de tu limpieza",
+  alternates: { canonical: "/cuidados" },
   description: "Todo lo que necesitas saber antes, durante y después de tu limpieza facial: preparación, cuidados en casa, qué esperar y cuándo acudir al médico.",
 };
 

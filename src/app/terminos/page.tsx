@@ -6,6 +6,7 @@ import { PLAN_HOW_TO, PLAN_TERMS } from "@/content/plans";
 
 export const metadata: Metadata = {
   title: "Términos del servicio",
+  alternates: { canonical: "/terminos" },
   description: "Condiciones de reserva, pago, cancelación y uso del sitio de AMARA Spa.",
 };
 

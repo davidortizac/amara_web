@@ -4,6 +4,7 @@ import { BUSINESS, LEGAL } from "@/content/business";
 
 export const metadata: Metadata = {
   title: "Política de tratamiento de datos",
+  alternates: { canonical: "/privacidad" },
   description: "Cómo AMARA Spa recolecta, usa y protege tus datos personales, conforme a la Ley 1581 de 2012.",
 };
 

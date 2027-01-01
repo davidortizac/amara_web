@@ -4,7 +4,8 @@ import { BookingWizard } from "@/components/booking/BookingWizard";
 import { Petals } from "@/components/Petals";
 
 export const metadata: Metadata = {
-  title: "Reservar",
+  title: "Reservar cita en línea",
+  alternates: { canonical: "/reservar" },
   description: "Reserva en línea tu experiencia AMARA: elige servicios, profesional, fecha y hora. Confirmación inmediata.",
 };
 

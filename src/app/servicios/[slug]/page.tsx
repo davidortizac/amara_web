@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AskAlmaButton } from "@/components/AskAlma";
+import { JsonLd } from "@/components/JsonLd";
 import { CareText } from "@/components/CareText";
 import { Petals } from "@/components/Petals";
 import { Reveal } from "@/components/Reveal";
@@ -15,6 +16,7 @@ import { PLAN_HOW_TO, PLAN_TERMS, plansFor } from "@/content/plans";
 import { bookableOnline, professionalsFor } from "@/content/professionals";
 import { getServiceBySlug, SERVICES } from "@/content/services";
 import { formatCOP } from "@/lib/pricing";
+import { excerpt, serviceJsonLd } from "@/lib/seo";
 import { formatDuration } from "@/lib/time";
 
 export function generateStaticParams() {
@@ -25,10 +27,13 @@ export async function generateMetadata(props: PageProps<"/servicios/[slug]">): P
   const { slug } = await props.params;
   const s = getServiceBySlug(slug);
   if (!s) return {};
+  const title = `${s.name.includes("·") ? s.shortName : s.name}: ${s.searchName}`;
+  const description = excerpt(s.description);
   return {
-    title: s.name,
-    description: `${s.tagline} ${s.description}`.slice(0, 160),
-    openGraph: { images: [{ url: s.image, alt: s.imageAlt }] },
+    title,
+    description,
+    alternates: { canonical: `/servicios/${s.slug}` },
+    openGraph: { type: "website", locale: "es_CO", siteName: "AMARA Spa", title, description, images: [{ url: s.image, alt: s.imageAlt }] },
   };
 }
 
@@ -55,6 +60,7 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
 
   return (
     <>
+      <JsonLd data={serviceJsonLd(service)} />
       <section className="bg-blush relative overflow-hidden pb-16 pt-32 md:pt-40">
         <Petals className="-right-24 -top-10 h-[420px] w-[420px] text-rose-200/45" />
         <Petals className="-bottom-44 -left-36 h-[420px] w-[420px] text-rose-200/45" />

@@ -23,7 +23,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "AMARA Spa · Conecta tu interior",
+    default: "AMARA Spa · Faciales, masajes y moldeo corporal",
     template: "%s · AMARA Spa",
   },
   description: BUSINESS.description,
