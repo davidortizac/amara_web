@@ -10,7 +10,7 @@ import { Reveal } from "@/components/Reveal";
 import { PlanCard } from "@/components/PlanCard";
 import { ServiceCard } from "@/components/ServiceCard";
 import { ArrowLeft, ArrowRight, Check, Clock, Diamond, Heart, Leaf, Shield, Sparkle, Users } from "@/components/icons";
-import { PAYMENT, POLICIES, whatsappLink } from "@/content/business";
+import { PAYMENT, POLICIES, SCHEDULE, whatsappLink } from "@/content/business";
 import { hasCareGuide } from "@/content/care";
 import { PLAN_HOW_TO, PLAN_TERMS, plansFor } from "@/content/plans";
 import { bookableOnline, professionalsFor } from "@/content/professionals";
@@ -170,9 +170,7 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
               <p className="mt-2 text-sm text-ink-soft">
                 {formatDuration(service.durationMin)} · {service.guests === 2 ? "precio por pareja" : "precio por persona"}
               </p>
-              {service.minNoticeHours && (
-                <p className="mt-2 text-sm text-ink-soft">Reserva con al menos {service.minNoticeHours} horas de antelación.</p>
-              )}
+              <p className="mt-2 text-sm text-ink-soft">Reserva con al menos {service.minNoticeHours ?? SCHEDULE.minNoticeHours} horas de antelación.</p>
               {online ? (
                 <>
                   <Link href={`/reservar?servicios=${service.id}`} className="btn btn-primary mt-8 w-full">

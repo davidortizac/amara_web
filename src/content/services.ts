@@ -359,7 +359,6 @@ export const SERVICES: Service[] = [
     guests: 2,
     professionalsRequired: 2,
     skill: "masaje",
-    minNoticeHours: 24,
     image: "/images/pareja-calma.jpg",
     imageAlt: "Pareja recibiendo un masaje relajante en cabina privada",
     includes: [
@@ -389,7 +388,6 @@ export const SERVICES: Service[] = [
     guests: 2,
     professionalsRequired: 2,
     skill: "masaje",
-    minNoticeHours: 24,
     image: "/images/masaje-pareja.jpg",
     imageAlt: "Pareja recibiendo un masaje relajante a la luz de las velas",
     includes: [
@@ -421,7 +419,6 @@ export const SERVICES: Service[] = [
     guests: 2,
     professionalsRequired: 2,
     skill: "masaje",
-    minNoticeHours: 24,
     image: "/images/ritual-velas.jpg",
     imageAlt: "Ambiente de ritual con velas encendidas, rosas y toallas enrolladas",
     includes: [

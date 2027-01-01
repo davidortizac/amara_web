@@ -32,7 +32,7 @@ Limpieza superficial y suave para renovar tu piel, finalizada con mascarillas hi
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $100.000 por persona | 60 min \* | 1 | 1 (Lina Marcela Ortiz) | 3 h |
+| $100.000 por persona | 60 min \* | 1 | 1 (Lina Marcela Ortiz) | 24 h |
 
 **Desarrollo de la sesión**
 
@@ -70,7 +70,7 @@ Limpieza con extracción detallada e hidratación personalizada, potenciada con 
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $160.000 por persona | 90 min \* | 1 | 1 (Lina Marcela Ortiz) | 3 h |
+| $160.000 por persona | 90 min \* | 1 | 1 (Lina Marcela Ortiz) | 24 h |
 
 **Desarrollo de la sesión**
 
@@ -111,7 +111,7 @@ Limpieza profunda seguida de microagujas con principios activos que promueven la
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $250.000 por persona | 90 min \* | 1 | 1 (Lina Marcela Ortiz) | 3 h |
+| $250.000 por persona | 90 min \* | 1 | 1 (Lina Marcela Ortiz) | 24 h |
 
 > **Importante:** Usa microagujas, por lo que requiere valoración previa. Si tu piel no está lista ese día, adaptamos la sesión o la reprogramamos.
 
@@ -161,7 +161,7 @@ Masaje con pindas: saquitos de tela calientes rellenos de hierbas aromáticas, f
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $160.000 por persona | 60 min | 1 | 1 (Lina Marcela Ortiz) | 3 h |
+| $160.000 por persona | 60 min | 1 | 1 (Lina Marcela Ortiz) | 24 h |
 
 **Desarrollo de la sesión**
 
@@ -194,7 +194,7 @@ Una experiencia de relajación superior que combina maniobras suaves y descontra
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $170.000 por persona | 60 min | 1 | 1 (Lina Marcela Ortiz) | 3 h |
+| $170.000 por persona | 60 min | 1 | 1 (Lina Marcela Ortiz) | 24 h |
 
 > **Importante:** Usa extracto botánico de CBD de aplicación externa. Si tomas medicamentos o te hacen controles de sustancias, cuéntanos antes de reservar.
 
@@ -348,7 +348,7 @@ Terapia focalizada que combina cavitación y radiofrecuencia para movilizar la g
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $130.000 por persona | 60 min \* | 1 | 1 (Lina Marcela Ortiz) | 3 h |
+| $130.000 por persona | 60 min \* | 1 | 1 (Lina Marcela Ortiz) | 24 h |
 
 > **Importante:** Hacemos una valoración antes de usar aparatología. Los resultados varían según el tipo de tejido (grasa, líquido o flacidez) y se potencian con hidratación y buenos hábitos.
 
@@ -388,7 +388,7 @@ Protocolo diseñado para mejorar la textura y apariencia de la piel de naranja. 
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $145.000 por persona | 60 min \* | 1 | 1 (Lina Marcela Ortiz) | 3 h |
+| $145.000 por persona | 60 min \* | 1 | 1 (Lina Marcela Ortiz) | 24 h |
 
 > **Importante:** Hacemos una valoración antes de usar aparatología. Los resultados varían según el tipo de tejido (grasa, líquido o flacidez) y se potencian con hidratación y buenos hábitos.
 
@@ -428,7 +428,7 @@ Sesión intensiva de 2 horas con aparatología personalizada según tu necesidad
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $210.000 por persona | 120 min | 1 | 1 (Lina Marcela Ortiz) | 3 h |
+| $210.000 por persona | 120 min | 1 | 1 (Lina Marcela Ortiz) | 24 h |
 
 > **Importante:** Hacemos una valoración antes de usar aparatología. Los resultados varían según el tipo de tejido (grasa, líquido o flacidez) y se potencian con hidratación y buenos hábitos.
 
@@ -497,7 +497,7 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 1. La persona elige hasta 4 servicios (máximo 4 horas), profesional, fecha y hora en `/reservar`, o recibe de Alma un enlace precargado.
 2. El sistema valida horario, festivos, antelación mínima y disponibilidad del equipo.
 3. La cita se crea en el calendario del propietario y se invita al cliente por correo.
-4. Puedes cancelar o reprogramar sin costo hasta 24 horas antes de tu cita desde “Mis reservas” o escribiéndonos por WhatsApp.
+4. Puedes cancelar o reprogramar sin costo hasta 8 horas antes de tu cita desde “Mis reservas” o escribiéndonos por WhatsApp.
 
 ### Ritual en pareja
 

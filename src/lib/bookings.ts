@@ -369,7 +369,7 @@ async function pickSlot(visit: VisitItem[], date: string, time: string, excludeE
   if (day.closed) {
     throw new BookingError(
       day.closed === "fuera-de-rango"
-        ? `Puedes reservar desde hoy y hasta ${SCHEDULE.maxDaysAhead} días en adelante.`
+        ? `Puedes reservar con mínimo ${SCHEDULE.minNoticeHours} horas de antelación y hasta ${SCHEDULE.maxDaysAhead} días en adelante.`
         : "Ese día no atendemos. Nuestro horario es de lunes a viernes, sin festivos.",
     );
   }

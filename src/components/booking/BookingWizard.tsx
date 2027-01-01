@@ -266,7 +266,7 @@ export function BookingWizard() {
                   <a href={whatsappLink("Hola AMARA, quiero reservar un ritual en pareja.")} target="_blank" rel="noopener noreferrer" className="text-plum underline decoration-mauve-400 underline-offset-2">
                     WhatsApp
                   </a>
-                  , con mínimo 24 horas de antelación.
+                  , con mínimo {SCHEDULE.minNoticeHours} horas de antelación.
                 </p>
               )}
 
@@ -360,7 +360,7 @@ export function BookingWizard() {
             <section className="animate-fade-up">
               <h2 className="text-4xl">Elige tu momento</h2>
               <p className="mt-3 text-ink-soft">
-                Horarios reales de nuestra agenda, de lunes a viernes. La última sesión inicia a las 5:00 p. m.
+                Horarios reales de nuestra agenda, de lunes a viernes. La última sesión inicia a las 5:00 p. m. Reserva con mínimo {SCHEDULE.minNoticeHours} horas de antelación y hasta {SCHEDULE.maxDaysAhead} días en adelante.
               </p>
               {error && <p className="mt-6 rounded-2xl bg-rose-100 px-5 py-4 text-sm text-wine-800">{error}</p>}
               <div className="mt-8">

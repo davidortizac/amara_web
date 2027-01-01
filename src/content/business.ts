@@ -44,20 +44,20 @@ export const SOCIAL = [
 export const SCHEDULE = {
   /** 1 = lunes ... 5 = viernes (ISO). */
   workingDays: [1, 2, 3, 4, 5],
-  openTime: "08:00",
+  openTime: "11:00",
   /** Hora de inicio de la última sesión. La sesión puede terminar después. */
   lastStartTime: "17:00",
   slotStepMin: 30,
   /** Pausa entre citas para preparar la sala. */
-  bufferMin: 15,
+  bufferMin: 30,
   /** Antelación mínima para reservar en línea. */
-  minNoticeHours: 3,
-  /** Hasta cuántos días en el futuro se puede reservar. */
-  maxDaysAhead: 60,
+  minNoticeHours: 24,
+  /** Hasta cuántos días en el futuro se puede reservar (un mes). */
+  maxDaysAhead: 30,
   /** Duración máxima de una visita armada como paquete. */
   maxVisitMin: 240,
   /** Hasta cuántas horas antes se puede cancelar o reprogramar en línea. */
-  changeDeadlineHours: 24,
+  changeDeadlineHours: 8,
   /** Se respetan los festivos de Colombia (Ley Emiliani). */
   closeOnHolidays: true,
   /** Fechas adicionales de cierre (YYYY-MM-DD). */
@@ -83,7 +83,7 @@ export const CHAT_LIMITS = {
   maxChars: 800,
 } as const;
 
-export const HOURS_TEXT = "Lunes a viernes · 8:00 a. m. a 5:00 p. m. (inicio de la última sesión)";
+export const HOURS_TEXT = "Lunes a viernes · 11:00 a. m. a 5:00 p. m. (inicio de la última sesión)";
 
 /**
  * Descuentos por paquete (armados por el cliente en la web).
@@ -112,7 +112,7 @@ export const PAYMENT = {
 
 export const POLICIES = {
   cancellation:
-    "Puedes cancelar o reprogramar sin costo hasta 24 horas antes de tu cita desde “Mis reservas” o escribiéndonos por WhatsApp.",
+    `Puedes cancelar o reprogramar sin costo hasta ${SCHEDULE.changeDeadlineHours} horas antes de tu cita desde “Mis reservas” o escribiéndonos por WhatsApp.`,
   lateArrival:
     "Si llegas tarde haremos lo posible por atenderte completo; si la agenda no lo permite, la sesión terminará a la hora prevista.",
   minimumAge: "Los servicios están dirigidos a mayores de 18 años. Menores deben venir acompañados de un adulto responsable.",
@@ -131,7 +131,7 @@ export const FAQS = [
   },
   {
     q: "¿Qué horarios manejan?",
-    a: "Atendemos de lunes a viernes. La primera sesión inicia a las 8:00 a. m. y la última a las 5:00 p. m. No atendemos festivos.",
+    a: "Atendemos de lunes a viernes. La primera sesión inicia a las 11:00 a. m. y la última a las 5:00 p. m. No atendemos festivos.",
   },
   {
     q: "¿Cómo puedo pagar?",
@@ -139,15 +139,15 @@ export const FAQS = [
   },
   {
     q: "¿Puedo cancelar o cambiar mi cita?",
-    a: "Claro. Hasta 24 horas antes, sin costo, desde Mis reservas con tu código y correo, o escribiéndonos por WhatsApp.",
+    a: `Claro. Hasta ${SCHEDULE.changeDeadlineHours} horas antes, sin costo, desde Mis reservas con tu código y correo, o escribiéndonos por WhatsApp.`,
   },
   {
     q: "¿Tienen planes de varias sesiones?",
     a: "Sí. Hay planes faciales y de moldeo corporal con un valor preferencial. Se compran por WhatsApp y cada sesión se agenda en una fecha distinta. Los de moldeo se pueden pagar en dos cuotas y tienen una vigencia de 3 meses.",
   },
   {
-    q: "¿Con cuánta anticipación reservamos un ritual en pareja?",
-    a: "Con mínimo 24 horas. Escríbenos por WhatsApp y coordinamos contigo el día y la hora.",
+    q: "¿Con cuánta anticipación debo reservar?",
+    a: `Con mínimo ${SCHEDULE.minNoticeHours} horas, y puedes agendar hasta con un mes de anticipación. Los rituales en pareja se coordinan por WhatsApp.`,
   },
   {
     q: "¿Los tratamientos con microagujas o aparatología tienen requisitos?",

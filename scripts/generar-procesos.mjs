@@ -108,7 +108,7 @@ ${plans}
 
 ### Ritual en pareja
 
-1. Se coordina por WhatsApp, con mínimo 24 horas. La web no lo agenda mientras el equipo tenga una sola persona.
+1. Se coordina por WhatsApp, con mínimo ${c.SCHEDULE.minNoticeHours} horas. La web no lo agenda mientras el equipo tenga una sola persona.
 2. El equipo define cómo atender a las dos personas y bloquea ese espacio en el calendario del propietario.
 3. En la experiencia completa, el equipo confirma al recibirlos el masaje (pindas o lavanda y CBD), la bebida y las restricciones alimentarias.
 

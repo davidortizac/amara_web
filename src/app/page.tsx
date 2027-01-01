@@ -96,7 +96,7 @@ export default function Home() {
             </div>
             <ul className="mt-12 flex animate-fade-up flex-wrap gap-x-8 gap-y-3 text-sm text-ink-soft [animation-delay:480ms]">
               <li className="inline-flex items-center gap-2">
-                <Clock className="h-4 w-4 text-mauve-500" /> Lunes a viernes, 8 a. m. – 5 p. m.
+                <Clock className="h-4 w-4 text-mauve-500" /> Lunes a viernes, 11 a. m. – 5 p. m.
               </li>
               <li className="inline-flex items-center gap-2">
                 <Shield className="h-4 w-4 text-mauve-500" /> Atención personalizada

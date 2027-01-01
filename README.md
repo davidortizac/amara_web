@@ -16,12 +16,12 @@ Sitio web de AMARA ("conecta tu interior"): catálogo de servicios, reservas en 
 
 Configurables en [`src/content/business.ts`](src/content/business.ts) (`SCHEDULE`):
 
-- Lunes a viernes, primera sesión 8:00 a. m. y **última sesión a las 5:00 p. m.** (la sesión puede terminar después).
-- Horarios cada 30 min, pausa de 15 min entre citas, antelación mínima de 3 h y hasta 60 días en adelante.
+- Lunes a viernes, primera sesión 11:00 a. m. y **última sesión a las 5:00 p. m.** (la sesión puede terminar después).
+- Horarios cada 30 min, pausa de 30 min entre citas, antelación mínima de 24 h y hasta 30 días en adelante.
 - Festivos de Colombia calculados automáticamente (Ley Emiliani), más fechas extra de cierre.
-- Los rituales en pareja exigen 24 h de antelación (`minNoticeHours` en [`services.ts`](src/content/services.ts)).
+- Un servicio puede exigir más antelación que la general con `minNoticeHours` en [`services.ts`](src/content/services.ts).
 - Una visita puede combinar hasta 4 servicios seguidos (máx. 4 h). Cada tramo se asigna a un profesional con la habilidad requerida; los rituales en pareja requieren **dos** y, mientras el equipo sea de una persona, se coordinan por WhatsApp (`bookableOnline`).
-- Cambios y cancelaciones en línea hasta 24 h antes.
+- Cambios y cancelaciones en línea hasta 8 h antes.
 
 ### Cómo se calcula la disponibilidad
 

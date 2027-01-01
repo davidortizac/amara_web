@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { POLICIES, whatsappLink } from "@/content/business";
+import { POLICIES, SCHEDULE, whatsappLink } from "@/content/business";
 import type { BookingView } from "@/lib/bookings";
 import { formatCOP } from "@/lib/pricing";
 import { formatLongDate, formatTime12 } from "@/lib/time";
@@ -197,7 +197,7 @@ export function ManageBooking() {
             </>
           ) : (
             <p className="text-sm text-ink-soft">
-              Faltan menos de 24 horas para tu cita. Para cambios,{" "}
+              Faltan menos de {SCHEDULE.changeDeadlineHours} horas para tu cita. Para cambios,{" "}
               <a className="text-plum underline" href={whatsappLink(`Hola AMARA, necesito ayuda con mi reserva ${booking.codeDisplay}.`)} target="_blank" rel="noopener noreferrer">
                 escríbenos por WhatsApp
               </a>
