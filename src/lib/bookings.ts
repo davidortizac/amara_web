@@ -8,6 +8,7 @@ import { quote, formatCOP, type Quote } from "./pricing";
 import { safeEqual, sign } from "./signing";
 import {
   daySlots,
+  latestStart,
   rangeSlots,
   visitDuration,
   type BusyBlock,
@@ -371,6 +372,12 @@ async function pickSlot(visit: VisitItem[], date: string, time: string, excludeE
       day.closed === "fuera-de-rango"
         ? `Puedes reservar con mínimo ${SCHEDULE.minNoticeHours} horas de antelación y hasta ${SCHEDULE.maxDaysAhead} días en adelante.`
         : "Ese día no atendemos. Nuestro horario es de lunes a viernes, sin festivos.",
+    );
+  }
+  const last = latestStart(visitDuration(visit));
+  if (time > last && time <= SCHEDULE.lastStartTime) {
+    throw new BookingError(
+      `Por su duración, esta visita se reserva en línea hasta las ${formatTime12(last)}. Para empezar más tarde, escríbenos por WhatsApp (${BUSINESS.phoneDisplay}) y revisamos la disponibilidad.`,
     );
   }
   const slot = day.slots.find((s) => s.time === time);

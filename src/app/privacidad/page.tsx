@@ -23,6 +23,7 @@ export default function PrivacidadPage() {
         <li><strong>NIT:</strong> {LEGAL.taxId}</li>
         <li><strong>Domicilio:</strong> {BUSINESS.address}</li>
         <li><strong>Teléfono / WhatsApp para asuntos de datos personales:</strong> {BUSINESS.phoneDisplay}</li>
+        <li><strong>Correo electrónico:</strong> <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></li>
       </ul>
 
       <h2>2. Datos que recolectamos</h2>
@@ -83,7 +84,7 @@ export default function PrivacidadPage() {
 
       <h2>8. Cómo ejercer tus derechos</h2>
       <p>
-        Escríbenos al WhatsApp <strong>{BUSINESS.phoneDisplay}</strong> indicando tu nombre, el medio de contacto y tu solicitud.
+        Escríbenos a <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a> o al WhatsApp <strong>{BUSINESS.phoneDisplay}</strong> indicando tu nombre, el medio de contacto y tu solicitud.
       </p>
       <ul>
         <li><strong>Consultas:</strong> se responden en máximo 10 días hábiles, prorrogables por 5 días hábiles más.</li>

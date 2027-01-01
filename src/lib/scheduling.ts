@@ -59,6 +59,13 @@ export function visitDuration(items: VisitItem[]): number {
   return items.reduce((sum, i) => sum + i.service.durationMin, 0);
 }
 
+/** Última hora de inicio en línea según la duración: los paquetes largos empiezan antes. */
+export function latestStart(durationMin: number, rules: ScheduleRules = SCHEDULE): string {
+  return minutesToTime(
+    Math.min(timeToMinutes(rules.lastStartTime), timeToMinutes(rules.latestEndTime) - durationMin),
+  );
+}
+
 /** Motivo por el que un día no admite reservas, o `undefined` si está abierto. */
 export function closedReason(
   date: string,
@@ -166,7 +173,7 @@ export function daySlots(
 
   for (
     let min = timeToMinutes(rules.openTime);
-    min <= timeToMinutes(rules.lastStartTime);
+    min <= timeToMinutes(latestStart(duration, rules));
     min += rules.slotStepMin
   ) {
     const time = minutesToTime(min);

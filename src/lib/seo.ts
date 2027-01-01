@@ -22,6 +22,7 @@ export function spaJsonLd() {
     logo: `${SITE_URL}/logo-amara.svg`,
     image: `${SITE_URL}/images/compartir.jpg`,
     telephone: `+${BUSINESS.whatsapp}`,
+    email: BUSINESS.email,
     currenciesAccepted: BUSINESS.currency,
     address: { "@type": "PostalAddress", addressCountry: "CO" },
     openingHoursSpecification: {

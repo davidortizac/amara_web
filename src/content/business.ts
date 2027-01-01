@@ -18,6 +18,7 @@ export const BUSINESS = {
   phoneDisplay: "+57 3053422547",
   /** Solo dígitos, con indicativo de país. Se usa para enlaces de WhatsApp. */
   whatsapp: "573053422547",
+  email: "contacto@amaraspa.com.co",
   /** Dominio público, sin barra final. */
   siteUrl: "https://amaraspa.com.co",
   currency: "COP",
@@ -47,6 +48,11 @@ export const SCHEDULE = {
   openTime: "11:00",
   /** Hora de inicio de la última sesión. La sesión puede terminar después. */
   lastStartTime: "17:00",
+  /**
+   * Hora máxima de cierre de una visita reservada en línea. Con ella, un paquete de
+   * 4 horas inicia a más tardar a las 4:00 p. m.; más tarde se acuerda por WhatsApp.
+   */
+  latestEndTime: "20:00",
   slotStepMin: 30,
   /** Pausa entre citas para preparar la sala. */
   bufferMin: 30,
@@ -127,7 +133,7 @@ export const FAQS = [
   },
   {
     q: "¿Puedo combinar varios servicios en una misma visita?",
-    a: "Sí. Puedes armar tu propio paquete: los servicios se programan uno tras otro y la cotización se calcula automáticamente con los precios de lista.",
+    a: "Sí. Puedes armar tu propio paquete: los servicios se programan uno tras otro y la cotización se calcula automáticamente con los precios de lista. Si tu paquete dura 4 horas y quieres empezar después de las 4:00 p. m., escríbenos por WhatsApp para revisar la disponibilidad.",
   },
   {
     q: "¿Qué horarios manejan?",
@@ -167,6 +173,5 @@ export function whatsappLink(text?: string) {
 export const LEGAL = {
   companyName: "Razón social por definir",
   taxId: "NIT por definir",
-  // TODO(propietario): agregar un correo de contacto cuando exista (también en /privacidad y /terminos).
-  lastUpdated: "28 de diciembre de 2026",
+  lastUpdated: "31 de diciembre de 2026",
 } as const;

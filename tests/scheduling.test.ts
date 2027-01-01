@@ -40,6 +40,12 @@ describe("disponibilidad", () => {
     expect(daySlots("2026-10-30", [item("ritual-luminoso")], [], toInstant("2026-09-29", "09:00")).closed).toBe("fuera-de-rango");
   });
 
+  it("un paquete de 4 horas inicia a más tardar a las 4:00 p. m.", () => {
+    const four = [item("escultura-total"), item("ritual-luminoso"), item("ritual-herbolario")];
+    expect(daySlots(DAY, four, [], NOW).slots.at(-1)!.time).toBe("16:00");
+    expect(daySlots(DAY, [item("escultura-total")], [], NOW).slots.at(-1)!.time).toBe("17:00");
+  });
+
   it("deja 30 minutos entre citas, antes y después", () => {
     const busy: BusyBlock[] = [{ start: toInstant(DAY, "13:30"), end: toInstant(DAY, "14:30"), professionals: ["esteticista-1"] }];
     const times = daySlots(DAY, [item("ritual-luminoso")], busy, NOW).slots.map((s) => s.time);

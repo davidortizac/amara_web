@@ -17,6 +17,7 @@ Sitio web de AMARA ("conecta tu interior"): catálogo de servicios, reservas en 
 Configurables en [`src/content/business.ts`](src/content/business.ts) (`SCHEDULE`):
 
 - Lunes a viernes, primera sesión 11:00 a. m. y **última sesión a las 5:00 p. m.** (la sesión puede terminar después).
+- Una visita reservada en línea termina a más tardar a las 8:00 p. m. (`latestEndTime`): un paquete de 4 h inicia hasta las 4:00 p. m. y, más tarde, se acuerda por WhatsApp.
 - Horarios cada 30 min, pausa de 30 min entre citas, antelación mínima de 24 h y hasta 30 días en adelante.
 - Festivos de Colombia calculados automáticamente (Ley Emiliani), más fechas extra de cierre.
 - Un servicio puede exigir más antelación que la general con `minNoticeHours` en [`services.ts`](src/content/services.ts).
@@ -192,7 +193,7 @@ Estrategia, búsquedas por página y pendientes: [`docs/seo.md`](docs/seo.md).
 Todo está marcado con `TODO(propietario)` en el código:
 
 - [ ] Validar la biografía de Lina Marcela Ortiz (`src/content/professionals.ts`).
-- [ ] Dirección, correo de contacto, Facebook y TikTok (hoy no se muestran); confirmar que `@marcelaortizcosmetologa` es el Instagram (`src/content/business.ts`).
+- [ ] Dirección, Facebook y TikTok (hoy no se muestran); confirmar que `@marcelaortizcosmetologa` es el Instagram (`src/content/business.ts`).
 - [ ] Confirmar medios de pago y si se exige abono en algún servicio (`PAYMENT`).
 - [ ] Resolver los puntos de "Por confirmar" en [`docs/procesos.md`](docs/procesos.md) (duraciones, planes faciales, textos de salud).
 - [ ] Reemplazar las fotos de `public/images/` (recortadas del catálogo en baja resolución) por los originales en alta calidad.

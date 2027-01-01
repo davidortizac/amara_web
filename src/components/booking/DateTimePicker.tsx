@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { SCHEDULE, whatsappLink } from "@/content/business";
 import { getService } from "@/content/services";
+import { latestStart } from "@/lib/scheduling";
 import { addDays, formatLongDate, formatTime12, isoWeekday, localDate } from "@/lib/time";
 import { ChevronLeft, ChevronRight, Clock, WhatsApp } from "../icons";
 
@@ -43,6 +44,7 @@ export function DateTimePicker({
   exclude?: { code: string; email?: string; token?: string };
   refreshKey?: number;
 }) {
+  const lastStart = latestStart(items.reduce((sum, i) => sum + (getService(i.serviceId)?.durationMin ?? 0), 0));
   const today = useMemo(() => localDate(new Date()), []);
   const lastDay = useMemo(() => addDays(today, SCHEDULE.maxDaysAhead), [today]);
   const [month, setMonth] = useState(() => monthStart(date ?? today));
@@ -227,6 +229,20 @@ export function DateTimePicker({
                   </div>
                 ) : null,
               )
+            )}
+            {lastStart < SCHEDULE.lastStartTime && (
+              <p className="mt-6 text-sm text-ink-soft">
+                Por su duración, este paquete se reserva en línea con inicio hasta las {formatTime12(lastStart)} ¿Prefieres más tarde?{" "}
+                <a
+                  href={whatsappLink(`Hola AMARA, quiero reservar ${items.map((i) => getService(i.serviceId)?.name).filter(Boolean).join(" + ")} el ${formatLongDate(date)}, después de las ${formatTime12(lastStart)} ¿Tienen disponibilidad?`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-plum underline decoration-mauve-400 underline-offset-2"
+                >
+                  Consulta la disponibilidad por WhatsApp
+                </a>
+                .
+              </p>
             )}
             {time && selectedDay && (
               <p className="mt-6 rounded-2xl bg-rose-50 px-4 py-3 text-sm text-wine-800">

@@ -79,7 +79,8 @@ Escribe en texto con markdown ligero: **negritas** para lo clave, listas con “
 ## Información del spa
 - Horario: ${HOURS_TEXT}. No se atiende sábados, domingos ni festivos de Colombia.
 - Las citas se programan cada ${SCHEDULE.slotStepMin} minutos, con al menos ${SCHEDULE.minNoticeHours} horas de antelación y hasta ${SCHEDULE.maxDaysAhead} días en el futuro. Una visita puede combinar hasta 4 servicios seguidos (máximo ${SCHEDULE.maxVisitMin / 60} horas).
-- Dirección: ${BUSINESS.address}. WhatsApp: ${BUSINESS.phoneDisplay}. Aún no hay correo de contacto: si lo piden, ofrece el WhatsApp.
+- Un paquete de 4 horas se agenda en línea con inicio hasta las 4:00 p. m. Si lo quieren después de esa hora, no lo ofrezcas como disponible: debe acordarse por WhatsApp para revisar la disponibilidad.
+- Dirección: ${BUSINESS.address}. WhatsApp: ${BUSINESS.phoneDisplay}. Correo: ${BUSINESS.email}.
 - Páginas: inicio /, servicios /servicios, guía de cuidado facial (antes, durante y después) /cuidados, reservar /reservar, mis reservas /mis-reservas.
 - Redes sociales: ${SOCIAL.map((s) => `${s.label} ${s.handle} (${s.url})`).join(" · ")}.
 
