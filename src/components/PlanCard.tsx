@@ -10,7 +10,7 @@ export function PlanCard({ plan }: { plan: Plan }) {
       <p className="mt-3 text-sm leading-relaxed text-ink-soft">{plan.description}</p>
       <p className="mt-4 text-sm text-wine-800">Incluye {planContents(plan)}.</p>
       <div className="mt-auto pt-6">
-        <p className="font-display text-3xl text-wine-800">{formatCOP(plan.price)}</p>
+        <p className="font-sans font-semibold text-3xl text-wine-800">{formatCOP(plan.price)}</p>
         <p className="mt-1 text-sm text-ink-soft">
           <s>{formatCOP(planListPrice(plan))}</s> · ahorras {formatCOP(planSavings(plan))}
         </p>

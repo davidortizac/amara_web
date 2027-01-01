@@ -1,11 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AskAlmaButton } from "@/components/AskAlma";
-import { GoldDust, GoldVeins } from "@/components/GoldDust";
+import { Petals } from "@/components/Petals";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 import { ServiceCard } from "@/components/ServiceCard";
-import { TornEdge } from "@/components/TornEdge";
 import {
   ArrowRight,
   Calendar,
@@ -63,16 +62,16 @@ export default function Home() {
   return (
     <>
       {/* HERO */}
-      <section className="bg-marble relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
-        <GoldVeins className="opacity-70" />
-        <GoldDust count={90} />
+      <section className="bg-blush relative overflow-hidden pb-20 pt-32 md:pb-28 md:pt-40">
+        <Petals className="-right-24 -top-10 h-[420px] w-[420px] text-rose-200/45" />
+        <Petals className="-bottom-44 -left-36 h-[420px] w-[420px] text-rose-200/45" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="eyebrow animate-fade-up">Spa & bienestar integral</p>
             <h1 className="mt-6 animate-fade-up text-[3.4rem] leading-[0.95] [animation-delay:120ms] sm:text-7xl lg:text-[5.6rem]">
               Conecta con
               <br />
-              <span className="font-light italic text-plum">tu interior</span>
+              <span className="text-plum">tu interior</span>
             </h1>
             <p className="mt-8 max-w-xl animate-fade-up text-lg leading-relaxed text-ink-soft [animation-delay:240ms] md:text-xl">
               Rituales de relajación, moldeo corporal y renovación facial, creados para devolverte la calma, renovar
@@ -88,21 +87,21 @@ export default function Home() {
             </div>
             <ul className="mt-12 flex animate-fade-up flex-wrap gap-x-8 gap-y-3 text-sm text-ink-soft [animation-delay:480ms]">
               <li className="inline-flex items-center gap-2">
-                <Clock className="h-4 w-4 text-gold-500" /> Lunes a viernes, 8 a. m. – 5 p. m.
+                <Clock className="h-4 w-4 text-mauve-500" /> Lunes a viernes, 8 a. m. – 5 p. m.
               </li>
               <li className="inline-flex items-center gap-2">
-                <Shield className="h-4 w-4 text-gold-500" /> Atención personalizada
+                <Shield className="h-4 w-4 text-mauve-500" /> Atención personalizada
               </li>
               <li className="inline-flex items-center gap-2">
-                <Diamond className="h-4 w-4 text-gold-500" /> Aromaterapia botánica
+                <Diamond className="h-4 w-4 text-mauve-500" /> Aromaterapia botánica
               </li>
             </ul>
           </div>
 
           <div className="relative mx-auto w-full max-w-md lg:col-span-6 lg:max-w-none">
             <div className="relative mx-auto aspect-[4/5] w-[82%] lg:w-[70%]">
-              <div className="arch absolute -inset-3 border border-gold-400/60" />
-              <div className="arch relative h-full w-full overflow-hidden shadow-[0_50px_100px_-40px_rgba(82,26,52,0.6)]">
+              <div className="arch absolute -inset-3 border border-mauve-400/60" />
+              <div className="arch relative h-full w-full overflow-hidden shadow-[0_50px_100px_-40px_rgba(135,50,84,0.6)]">
                 <Image
                   src="/images/rostro.jpg"
                   alt="Rostro sereno y luminoso después de un tratamiento AMARA"
@@ -121,7 +120,7 @@ export default function Home() {
               </p>
             </div>
             <div className="card-glass absolute -right-1 top-8 flex animate-float items-center gap-3 rounded-2xl px-4 py-3 [animation-delay:1.5s] sm:right-2">
-              <GemHeart className="h-8 w-8 text-gold-500" strokeWidth={2.4} />
+              <GemHeart className="h-8 w-8 text-mauve-500" strokeWidth={2.4} />
               <div>
                 <p className="font-display text-2xl leading-none text-wine-800">{totalYears}+</p>
                 <p className="text-[0.7rem] uppercase tracking-[0.18em] text-ink-soft">años de experiencia</p>
@@ -135,16 +134,16 @@ export default function Home() {
       <section className="relative py-24 md:py-32">
         <div className="mx-auto max-w-5xl px-5 text-center md:px-8">
           <Reveal>
-            <GemHeart className="mx-auto h-10 w-10 text-gold-500" strokeWidth={2} />
+            <GemHeart className="mx-auto h-10 w-10 text-mauve-500" strokeWidth={2} />
             <p className="mt-8 font-display text-3xl font-light leading-snug text-wine-800 md:text-5xl md:leading-[1.15]">
-              “Cada visita es un ritual diseñado para ti. <span className="italic text-plum">Te escuchamos,</span> te cuidamos y te
+              “Cada visita es un ritual diseñado para ti. <span className="text-plum">Te escuchamos,</span> te cuidamos y te
               devolvemos a tu centro.”
             </p>
           </Reveal>
           <div className="mt-20 grid gap-10 text-left md:grid-cols-3">
             {PILLARS.map((p, i) => (
-              <Reveal key={p.title} delay={i * 120} className="group rounded-[28px] border border-sand-200 bg-white/60 p-8 transition-colors duration-700 hover:border-gold-400/60 hover:bg-white">
-                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-plum transition-colors duration-700 group-hover:bg-wine-700 group-hover:text-gold-300">
+              <Reveal key={p.title} delay={i * 120} className="group rounded-[28px] border border-sand-200 bg-white/60 p-8 transition-colors duration-700 hover:border-mauve-400/60 hover:bg-white">
+                <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-plum transition-colors duration-700 group-hover:bg-wine-700 group-hover:text-mauve-300">
                   <p.icon className="h-6 w-6" />
                 </span>
                 <h3 className="mt-6 text-2xl">{p.title}</h3>
@@ -158,7 +157,7 @@ export default function Home() {
       {/* SERVICIOS */}
       <section id="servicios" className="relative bg-sand-100 py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading eyebrow="Catálogo 2026" title={<>Experiencias <span className="italic text-plum">de autor</span></>}>
+          <SectionHeading eyebrow="Catálogo 2026" title={<>Experiencias <span className="text-plum">de autor</span></>}>
             {SERVICES.length} rituales para relajarte, celebrar en pareja, renovar tu piel y cuidar tu figura. Elige uno, combínalos
             en una visita o conoce nuestros planes de varias sesiones.
           </SectionHeading>
@@ -169,10 +168,10 @@ export default function Home() {
               </Reveal>
             ))}
             <Reveal delay={240} className="h-full sm:col-span-2">
-              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br from-wine-800 to-plum p-8 text-cream">
-                <GoldDust count={40} seed={23} className="opacity-60" />
+              <div className="relative flex h-full flex-col justify-between overflow-hidden rounded-[28px] bg-gradient-to-br from-wine-900 to-wine-800 p-8 text-cream">
+                <Petals className="-right-20 -top-24 h-96 w-96 text-white/[0.06]" />
                 <div className="relative">
-                  <Sparkle className="h-8 w-8 text-gold-300" />
+                  <Sparkle className="h-8 w-8 text-mauve-300" />
                   <h3 className="mt-6 text-3xl !text-cream">Diseña tu propio ritual</h3>
                   <p className="mt-4 leading-relaxed text-rose-100/85">
                     Combina hasta cuatro experiencias en una misma visita. Te mostramos la cotización al instante, con los
@@ -209,25 +208,25 @@ export default function Home() {
               </div>
             </div>
             <div className="card-glass absolute -bottom-6 left-1/2 w-[80%] -translate-x-1/2 rounded-3xl p-6 text-center">
-              <p className="font-display text-xl italic text-wine-800">Tu tiempo aquí es sagrado.</p>
+              <p className="font-display text-2xl text-wine-800">Tu tiempo aquí es sagrado.</p>
               <p className="mt-1 text-sm text-ink-soft">Nunca programamos citas encima de otras: siempre hay pausa para preparar tu espacio.</p>
             </div>
           </Reveal>
           <div>
-            <SectionHeading align="left" eyebrow="La experiencia AMARA" title={<>Tu visita, <span className="italic text-plum">paso a paso</span></>}>
+            <SectionHeading align="left" eyebrow="La experiencia AMARA" title={<>Tu visita, <span className="text-plum">paso a paso</span></>}>
               Desde que nos escribes hasta que regresas a casa, cuidamos cada detalle para que solo tengas que disfrutar.
             </SectionHeading>
             <ol className="mt-12 space-y-8">
               {JOURNEY.map((j, i) => (
                 <Reveal as="li" key={j.title} delay={i * 100} className="flex gap-5">
-                  <span className="relative flex flex-col items-center">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold-400/70 bg-white text-plum">
+                  <span className="relative flex shrink-0 flex-col items-center">
+                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-mauve-400/70 bg-white text-plum">
                       <j.icon className="h-5 w-5" />
                     </span>
-                    {i < JOURNEY.length - 1 && <span className="mt-2 h-full w-px bg-gradient-to-b from-gold-400/60 to-transparent" />}
+                    {i < JOURNEY.length - 1 && <span className="mt-2 h-full w-px bg-gradient-to-b from-mauve-400/60 to-transparent" />}
                   </span>
                   <div className="pb-2">
-                    <p className="text-xs uppercase tracking-[0.25em] text-gold-600">Paso {i + 1}</p>
+                    <p className="text-xs uppercase tracking-[0.25em] text-mauve-600">Paso {i + 1}</p>
                     <h3 className="mt-1 text-2xl">{j.title}</h3>
                     <p className="mt-2 leading-relaxed text-ink-soft">{j.text}</p>
                   </div>
@@ -240,16 +239,15 @@ export default function Home() {
 
       {/* BANDA RITUAL */}
       <section className="relative">
-        <TornEdge className="text-wine-900" />
         <div className="relative overflow-hidden bg-wine-900 py-24 md:py-28">
           <Image src="/images/ritual-velas.jpg" alt="" fill sizes="100vw" className="object-cover opacity-25" aria-hidden />
           <div className="absolute inset-0 bg-gradient-to-r from-wine-950 via-wine-900/85 to-wine-900/40" />
-          <GoldDust count={60} seed={31} className="opacity-50" />
+          <Petals className="-right-20 -top-24 h-96 w-96 text-white/[0.06]" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-2">
             <Reveal>
-              <p className="eyebrow !text-gold-300">Para compartir</p>
+              <p className="eyebrow !text-mauve-300">Para compartir</p>
               <h2 className="mt-4 text-4xl leading-tight !text-cream md:text-6xl">
-                Un ritual que despierta <span className="text-gold-gradient animate-shimmer italic">cada sentido</span>
+                Un ritual que despierta <span className="text-mauve-300">cada sentido</span>
               </h2>
               <p className="mt-6 max-w-lg text-lg leading-relaxed text-rose-100/85">
                 {featured.description}
@@ -264,7 +262,7 @@ export default function Home() {
                     Reservar por WhatsApp
                   </a>
                 )}
-                <Link href={`/servicios/${featured.slug}`} className="btn border border-gold-300/50 text-cream hover:border-gold-300 hover:bg-white/5">
+                <Link href={`/servicios/${featured.slug}`} className="btn border border-mauve-300/50 text-cream hover:border-mauve-300 hover:bg-white/5">
                   Conocer el ritual
                 </Link>
               </div>
@@ -275,37 +273,36 @@ export default function Home() {
                 ["60′", "de masaje de aromaterapia"],
                 ["100%", "privado para ustedes"],
               ].map(([n, l]) => (
-                <div key={l} className="rounded-3xl border border-gold-300/25 bg-white/5 px-3 py-8 backdrop-blur">
-                  <p className="font-display text-4xl text-gold-300 md:text-5xl">{n}</p>
-                  <p className="mt-2 text-xs uppercase leading-relaxed tracking-[0.18em] text-rose-100/75">{l}</p>
+                <div key={l} className="rounded-3xl border border-mauve-300/25 bg-white/5 px-2 py-8 backdrop-blur sm:px-3">
+                  <p className="font-display text-3xl text-mauve-300 sm:text-4xl md:text-5xl">{n}</p>
+                  <p className="mt-2 text-[0.72rem] leading-relaxed text-rose-100/85 sm:text-sm">{l}</p>
                 </div>
               ))}
             </Reveal>
           </div>
         </div>
-        <TornEdge flip className="text-wine-900" />
       </section>
 
       {/* EQUIPO */}
       <section id="equipo" className="py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading eyebrow="Quien te atiende" title={<>Manos que <span className="italic text-plum">saben cuidar</span></>}>
+          <SectionHeading eyebrow="Quien te atiende" title={<>Manos que <span className="text-plum">saben cuidar</span></>}>
             Más de {totalYears} años de experiencia en cuidado facial, masajes y tratamientos corporales.
           </SectionHeading>
           <div className="mt-16 flex flex-wrap justify-center gap-6 *:w-full *:max-w-md">
             {PROFESSIONALS.map((p, i) => (
-              <Reveal key={p.id} delay={i * 100} className="group rounded-[28px] bg-white p-7 text-center ring-1 ring-sand-200 transition-all duration-700 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(82,26,52,0.45)]">
+              <Reveal key={p.id} delay={i * 100} className="group rounded-[28px] bg-white p-7 text-center ring-1 ring-sand-200 transition-all duration-700 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(135,50,84,0.45)]">
                 <div className="relative mx-auto h-24 w-24">
                   <div className="absolute inset-0 rounded-full bg-gradient-to-br from-rose-200 to-rose-100" />
-                  <div className="absolute inset-1.5 flex items-center justify-center rounded-full border border-gold-400/60 font-display text-3xl text-plum">
+                  <div className="absolute inset-1.5 flex items-center justify-center rounded-full border border-mauve-400/60 font-display text-3xl text-plum">
                     {p.initials}
                   </div>
                 </div>
                 <h3 className="mt-6 text-2xl leading-tight">{p.name}</h3>
-                <p className="mt-1 text-sm uppercase tracking-[0.16em] text-gold-600">{p.role}</p>
+                <p className="mt-1 text-sm uppercase tracking-[0.16em] text-mauve-600">{p.role}</p>
                 <p className="mt-4 text-sm leading-relaxed text-ink-soft">{p.bio}</p>
                 <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-rose-50 px-4 py-1.5 text-xs text-wine-700">
-                  <Diamond className="h-3.5 w-3.5 text-gold-500" /> Más de {p.years} años de experiencia
+                  <Diamond className="h-3.5 w-3.5 text-mauve-500" /> Más de {p.years} años de experiencia
                 </p>
               </Reveal>
             ))}
@@ -314,18 +311,19 @@ export default function Home() {
       </section>
 
       {/* PREGUNTAS */}
-      <section id="preguntas" className="bg-marble relative overflow-hidden py-24 md:py-32">
-        <GoldDust count={50} seed={41} className="opacity-70" />
+      <section id="preguntas" className="bg-blush relative overflow-hidden py-24 md:py-32">
+        <Petals className="-right-24 -top-10 h-[420px] w-[420px] text-rose-200/45" />
+        <Petals className="-bottom-44 -left-36 h-[420px] w-[420px] text-rose-200/45" />
         <div className="relative mx-auto grid max-w-7xl gap-14 px-5 md:px-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <SectionHeading align="left" eyebrow="Resolvemos tus dudas" title={<>Preguntas <span className="italic text-plum">frecuentes</span></>}>
+            <SectionHeading align="left" eyebrow="Resolvemos tus dudas" title={<>Preguntas <span className="text-plum">frecuentes</span></>}>
               ¿No encuentras lo que buscas? Alma, nuestra anfitriona virtual, te responde al instante sobre servicios,
               preparación, horarios y pagos.
             </SectionHeading>
             <Reveal delay={200} className="mt-10 flex flex-wrap gap-4">
               <AskAlmaButton className="btn btn-primary" question="Hola Alma, tengo una pregunta sobre los servicios." />
               <p className="flex items-center gap-2 text-sm text-ink-soft">
-                <Clock className="h-4 w-4 text-gold-500" /> {HOURS_TEXT}
+                <Clock className="h-4 w-4 text-mauve-500" /> {HOURS_TEXT}
               </p>
             </Reveal>
           </div>
@@ -333,9 +331,9 @@ export default function Home() {
             {FAQS.map((f, i) => (
               <Reveal key={f.q} delay={i * 60}>
                 <details className="group rounded-3xl bg-white/75 px-7 py-5 ring-1 ring-white backdrop-blur transition-colors open:bg-white">
-                  <summary className="flex cursor-pointer items-center justify-between gap-6 font-display text-xl text-wine-800">
+                  <summary className="flex cursor-pointer items-center justify-between gap-6 font-medium text-wine-800">
                     {f.q}
-                    <ChevronDown className="h-5 w-5 shrink-0 text-gold-500 transition-transform duration-500 group-open:rotate-180" />
+                    <ChevronDown className="h-5 w-5 shrink-0 text-mauve-500 transition-transform duration-500 group-open:rotate-180" />
                   </summary>
                   <p className="mt-3 leading-relaxed text-ink-soft">{f.a}</p>
                 </details>
@@ -349,7 +347,7 @@ export default function Home() {
       <section className="py-24 md:py-28">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
           <div className="grid items-center gap-12 lg:grid-cols-2">
-            <SectionHeading align="left" eyebrow="Comunidad AMARA" title={<>Síguenos e <span className="italic text-plum">inspírate</span></>}>
+            <SectionHeading align="left" eyebrow="Comunidad AMARA" title={<>Síguenos e <span className="text-plum">inspírate</span></>}>
               Rituales, consejos de bienestar, novedades y fechas especiales. Te esperamos en nuestras redes.
             </SectionHeading>
             <Reveal delay={120} className="flex flex-wrap gap-4 lg:justify-end">
@@ -361,14 +359,14 @@ export default function Home() {
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-full border border-sand-200 bg-white py-2.5 pl-2.5 pr-6 transition-all duration-500 hover:border-gold-400 hover:shadow-[0_20px_40px_-25px_rgba(82,26,52,0.5)]"
+                    className="group flex items-center gap-4 rounded-full border border-sand-200 bg-white py-2.5 pl-2.5 pr-6 transition-all duration-500 hover:border-mauve-400 hover:shadow-[0_20px_40px_-25px_rgba(135,50,84,0.5)]"
                   >
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-wine-700 to-plum text-cream">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-wine-700 to-wine-800 text-cream">
                       <Icon className="h-5 w-5" />
                     </span>
                     <span>
                       <span className="block text-xs uppercase tracking-[0.2em] text-ink-soft">{s.label}</span>
-                      <span className="font-display text-lg text-wine-800">{s.handle}</span>
+                      <span className="font-medium text-wine-800">{s.handle}</span>
                     </span>
                   </a>
                 );
@@ -387,13 +385,13 @@ export default function Home() {
 
       {/* CTA FINAL */}
       <section className="px-5 md:px-8">
-        <Reveal className="bg-marble relative mx-auto max-w-6xl overflow-hidden rounded-[40px] px-6 py-20 text-center md:py-24">
-          <GoldVeins className="opacity-60" />
-          <GoldDust count={70} seed={53} />
+        <Reveal className="bg-blush relative mx-auto max-w-6xl overflow-hidden rounded-[40px] px-6 py-20 text-center md:py-24">
+          <Petals className="-right-24 -top-10 h-[420px] w-[420px] text-rose-200/45" />
+          <Petals className="-bottom-44 -left-36 h-[420px] w-[420px] text-rose-200/45" />
           <div className="relative">
-            <GemHeart className="mx-auto h-12 w-12 text-gold-500" strokeWidth={2} />
+            <GemHeart className="mx-auto h-12 w-12 text-mauve-500" strokeWidth={2} />
             <h2 className="mx-auto mt-8 max-w-3xl text-4xl leading-tight md:text-6xl">
-              Mereces una pausa. <span className="italic text-plum">Regálatela hoy.</span>
+              Mereces una pausa. <span className="text-plum">Regálatela hoy.</span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg text-ink-soft">
               Reserva en línea en menos de dos minutos. Tu cita llega a tu correo y a tu calendario al instante.

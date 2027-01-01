@@ -179,7 +179,7 @@ export function ChatWidget() {
             onClick={openChat}
             className="card-glass mb-2 hidden max-w-[220px] animate-fade-up rounded-2xl rounded-br-sm px-4 py-3 text-left text-sm leading-snug text-wine-800 sm:block"
           >
-            <span className="font-display text-base italic">Hola, soy Alma.</span>
+            <span className="font-display text-base">Hola, soy Alma.</span>
             <br />
             ¿Te ayudo a elegir tu experiencia?
           </button>
@@ -188,10 +188,10 @@ export function ChatWidget() {
           type="button"
           onClick={openChat}
           aria-label="Abrir asistente AMARA"
-          className="group relative inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-wine-700 to-plum text-cream shadow-[0_18px_40px_-12px_rgba(107,35,68,0.8)] transition-transform duration-500 hover:scale-105"
+          className="group relative inline-flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-wine-700 to-wine-800 text-cream shadow-[0_18px_40px_-12px_rgba(107,35,68,0.8)] transition-transform duration-500 hover:scale-105"
         >
           <span className="absolute inset-0 animate-ping rounded-full bg-plum/30 [animation-duration:3s]" />
-          <GemHeart className="relative h-8 w-8 text-gold-300" strokeWidth={2.4} />
+          <GemHeart className="relative h-8 w-8 text-mauve-300" strokeWidth={2.4} />
         </button>
       </div>
 
@@ -206,8 +206,8 @@ export function ChatWidget() {
       >
         <header className="relative overflow-hidden bg-gradient-to-br from-wine-800 via-wine-700 to-plum px-5 pb-5 pt-5 text-cream">
           <div className="flex items-center gap-3">
-            <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold-300/50 bg-white/10">
-              <GemHeart className="h-7 w-7 text-gold-300" strokeWidth={2.4} />
+            <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-full border border-mauve-300/50 bg-white/10">
+              <GemHeart className="h-7 w-7 text-mauve-300" strokeWidth={2.4} />
               <span className="absolute bottom-0.5 right-0.5 h-3 w-3 rounded-full border-2 border-wine-700 bg-emerald-400" />
             </span>
             <div className="flex-1">
@@ -234,7 +234,7 @@ export function ChatWidget() {
                   key={s}
                   type="button"
                   onClick={() => send(s)}
-                  className="rounded-full border border-gold-400/50 bg-white/70 px-3.5 py-2 text-left text-[0.82rem] text-wine-800 transition-colors hover:border-plum hover:bg-white"
+                  className="rounded-full border border-mauve-400/50 bg-white/70 px-3.5 py-2 text-left text-[0.82rem] text-wine-800 transition-colors hover:border-plum hover:bg-white"
                 >
                   {s}
                 </button>
@@ -248,10 +248,10 @@ export function ChatWidget() {
             <div className="flex items-center gap-2 pl-1 text-sm text-ink-soft">
               <span className="flex gap-1">
                 {[0, 1, 2].map((d) => (
-                  <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-gold-500" style={{ animationDelay: `${d * 150}ms` }} />
+                  <span key={d} className="h-1.5 w-1.5 animate-bounce rounded-full bg-mauve-500" style={{ animationDelay: `${d * 150}ms` }} />
                 ))}
               </span>
-              <span className="italic">{status ?? "Alma está escribiendo…"}</span>
+              <span>{status ?? "Alma está escribiendo…"}</span>
             </div>
           )}
         </div>
@@ -264,7 +264,7 @@ export function ChatWidget() {
             send(input);
           }}
         >
-          <div className="flex items-end gap-2 rounded-2xl border border-sand-200 bg-white p-1.5 pl-4 focus-within:border-gold-400">
+          <div className="flex items-end gap-2 rounded-2xl border border-sand-200 bg-white p-1.5 pl-4 focus-within:border-mauve-400">
             <textarea
               ref={inputRef}
               rows={1}
@@ -279,21 +279,21 @@ export function ChatWidget() {
               }}
               placeholder="Escribe tu pregunta…"
               aria-label="Mensaje para Alma"
-              className="max-h-28 min-h-[40px] flex-1 resize-none bg-transparent py-2.5 focus-visible:outline-none text-[0.95rem] text-ink outline-none placeholder:text-[#b7a3aa]"
+              className="max-h-28 min-h-[40px] flex-1 resize-none bg-transparent py-2.5 focus-visible:outline-none text-[0.95rem] text-ink outline-none placeholder:text-[#a98a95]"
             />
             <button
               type="submit"
               disabled={busy || !input.trim()}
               aria-label="Enviar"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-wine-700 to-plum text-cream transition-opacity disabled:opacity-35"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-wine-700 to-wine-800 text-cream transition-opacity disabled:opacity-35"
             >
               <ArrowUp className="h-5 w-5" />
             </button>
           </div>
           <div className="mt-2 flex items-center justify-between px-1 text-[0.68rem] text-ink-soft">
             <span className="inline-flex items-center gap-1">
-              <Sparkle className="h-3 w-3 text-gold-500" /> Asistente con IA · puede cometer errores ·{" "}
-              <a href="/privacidad" target="_blank" className="underline decoration-gold-400 underline-offset-2">
+              <Sparkle className="h-3 w-3 text-mauve-500" /> Asistente con IA · puede cometer errores ·{" "}
+              <a href="/privacidad" target="_blank" className="underline decoration-mauve-400 underline-offset-2">
                 Privacidad
               </a>
             </span>
@@ -318,7 +318,7 @@ function Bubble({ role, content }: Msg) {
   if (role === "user") {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-md bg-gradient-to-br from-wine-700 to-plum px-4 py-2.5 text-[0.93rem] leading-relaxed text-cream shadow-sm">
+        <div className="max-w-[85%] rounded-2xl rounded-br-md bg-gradient-to-br from-wine-700 to-wine-800 px-4 py-2.5 text-[0.93rem] leading-relaxed text-cream shadow-sm">
           {content}
         </div>
       </div>
@@ -326,10 +326,10 @@ function Bubble({ role, content }: Msg) {
   }
   return (
     <div className="flex gap-2.5">
-      <span className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-gold-400/40">
-        <GemHeart className="h-4 w-4 text-gold-500" strokeWidth={2.6} />
+      <span className="mt-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-mauve-400/40">
+        <GemHeart className="h-4 w-4 text-mauve-500" strokeWidth={2.6} />
       </span>
-      <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-white px-4 py-3 text-[0.93rem] leading-relaxed text-ink shadow-[0_8px_24px_-18px_rgba(82,26,52,0.5)] ring-1 ring-sand-200/70">
+      <div className="max-w-[85%] rounded-2xl rounded-tl-md bg-white px-4 py-3 text-[0.93rem] leading-relaxed text-ink shadow-[0_8px_24px_-18px_rgba(135,50,84,0.5)] ring-1 ring-sand-200/70">
         <RichText text={content} />
       </div>
     </div>

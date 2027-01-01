@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AskAlmaButton } from "@/components/AskAlma";
 import { CareText } from "@/components/CareText";
-import { GoldDust } from "@/components/GoldDust";
+import { Petals } from "@/components/Petals";
 import { Reveal } from "@/components/Reveal";
 import { PlanCard } from "@/components/PlanCard";
 import { ServiceCard } from "@/components/ServiceCard";
@@ -55,8 +55,9 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
 
   return (
     <>
-      <section className="bg-marble relative overflow-hidden pb-16 pt-32 md:pt-40">
-        <GoldDust count={60} />
+      <section className="bg-blush relative overflow-hidden pb-16 pt-32 md:pt-40">
+        <Petals className="-right-24 -top-10 h-[420px] w-[420px] text-rose-200/45" />
+        <Petals className="-bottom-44 -left-36 h-[420px] w-[420px] text-rose-200/45" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-2">
           <div>
             <Link href="/servicios" className="inline-flex items-center gap-2 text-sm text-ink-soft hover:text-plum">
@@ -64,18 +65,18 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
             </Link>
             {service.badge && <p className="eyebrow mt-8">{service.badge}</p>}
             <h1 className="mt-4 animate-fade-up text-5xl leading-[1.02] md:text-6xl">{service.name}</h1>
-            <p className="mt-6 font-display text-2xl italic text-plum">{service.tagline}</p>
+            <p className="mt-6 font-display text-2xl text-plum">{service.tagline}</p>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-soft">{service.description}</p>
             <div className="mt-8 flex flex-wrap gap-3 text-sm">
               <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-wine-800">
-                <Clock className="h-4 w-4 text-gold-500" /> {formatDuration(service.durationMin)}
+                <Clock className="h-4 w-4 text-mauve-500" /> {formatDuration(service.durationMin)}
               </span>
               {service.guests === 2 && (
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-wine-800">
-                  <Users className="h-4 w-4 text-gold-500" /> Para dos personas
+                  <Users className="h-4 w-4 text-mauve-500" /> Para dos personas
                 </span>
               )}
-              <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 font-display text-lg text-wine-800">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 font-sans font-semibold text-lg text-wine-800">
                 {formatCOP(service.price)}
               </span>
             </div>
@@ -93,8 +94,8 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
             </div>
           </div>
           <div className="relative mx-auto aspect-[4/5] w-full max-w-md">
-            <div className="arch absolute -inset-3 border border-gold-400/60" />
-            <div className="arch relative h-full overflow-hidden shadow-[0_50px_100px_-40px_rgba(82,26,52,0.6)]">
+            <div className="arch absolute -inset-3 border border-mauve-400/60" />
+            <div className="arch relative h-full overflow-hidden shadow-[0_50px_100px_-40px_rgba(135,50,84,0.6)]">
               <Image src={service.image} alt={service.imageAlt} fill priority sizes="(min-width: 1024px) 40vw, 90vw" className="object-cover" />
             </div>
           </div>
@@ -104,8 +105,8 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
       <section className="mx-auto grid max-w-7xl gap-12 px-5 py-20 md:px-8 lg:grid-cols-12">
         <div className="min-w-0 space-y-6 lg:col-span-8">
           {service.note && (
-            <Reveal className="flex gap-4 rounded-3xl border border-gold-400/50 bg-gold-300/15 p-6">
-              <Shield className="mt-0.5 h-6 w-6 shrink-0 text-gold-600" />
+            <Reveal className="flex gap-4 rounded-3xl border border-mauve-400/50 bg-mauve-300/15 p-6">
+              <Shield className="mt-0.5 h-6 w-6 shrink-0 text-mauve-600" />
               <p className="leading-relaxed text-wine-800">{service.note}</p>
             </Reveal>
           )}
@@ -124,7 +125,7 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
                 <ul className="mt-6 space-y-3">
                   {sec.items.map((it) => (
                     <li key={it} className="flex gap-3 leading-relaxed text-ink-soft">
-                      <Check className="mt-1 h-4 w-4 shrink-0 text-gold-500" /> <CareText>{it}</CareText>
+                      <Check className="mt-1 h-4 w-4 shrink-0 text-mauve-500" /> <CareText>{it}</CareText>
                     </li>
                   ))}
                 </ul>
@@ -133,10 +134,10 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
           </div>
           {hasCareGuide(service.id) && (
             <p className="flex flex-wrap gap-x-8 gap-y-3 px-2">
-              <Link href={`/cuidados#${service.slug}`} className="text-wine-800 underline decoration-gold-400 underline-offset-4 hover:text-plum">
+              <Link href={`/cuidados#${service.slug}`} className="text-wine-800 underline decoration-mauve-400 underline-offset-4 hover:text-plum">
                 Ver la guía de cuidado facial
               </Link>
-              <Link href="/cuidados#medico" className="text-wine-800 underline decoration-gold-400 underline-offset-4 hover:text-plum">
+              <Link href="/cuidados#medico" className="text-wine-800 underline decoration-mauve-400 underline-offset-4 hover:text-plum">
                 ¿Cuándo acudir al médico?
               </Link>
             </p>
@@ -157,9 +158,9 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
 
         <aside className="min-w-0 lg:col-span-4">
           <div className="sticky top-28 space-y-6">
-            <Reveal className="rounded-[28px] bg-white p-8 shadow-[0_30px_70px_-45px_rgba(82,26,52,0.55)] ring-1 ring-sand-200">
+            <Reveal className="rounded-[28px] bg-white p-8 shadow-[0_30px_70px_-45px_rgba(135,50,84,0.55)] ring-1 ring-sand-200">
               <p className="eyebrow">Tu inversión</p>
-              <p className="mt-3 font-display text-5xl text-wine-800">{formatCOP(service.price)}</p>
+              <p className="mt-3 font-sans font-semibold text-5xl text-wine-800">{formatCOP(service.price)}</p>
               <p className="mt-2 text-sm text-ink-soft">
                 {formatDuration(service.durationMin)} · {service.guests === 2 ? "precio por pareja" : "precio por persona"}
               </p>
@@ -180,7 +181,7 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
                   Reservar por WhatsApp
                 </a>
               )}
-              <div className="gold-rule my-7" />
+              <div className="mauve-rule my-7" />
               <ul className="space-y-2 text-sm text-ink-soft">
                 {PAYMENT.methods.map((m) => (
                   <li key={m.id}>
@@ -194,7 +195,7 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
               <ul className="mt-5 space-y-4">
                 {team.map((p) => (
                   <li key={p.id} className="flex items-center gap-4">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold-400/60 bg-rose-50 font-display text-lg text-plum">
+                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-mauve-400/60 bg-rose-50 font-display text-lg text-plum">
                       {p.initials}
                     </span>
                     <span>

@@ -25,13 +25,13 @@ function inline(text: string, keyBase: string): ReactNode[] {
       const href = m[3];
       if (href.startsWith("/")) {
         out.push(
-          <Link key={key} href={href} className="font-medium text-plum underline decoration-gold-400 underline-offset-4 hover:text-wine-800">
+          <Link key={key} href={href} className="font-medium text-plum underline decoration-mauve-400 underline-offset-4 hover:text-wine-800">
             {m[2]}
           </Link>,
         );
       } else if (/^https?:\/\//.test(href)) {
         out.push(
-          <a key={key} href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-plum underline decoration-gold-400 underline-offset-4">
+          <a key={key} href={href} target="_blank" rel="noopener noreferrer" className="font-medium text-plum underline decoration-mauve-400 underline-offset-4">
             {m[2]}
           </a>,
         );
@@ -58,7 +58,7 @@ export function RichText({ text }: { text: string }) {
           const ordered = /^\s*\d/.test(lines[0]);
           const Tag = ordered ? "ol" : "ul";
           return (
-            <Tag key={bi} className={`my-2 space-y-1.5 pl-5 ${ordered ? "list-decimal" : "list-[circle]"} marker:text-gold-500`}>
+            <Tag key={bi} className={`my-2 space-y-1.5 pl-5 ${ordered ? "list-decimal" : "list-[circle]"} marker:text-mauve-500`}>
               {lines.map((l, li) => (
                 <li key={li}>{inline(l.replace(/^\s*([-•*]|\d+[.)])\s+/, ""), `${bi}-${li}`)}</li>
               ))}

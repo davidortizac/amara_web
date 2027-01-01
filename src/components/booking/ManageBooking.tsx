@@ -108,7 +108,7 @@ export function ManageBooking() {
   if (mode === "cancelled") {
     return (
       <div className="mx-auto max-w-xl rounded-[32px] bg-white p-10 text-center ring-1 ring-sand-200">
-        <GemHeart className="mx-auto h-12 w-12 text-gold-500" strokeWidth={2} />
+        <GemHeart className="mx-auto h-12 w-12 text-mauve-500" strokeWidth={2} />
         <h2 className="mt-6 text-4xl">Tu reserva fue cancelada</h2>
         <p className="mt-4 text-ink-soft">Te enviamos la confirmación a tu correo. Esperamos consentirte muy pronto.</p>
         <Link href="/reservar" className="btn btn-primary mt-8">Reservar otra fecha</Link>
@@ -161,16 +161,16 @@ export function ManageBooking() {
 
   return (
     <div className="space-y-8">
-      <div className="overflow-hidden rounded-[32px] bg-white shadow-[0_30px_70px_-45px_rgba(82,26,52,0.55)] ring-1 ring-sand-200">
-        <div className="flex flex-col gap-4 bg-gradient-to-br from-wine-800 to-plum px-8 py-7 text-cream sm:flex-row sm:items-center sm:justify-between">
+      <div className="overflow-hidden rounded-[32px] bg-white shadow-[0_30px_70px_-45px_rgba(135,50,84,0.55)] ring-1 ring-sand-200">
+        <div className="flex flex-col gap-4 bg-gradient-to-br from-wine-900 to-wine-800 px-8 py-7 text-cream sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[0.65rem] uppercase tracking-[0.3em] text-gold-300">Reserva {booking.codeDisplay}</p>
+            <p className="text-[0.65rem] uppercase tracking-[0.3em] text-mauve-300">Reserva {booking.codeDisplay}</p>
             <p className="mt-2 font-display text-3xl">{booking.dateLabel}</p>
             <p className="text-rose-100/85">
               {formatTime12(booking.time)} – {formatTime12(booking.endTime)}
             </p>
           </div>
-          <p className="font-display text-3xl text-gold-300">{formatCOP(booking.quote.total)}</p>
+          <p className="font-sans font-semibold text-3xl text-mauve-300">{formatCOP(booking.quote.total)}</p>
         </div>
         <ul className="divide-y divide-sand-200 px-8">
           {booking.items.map((i) => (

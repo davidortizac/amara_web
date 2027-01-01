@@ -152,20 +152,20 @@ export function DateTimePicker({
                 aria-label={`${formatLongDate(d)}${available ? `, ${info.slots.length} horarios` : ", sin disponibilidad"}`}
                 className={`relative mx-auto flex aspect-square w-full max-w-[52px] flex-col items-center justify-center rounded-full text-[0.95rem] transition-all duration-300 ${
                   selected
-                    ? "bg-gradient-to-br from-wine-700 to-plum text-cream shadow-lg"
+                    ? "bg-gradient-to-br from-wine-700 to-wine-800 text-cream shadow-lg"
                     : available
                       ? "text-wine-800 hover:bg-rose-100"
                       : "text-ink-soft/35"
-                } ${isToday && !selected ? "ring-1 ring-gold-400" : ""}`}
+                } ${isToday && !selected ? "ring-1 ring-mauve-400" : ""}`}
               >
                 {Number(d.slice(8))}
-                {available && !selected && <span className="absolute bottom-1.5 h-1 w-1 rounded-full bg-gold-500" />}
+                {available && !selected && <span className="absolute bottom-1.5 h-1 w-1 rounded-full bg-mauve-500" />}
               </button>
             );
           })}
         </div>
         <p className="mt-5 flex items-center gap-2 text-xs text-ink-soft">
-          <span className="h-1.5 w-1.5 rounded-full bg-gold-500" /> Días con horarios disponibles · Lunes a viernes, sin festivos
+          <span className="h-1.5 w-1.5 rounded-full bg-mauve-500" /> Días con horarios disponibles · Lunes a viernes, sin festivos
         </p>
         {error && (
           <div className="mt-4 rounded-2xl bg-rose-100 px-4 py-4 text-sm text-wine-800">
@@ -185,7 +185,7 @@ export function DateTimePicker({
       <div className="rounded-[28px] bg-white p-5 ring-1 ring-sand-200 sm:p-7">
         {!date ? (
           <div className="flex h-full min-h-[240px] flex-col items-center justify-center text-center">
-            <Clock className="h-10 w-10 text-gold-400" />
+            <Clock className="h-10 w-10 text-mauve-400" />
             <p className="mt-4 font-display text-2xl text-wine-800">Elige un día</p>
             <p className="mt-2 max-w-xs text-sm text-ink-soft">Te mostraremos los horarios de inicio disponibles para tu experiencia.</p>
           </div>
@@ -216,8 +216,8 @@ export function DateTimePicker({
                           aria-pressed={time === s.time}
                           className={`rounded-2xl border px-2 py-3 text-sm transition-all duration-300 ${
                             time === s.time
-                              ? "border-transparent bg-gradient-to-br from-wine-700 to-plum text-cream shadow-md"
-                              : "border-sand-200 text-wine-800 hover:border-gold-400 hover:bg-rose-50"
+                              ? "border-transparent bg-gradient-to-br from-wine-700 to-wine-800 text-cream shadow-md"
+                              : "border-sand-200 text-wine-800 hover:border-mauve-400 hover:bg-rose-50"
                           }`}
                         >
                           {formatTime12(s.time)}

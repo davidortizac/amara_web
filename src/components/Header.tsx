@@ -40,17 +40,17 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-700 ease-[var(--ease-silk)] ${
-        scrolled || open ? "bg-cream/85 shadow-[0_10px_40px_-30px_rgba(82,26,52,0.5)] backdrop-blur-xl" : "bg-transparent"
+        scrolled || open ? "bg-cream/85 shadow-[0_10px_40px_-30px_rgba(135,50,84,0.5)] backdrop-blur-xl" : "bg-transparent"
       }`}
     >
       <div className={`mx-auto flex max-w-7xl items-center justify-between px-5 transition-all duration-700 md:px-8 ${scrolled ? "py-3" : "py-5"}`}>
-        <Logo />
-        <nav aria-label="Principal" className="hidden items-center gap-5 lg:flex xl:gap-9">
+        <Logo className={scrolled || open ? "h-12" : "h-14 md:h-[4.5rem]"} />
+        <nav aria-label="Principal" className="hidden items-center gap-7 lg:flex xl:gap-9">
           {NAV.map((n) => (
             <Link
               key={n.href}
               href={n.href}
-              className={`relative text-[0.78rem] uppercase tracking-[0.22em] text-wine-800 transition-colors hover:text-plum after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-gold-500 after:transition-all after:duration-500 ${
+              className={`relative text-[0.9rem] text-wine-800 transition-colors hover:text-plum after:absolute after:-bottom-1.5 after:left-0 after:h-px after:bg-mauve-500 after:transition-all after:duration-500 ${
                 pathname === n.href ? "after:w-full" : "after:w-0 hover:after:w-full"
               }`}
             >

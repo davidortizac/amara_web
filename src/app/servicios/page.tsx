@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AskAlmaButton } from "@/components/AskAlma";
-import { GoldDust } from "@/components/GoldDust";
+import { Petals } from "@/components/Petals";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCard } from "@/components/ServiceCard";
 import { ArrowRight } from "@/components/icons";
@@ -19,12 +19,13 @@ const PLAN_ORDER: Plan["category"][] = ["facial", "corporal"];
 export default function ServiciosPage() {
   return (
     <>
-      <section className="bg-marble relative overflow-hidden pb-16 pt-36 md:pb-20 md:pt-44">
-        <GoldDust count={70} />
+      <section className="bg-blush relative overflow-hidden pb-16 pt-36 md:pb-20 md:pt-44">
+        <Petals className="-right-24 -top-10 h-[420px] w-[420px] text-rose-200/45" />
+        <Petals className="-bottom-44 -left-36 h-[420px] w-[420px] text-rose-200/45" />
         <div className="relative mx-auto max-w-4xl px-5 text-center md:px-8">
           <p className="eyebrow animate-fade-up">Catálogo de servicios 2026</p>
           <h1 className="mt-5 animate-fade-up text-5xl leading-[1] [animation-delay:120ms] md:text-7xl">
-            Rituales para <span className="italic text-plum">cuerpo, piel y alma</span>
+            Rituales para <span className="text-plum">cuerpo, piel y alma</span>
           </h1>
           <p className="mx-auto mt-7 max-w-2xl animate-fade-up text-lg leading-relaxed text-ink-soft [animation-delay:240ms]">
             Todos nuestros precios son por sesión e incluyen los productos. Puedes reservar una experiencia o combinar
@@ -32,11 +33,11 @@ export default function ServiciosPage() {
           </p>
           <nav aria-label="Categorías" className="mt-10 flex animate-fade-up flex-wrap justify-center gap-2 [animation-delay:360ms]">
             {CATEGORY_ORDER.map((c) => (
-              <a key={c} href={`#${c}`} className="rounded-full border border-wine-700/20 bg-white/60 px-5 py-2 text-sm text-wine-800 backdrop-blur transition-colors hover:border-gold-500 hover:bg-white">
+              <a key={c} href={`#${c}`} className="rounded-full border border-wine-700/20 bg-white/60 px-5 py-2 text-sm text-wine-800 backdrop-blur transition-colors hover:border-mauve-500 hover:bg-white">
                 {CATEGORY_LABELS[c]}
               </a>
             ))}
-            <a href="#planes" className="rounded-full border border-wine-700/20 bg-white/60 px-5 py-2 text-sm text-wine-800 backdrop-blur transition-colors hover:border-gold-500 hover:bg-white">
+            <a href="#planes" className="rounded-full border border-wine-700/20 bg-white/60 px-5 py-2 text-sm text-wine-800 backdrop-blur transition-colors hover:border-mauve-500 hover:bg-white">
               Planes
             </a>
           </nav>
@@ -85,15 +86,15 @@ export default function ServiciosPage() {
       </div>
 
       <section className="px-5 md:px-8">
-        <Reveal className="relative mx-auto flex max-w-6xl flex-col items-center gap-8 overflow-hidden rounded-[36px] bg-gradient-to-br from-wine-800 to-plum px-8 py-14 text-center md:flex-row md:text-left">
-          <GoldDust count={50} seed={17} className="opacity-50" />
+        <Reveal className="relative mx-auto flex max-w-6xl flex-col items-center gap-8 overflow-hidden rounded-[36px] bg-gradient-to-br from-wine-900 to-wine-800 px-8 py-14 text-center md:flex-row md:text-left">
+          <Petals className="-right-20 -top-24 h-96 w-96 text-white/[0.06]" />
           <div className="relative flex-1">
             <h2 className="text-3xl !text-cream md:text-4xl">¿No sabes cuál elegir?</h2>
             <p className="mt-3 text-rose-100/85">Cuéntale a Alma qué necesitas y te recomendará la experiencia ideal, o arma tu paquete y cotiza al instante.</p>
           </div>
           <div className="relative flex flex-wrap justify-center gap-3">
             <AskAlmaButton className="btn btn-light" question="¿Qué experiencia me recomiendas?" />
-            <Link href="/reservar" className="btn border border-gold-300/50 text-cream hover:bg-white/5">
+            <Link href="/reservar" className="btn border border-mauve-300/50 text-cream hover:bg-white/5">
               Armar paquete <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

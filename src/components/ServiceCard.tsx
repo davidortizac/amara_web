@@ -7,7 +7,7 @@ import { ArrowRight, Clock, Users } from "./icons";
 
 export function ServiceCard({ service, priority = false }: { service: Service; priority?: boolean }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_30px_70px_-45px_rgba(82,26,52,0.55)] ring-1 ring-sand-200/70 transition-all duration-700 ease-[var(--ease-silk)] hover:-translate-y-1.5 hover:shadow-[0_40px_80px_-40px_rgba(82,26,52,0.6)]">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-[28px] bg-white shadow-[0_30px_70px_-45px_rgba(135,50,84,0.55)] ring-1 ring-sand-200/70 transition-all duration-700 ease-[var(--ease-silk)] hover:-translate-y-1.5 hover:shadow-[0_40px_80px_-40px_rgba(135,50,84,0.6)]">
       <Link href={`/servicios/${service.slug}`} className="relative block aspect-[4/3] overflow-hidden" tabIndex={-1} aria-hidden>
         <Image
           src={service.image}
@@ -35,15 +35,15 @@ export function ServiceCard({ service, priority = false }: { service: Service; p
             {service.name}
           </Link>
         </h3>
-        <p className="mt-3 font-display text-lg italic text-plum-soft">{service.tagline}</p>
+        <p className="mb-6 mt-3 text-sm leading-relaxed text-plum">{service.tagline}</p>
         <div className="mt-auto flex items-end justify-between gap-4 border-t border-sand-200 pt-5">
           <div className="space-y-1 text-sm text-ink-soft">
             <p className="inline-flex items-center gap-2">
-              <Clock className="h-4 w-4 text-gold-500" /> {formatDuration(service.durationMin)}
+              <Clock className="h-4 w-4 text-mauve-500" /> {formatDuration(service.durationMin)}
             </p>
-            <p className="font-display text-2xl text-wine-800">{formatCOP(service.price)}</p>
+            <p className="font-sans font-semibold text-2xl text-wine-800">{formatCOP(service.price)}</p>
           </div>
-          <span className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-gold-400/60 text-wine-700 transition-all duration-500 group-hover:bg-wine-700 group-hover:text-cream">
+          <span className="relative z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-mauve-400/60 text-wine-700 transition-all duration-500 group-hover:bg-wine-700 group-hover:text-cream">
             <ArrowRight className="h-4 w-4" />
           </span>
         </div>

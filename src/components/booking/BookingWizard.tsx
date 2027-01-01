@@ -185,9 +185,9 @@ export function BookingWizard() {
                 <span
                   className={`inline-flex h-10 w-10 items-center justify-center rounded-full border text-sm transition-all duration-500 ${
                     active
-                      ? "border-transparent bg-gradient-to-br from-wine-700 to-plum text-cream shadow-lg"
+                      ? "border-transparent bg-gradient-to-br from-wine-700 to-wine-800 text-cream shadow-lg"
                       : done
-                        ? "border-gold-400 bg-white text-gold-600"
+                        ? "border-mauve-400 bg-white text-mauve-600"
                         : "border-sand-200 bg-white/60 text-ink-soft"
                   }`}
                 >
@@ -195,7 +195,7 @@ export function BookingWizard() {
                 </span>
                 <span className={`text-[0.68rem] uppercase tracking-[0.16em] sm:text-xs ${active ? "text-wine-800" : "text-ink-soft"}`}>{label}</span>
               </button>
-              {n < VISIBLE_STEPS.length - 1 && <span className={`mx-1 hidden h-px flex-1 sm:block ${done ? "bg-gold-400" : "bg-sand-200"}`} />}
+              {n < VISIBLE_STEPS.length - 1 && <span className={`mx-1 hidden h-px flex-1 sm:block ${done ? "bg-mauve-400" : "bg-sand-200"}`} />}
             </li>
           );
         })}
@@ -223,7 +223,7 @@ export function BookingWizard() {
                       onClick={() => toggle(s.id)}
                       aria-pressed={on}
                       className={`group flex items-center gap-4 rounded-[24px] border bg-white p-3 pr-5 text-left transition-all duration-500 sm:gap-5 ${
-                        on ? "border-gold-400 shadow-[0_20px_50px_-30px_rgba(82,26,52,0.55)]" : "border-sand-200 hover:border-gold-400/60"
+                        on ? "border-mauve-400 shadow-[0_20px_50px_-30px_rgba(135,50,84,0.55)]" : "border-sand-200 hover:border-mauve-400/60"
                       }`}
                     >
                       <span className="relative h-24 w-24 shrink-0 overflow-hidden rounded-[18px] sm:h-28 sm:w-32">
@@ -236,20 +236,20 @@ export function BookingWizard() {
                         <span className="block font-display text-xl leading-tight text-wine-800 sm:text-2xl">{s.name}</span>
                         <span className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-ink-soft">
                           <span className="inline-flex items-center gap-1.5">
-                            <Clock className="h-4 w-4 text-gold-500" /> {formatDuration(s.durationMin)}
+                            <Clock className="h-4 w-4 text-mauve-500" /> {formatDuration(s.durationMin)}
                           </span>
                           {s.guests === 2 && (
                             <span className="inline-flex items-center gap-1.5">
-                              <Users className="h-4 w-4 text-gold-500" /> Pareja
+                              <Users className="h-4 w-4 text-mauve-500" /> Pareja
                             </span>
                           )}
                           {s.minNoticeHours && <span>Reserva con {s.minNoticeHours} h de antelación</span>}
                         </span>
-                        <span className="mt-1 block font-display text-xl text-plum">{formatCOP(s.price)}</span>
+                        <span className="mt-1 block font-sans font-semibold text-xl text-plum">{formatCOP(s.price)}</span>
                       </span>
                       <span
                         className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all duration-500 ${
-                          on ? "border-transparent bg-wine-700 text-cream" : "border-gold-400/60 text-wine-700 group-hover:bg-rose-50"
+                          on ? "border-transparent bg-wine-700 text-cream" : "border-mauve-400/60 text-wine-700 group-hover:bg-rose-50"
                         }`}
                       >
                         {on ? <Check className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
@@ -263,7 +263,7 @@ export function BookingWizard() {
               {SERVICES.some((s) => !bookableOnline(s)) && (
                 <p className="mt-8 rounded-[24px] bg-rose-50 p-6 text-sm text-wine-800 ring-1 ring-rose-200">
                   ¿Buscas un ritual en pareja? Lo coordinamos contigo por{" "}
-                  <a href={whatsappLink("Hola AMARA, quiero reservar un ritual en pareja.")} target="_blank" rel="noopener noreferrer" className="text-plum underline decoration-gold-400 underline-offset-2">
+                  <a href={whatsappLink("Hola AMARA, quiero reservar un ritual en pareja.")} target="_blank" rel="noopener noreferrer" className="text-plum underline decoration-mauve-400 underline-offset-2">
                     WhatsApp
                   </a>
                   , con mínimo 24 horas de antelación.
@@ -273,12 +273,12 @@ export function BookingWizard() {
               {selected.length > 1 && (
                 <div className="mt-8 rounded-[24px] bg-rose-50 p-6 ring-1 ring-rose-200">
                   <p className="flex items-center gap-2 font-display text-xl text-wine-800">
-                    <Sparkle className="h-5 w-5 text-gold-500" /> Tu paquete, en este orden
+                    <Sparkle className="h-5 w-5 text-mauve-500" /> Tu paquete, en este orden
                   </p>
                   <ol className="mt-4 space-y-2">
                     {selected.map((id, i) => (
                       <li key={id} className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3">
-                        <span className="font-display text-xl text-gold-600">{i + 1}</span>
+                        <span className="font-display text-xl text-mauve-600">{i + 1}</span>
                         <span className="flex-1 text-wine-800">{getService(id)!.shortName}</span>
                         <button type="button" onClick={() => move(id, -1)} disabled={i === 0} aria-label="Subir" className="rounded-full p-1.5 text-ink-soft hover:bg-rose-50 disabled:opacity-25">
                           <ArrowLeft className="h-4 w-4 rotate-90" />
@@ -333,17 +333,17 @@ export function BookingWizard() {
                               }}
                               aria-pressed={on}
                               className={`flex items-center gap-4 rounded-2xl border p-4 text-left transition-all duration-300 ${
-                                on ? "border-gold-400 bg-rose-50" : "border-sand-200 hover:border-gold-400/60"
+                                on ? "border-mauve-400 bg-rose-50" : "border-sand-200 hover:border-mauve-400/60"
                               }`}
                             >
-                              <span className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border font-display text-lg ${on ? "border-gold-500 bg-white text-plum" : "border-sand-200 bg-cream text-wine-700"}`}>
-                                {p.initials || <GemHeart className="h-6 w-6 text-gold-500" strokeWidth={2.4} />}
+                              <span className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border font-display text-lg ${on ? "border-mauve-500 bg-white text-plum" : "border-sand-200 bg-cream text-wine-700"}`}>
+                                {p.initials || <GemHeart className="h-6 w-6 text-mauve-500" strokeWidth={2.4} />}
                               </span>
                               <span className="flex-1">
                                 <span className="block font-display text-lg leading-tight text-wine-800">{p.name}</span>
                                 <span className="text-xs text-ink-soft">{p.role}</span>
                               </span>
-                              {on && <Check className="h-5 w-5 text-gold-600" />}
+                              {on && <Check className="h-5 w-5 text-mauve-600" />}
                             </button>
                           );
                         })}
@@ -420,11 +420,11 @@ export function BookingWizard() {
                   <input type="checkbox" className="mt-1 h-4 w-4 accent-[var(--color-plum)]" checked={contact.accept} onChange={(e) => setContact({ ...contact, accept: e.target.checked })} />
                   <span>
                     Acepto la{" "}
-                    <Link href="/privacidad" target="_blank" className="text-plum underline decoration-gold-400 underline-offset-2">
+                    <Link href="/privacidad" target="_blank" className="text-plum underline decoration-mauve-400 underline-offset-2">
                       política de tratamiento de datos
                     </Link>{" "}
                     y los{" "}
-                    <Link href="/terminos" target="_blank" className="text-plum underline decoration-gold-400 underline-offset-2">
+                    <Link href="/terminos" target="_blank" className="text-plum underline decoration-mauve-400 underline-offset-2">
                       términos del servicio
                     </Link>
                     . {POLICIES.cancellation}
@@ -447,7 +447,7 @@ export function BookingWizard() {
                   <ArrowLeft className="h-4 w-4" /> Atrás
                 </button>
               ) : (
-                <button type="button" onClick={() => askAlma("¿Qué experiencia me recomiendas?")} className="text-sm text-plum underline decoration-gold-400 underline-offset-4">
+                <button type="button" onClick={() => askAlma("¿Qué experiencia me recomiendas?")} className="text-sm text-plum underline decoration-mauve-400 underline-offset-4">
                   ¿Dudas? Pregúntale a Alma
                 </button>
               )}
@@ -465,10 +465,10 @@ export function BookingWizard() {
 
         {/* Resumen / cotización */}
         <aside className="lg:col-span-4">
-          <div className="sticky top-28 overflow-hidden rounded-[28px] bg-white shadow-[0_30px_70px_-45px_rgba(82,26,52,0.55)] ring-1 ring-sand-200">
-            <div className="bg-gradient-to-br from-wine-800 to-plum px-7 py-6 text-cream">
-              <p className="text-[0.65rem] uppercase tracking-[0.3em] text-gold-300">Tu cotización</p>
-              <p className="mt-2 font-display text-4xl">{formatCOP(q.total)}</p>
+          <div className="sticky top-28 overflow-hidden rounded-[28px] bg-white shadow-[0_30px_70px_-45px_rgba(135,50,84,0.55)] ring-1 ring-sand-200">
+            <div className="bg-gradient-to-br from-wine-900 to-wine-800 px-7 py-6 text-cream">
+              <p className="text-[0.65rem] uppercase tracking-[0.3em] text-mauve-300">Tu cotización</p>
+              <p className="mt-2 font-sans font-semibold text-4xl">{formatCOP(q.total)}</p>
               <p className="mt-1 text-sm text-rose-100/80">
                 {q.lines.length ? `${formatDuration(q.durationMin)} · ${q.isPackage ? "paquete personalizado" : "experiencia individual"}` : "Elige tu experiencia"}
               </p>
@@ -526,21 +526,21 @@ export function BookingWizard() {
                   <WhatsApp className="h-4 w-4" /> Enviar cotización por WhatsApp
                 </a>
               )}
-              <div className="gold-rule my-5" />
+              <div className="mauve-rule my-5" />
               <ul className="space-y-2 text-xs text-ink-soft">
                 <li className="flex gap-2">
-                  <Check className="h-4 w-4 shrink-0 text-gold-500" /> Confirmación inmediata en tu correo
+                  <Check className="h-4 w-4 shrink-0 text-mauve-500" /> Confirmación inmediata en tu correo
                 </li>
                 <li className="flex gap-2">
-                  <Check className="h-4 w-4 shrink-0 text-gold-500" /> Cambios sin costo hasta {SCHEDULE.changeDeadlineHours} h antes
+                  <Check className="h-4 w-4 shrink-0 text-mauve-500" /> Cambios sin costo hasta {SCHEDULE.changeDeadlineHours} h antes
                 </li>
                 <li className="flex gap-2">
-                  <User className="h-4 w-4 shrink-0 text-gold-500" /> Pagas el día de tu cita
+                  <User className="h-4 w-4 shrink-0 text-mauve-500" /> Pagas el día de tu cita
                 </li>
               </ul>
               <p className="mt-5 text-xs text-ink-soft">
                 ¿Ya tienes una reserva?{" "}
-                <Link href="/mis-reservas" className="text-plum underline decoration-gold-400 underline-offset-2">
+                <Link href="/mis-reservas" className="text-plum underline decoration-mauve-400 underline-offset-2">
                   Gestiónala aquí
                 </Link>
               </p>

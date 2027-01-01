@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { AskAlmaButton } from "@/components/AskAlma";
 import { CareText } from "@/components/CareText";
-import { GoldDust } from "@/components/GoldDust";
 import { Petals } from "@/components/Petals";
 import { Reveal } from "@/components/Reveal";
 import { ArrowRight, Clock, Diamond, Shield, Sparkle, Leaf, WhatsApp } from "@/components/icons";
@@ -16,19 +15,19 @@ export const metadata: Metadata = {
 };
 
 const CHIP =
-  "rounded-full border border-wine-700/20 bg-white/60 px-5 py-2 text-sm text-wine-800 backdrop-blur transition-colors hover:border-gold-500 hover:bg-white";
+  "rounded-full border border-wine-700/20 bg-white/60 px-5 py-2 text-sm text-wine-800 backdrop-blur transition-colors hover:border-mauve-500 hover:bg-white";
 
 export default function CuidadosPage() {
   return (
     <>
-      <section className="bg-marble relative overflow-hidden pb-16 pt-32 md:pb-20 md:pt-40">
-        <Petals className="-right-24 -top-10 h-[420px] w-[420px] text-white/45" />
-        <Petals className="-bottom-40 -left-32 h-[420px] w-[420px] text-white/45" />
+      <section className="bg-blush relative overflow-hidden pb-16 pt-32 md:pb-20 md:pt-40">
+        <Petals className="-right-24 -top-10 h-[420px] w-[420px] text-rose-200/45" />
+        <Petals className="-bottom-40 -left-32 h-[420px] w-[420px] text-rose-200/45" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="eyebrow animate-fade-up">El cuidado continúa en casa</p>
             <h1 className="mt-5 animate-fade-up text-5xl leading-[1] [animation-delay:120ms] md:text-7xl">
-              Guía de <span className="italic text-plum">cuidado facial</span>
+              Guía de <span className="text-plum">cuidado facial</span>
             </h1>
             <p className="mt-7 max-w-xl animate-fade-up text-lg leading-relaxed text-ink-soft [animation-delay:240ms]">
               Queremos que tu piel reciba exactamente lo que necesita antes, durante y después de cada ritual. Aquí encuentras
@@ -47,7 +46,7 @@ export default function CuidadosPage() {
             </nav>
           </div>
           <div className="relative mx-auto aspect-[4/5] w-full max-w-xs lg:col-span-5 lg:max-w-sm">
-            <div className="arch absolute -inset-3 border border-gold-400/60" />
+            <div className="arch absolute -inset-3 border border-mauve-400/60" />
             <div className="arch relative h-full overflow-hidden">
               <Image src="/images/guia-portada.jpg" alt="Mujer aplicando un sérum facial con gotero" fill priority sizes="(min-width: 1024px) 384px, 320px" className="object-cover" />
             </div>
@@ -74,7 +73,7 @@ export default function CuidadosPage() {
                       {stages.map((stage) => (
                         <section key={stage.title}>
                           <h3 className="flex items-center gap-3 text-2xl text-plum">
-                            <stage.icon className="h-5 w-5 shrink-0 text-gold-500" />
+                            <stage.icon className="h-5 w-5 shrink-0 text-mauve-500" />
                             <span>
                               {stage.title}
                               {stage.hint && <span className="block font-sans text-sm tracking-normal text-ink-soft">{stage.hint}</span>}
@@ -95,7 +94,7 @@ export default function CuidadosPage() {
                       <Link href={`/reservar?servicios=${service.id}`} className="btn btn-primary">
                         Reservar <ArrowRight className="h-4 w-4" />
                       </Link>
-                      <Link href={`/servicios/${service.slug}`} className="text-wine-800 underline decoration-gold-400 underline-offset-4 hover:text-plum">
+                      <Link href={`/servicios/${service.slug}`} className="text-wine-800 underline decoration-mauve-400 underline-offset-4 hover:text-plum">
                         Ver el ritual y sus contraindicaciones
                       </Link>
                     </div>
@@ -123,7 +122,7 @@ export default function CuidadosPage() {
                 ))}
               </div>
               <div className="mt-8 flex gap-4 rounded-3xl bg-wine-800 p-6 text-rose-100">
-                <Shield className="mt-1 h-6 w-6 shrink-0 text-gold-300" />
+                <Shield className="mt-1 h-6 w-6 shrink-0 text-mauve-300" />
                 <div>
                   <h3 className="text-2xl !text-cream">{MEDICAL_SIGNS.urgent.title}</h3>
                   <p className="mt-2 leading-relaxed">{MEDICAL_SIGNS.urgent.text}</p>
@@ -142,8 +141,8 @@ export default function CuidadosPage() {
       </div>
 
       <section className="px-5 md:px-8">
-        <Reveal className="relative mx-auto flex max-w-6xl flex-col items-center gap-8 overflow-hidden rounded-[36px] bg-gradient-to-br from-wine-800 to-plum px-8 py-14 text-center md:flex-row md:text-left">
-          <GoldDust count={50} seed={17} className="opacity-50" />
+        <Reveal className="relative mx-auto flex max-w-6xl flex-col items-center gap-8 overflow-hidden rounded-[36px] bg-gradient-to-br from-wine-900 to-wine-800 px-8 py-14 text-center md:flex-row md:text-left">
+          <Petals className="-right-20 -top-24 h-96 w-96 text-white/[0.06]" />
           <div className="relative flex-1">
             <h2 className="text-3xl !text-cream md:text-4xl">¿Buscas los cuidados de otro ritual?</h2>
             <p className="mt-3 text-rose-100/85">La página de cada servicio explica cómo prepararte y qué hacer después de tu sesión.</p>
@@ -152,7 +151,7 @@ export default function CuidadosPage() {
             <Link href="/servicios" className="btn btn-light">
               Ver servicios <ArrowRight className="h-4 w-4" />
             </Link>
-            <AskAlmaButton className="btn border border-gold-300/50 text-cream hover:bg-white/5" question="¿Cómo me preparo para mi ritual?" />
+            <AskAlmaButton className="btn border border-mauve-300/50 text-cream hover:bg-white/5" question="¿Cómo me preparo para mi ritual?" />
           </div>
         </Reveal>
       </section>

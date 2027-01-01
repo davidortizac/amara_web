@@ -7,7 +7,7 @@ import type { BookingView } from "@/lib/bookings";
 import { downloadIcs, googleCalendarUrl } from "@/lib/calendar-links";
 import { formatCOP } from "@/lib/pricing";
 import { formatTime12 } from "@/lib/time";
-import { GoldDust } from "../GoldDust";
+import { Petals } from "../Petals";
 import { Calendar, Check, Download, GemHeart, SOCIAL_ICONS, WhatsApp } from "../icons";
 
 export function BookingConfirmation({ booking, title = "¡Tu experiencia está reservada!" }: { booking: BookingView; title?: string }) {
@@ -24,19 +24,20 @@ export function BookingConfirmation({ booking, title = "¡Tu experiencia está r
 
   return (
     <div className="mx-auto max-w-3xl">
-      <div className="relative overflow-hidden rounded-[36px] bg-white shadow-[0_40px_100px_-50px_rgba(82,26,52,0.6)] ring-1 ring-sand-200">
-        <div className="bg-marble relative overflow-hidden px-6 py-12 text-center sm:px-12">
-          <GoldDust count={60} seed={5} />
+      <div className="relative overflow-hidden rounded-[36px] bg-white shadow-[0_40px_100px_-50px_rgba(135,50,84,0.6)] ring-1 ring-sand-200">
+        <div className="bg-blush relative overflow-hidden px-6 py-12 text-center sm:px-12">
+          <Petals className="-right-24 -top-10 h-[420px] w-[420px] text-rose-200/45" />
+          <Petals className="-bottom-44 -left-36 h-[420px] w-[420px] text-rose-200/45" />
           <div className="relative">
-            <span className="mx-auto inline-flex h-20 w-20 animate-fade-up items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-gold-400/50">
-              <GemHeart className="h-11 w-11 text-gold-500" strokeWidth={2.2} />
+            <span className="mx-auto inline-flex h-20 w-20 animate-fade-up items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-mauve-400/50">
+              <GemHeart className="h-11 w-11 text-mauve-500" strokeWidth={2.2} />
             </span>
             <h2 className="mt-7 text-4xl leading-tight md:text-5xl">{title}</h2>
             <p className="mx-auto mt-4 max-w-md text-ink-soft">
               Gracias, {booking.name.split(" ")[0]}. Te enviamos la invitación a <strong className="font-medium text-wine-800">{booking.email}</strong>.
               Te esperamos con todo listo para ti.
             </p>
-            <div className="mx-auto mt-8 inline-flex flex-col items-center rounded-2xl border border-dashed border-gold-500/60 bg-white/70 px-8 py-4">
+            <div className="mx-auto mt-8 inline-flex flex-col items-center rounded-2xl border border-dashed border-mauve-500/60 bg-white/70 px-8 py-4">
               <span className="text-[0.65rem] uppercase tracking-[0.3em] text-ink-soft">Código de reserva</span>
               <span className="mt-1 font-display text-4xl tracking-[0.12em] text-wine-800">{booking.codeDisplay}</span>
             </div>
@@ -54,7 +55,7 @@ export function BookingConfirmation({ booking, title = "¡Tu experiencia está r
             </div>
             <div className="sm:text-right">
               <p className="eyebrow">Inversión</p>
-              <p className="mt-2 font-display text-3xl text-wine-800">{formatCOP(booking.quote.total)}</p>
+              <p className="mt-2 font-sans font-semibold text-3xl text-wine-800">{formatCOP(booking.quote.total)}</p>
               <p className="text-xs text-ink-soft">Pagas el día de tu cita</p>
             </div>
           </div>
@@ -96,16 +97,16 @@ export function BookingConfirmation({ booking, title = "¡Tu experiencia está r
               <ul className="mt-4 space-y-2.5">
                 {prep.map((p) => (
                   <li key={p} className="flex gap-3 text-ink-soft">
-                    <Check className="mt-1 h-4 w-4 shrink-0 text-gold-500" /> {p}
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-mauve-500" /> {p}
                   </li>
                 ))}
               </ul>
             </div>
           )}
 
-          <div className="gold-rule" />
+          <div className="mauve-rule" />
           <div className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-            <Link href={manageHref} className="text-sm text-plum underline decoration-gold-400 underline-offset-4">
+            <Link href={manageHref} className="text-sm text-plum underline decoration-mauve-400 underline-offset-4">
               Reprogramar o cancelar mi reserva
             </Link>
             <div className="flex items-center gap-3">
@@ -113,7 +114,7 @@ export function BookingConfirmation({ booking, title = "¡Tu experiencia está r
               {SOCIAL.map((s) => {
                 const Icon = SOCIAL_ICONS[s.id];
                 return (
-                  <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-gold-400/50 text-plum hover:bg-rose-50">
+                  <a key={s.id} href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.label} className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-mauve-400/50 text-plum hover:bg-rose-50">
                     <Icon className="h-4 w-4" />
                   </a>
                 );

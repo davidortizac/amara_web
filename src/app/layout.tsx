@@ -1,23 +1,22 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { Italiana, Poppins } from "next/font/google";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { BUSINESS, SITE_URL } from "@/content/business";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const italiana = Italiana({
+  variable: "--font-italiana",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: "400",
   display: "swap",
 });
 
-const jost = Jost({
-  variable: "--font-jost",
-  subsets: ["latin"],
-  weight: ["300", "400", "500"],
+const poppins = Poppins({
+  variable: "--font-poppins",
+  subsets: ["latin", "latin-ext"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
@@ -35,17 +34,17 @@ export const metadata: Metadata = {
     siteName: "AMARA Spa",
     title: "AMARA Spa · Conecta tu interior",
     description: BUSINESS.description,
-    images: [{ url: "/images/ritual-velas.jpg", width: 405, height: 630, alt: "Ritual AMARA con velas y rosas" }],
+    images: [{ url: "/images/compartir.jpg", width: 1200, height: 630, alt: "AMARA Spa, conecta tu interior" }],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#fbf7f3",
+  themeColor: "#fff9f3",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es-CO" className={`${cormorant.variable} ${jost.variable}`}>
+    <html lang="es-CO" className={`${italiana.variable} ${poppins.variable}`}>
       <body className="min-h-dvh overflow-x-hidden">
         <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-cream focus:px-4 focus:py-2">
           Saltar al contenido
