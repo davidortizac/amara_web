@@ -289,21 +289,37 @@ export default function Home() {
           <SectionHeading eyebrow="Quien te atiende" title={<>Manos que <span className="text-plum">saben cuidar</span></>}>
             Más de {totalYears} años de experiencia en cuidado facial, masajes y tratamientos corporales.
           </SectionHeading>
-          <div className="mt-16 flex flex-wrap justify-center gap-6 *:w-full *:max-w-md">
-            {PROFESSIONALS.map((p, i) => (
-              <Reveal key={p.id} delay={i * 100} className="group rounded-[28px] bg-white p-7 text-center ring-1 ring-sand-200 transition-all duration-700 hover:-translate-y-1 hover:shadow-[0_30px_60px_-35px_rgba(135,50,84,0.45)]">
-                <div className="relative mx-auto h-24 w-24">
-                  <div className="absolute inset-0 rounded-full bg-gradient-to-br from-rose-200 to-rose-100" />
-                  <div className="absolute inset-1.5 flex items-center justify-center rounded-full border border-mauve-400/60 font-display text-3xl text-plum">
-                    {p.initials}
+          <div className="mt-16 space-y-16">
+            {PROFESSIONALS.map((p) => (
+              <Reveal key={p.id} className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+                <div className="relative mx-auto aspect-[4/5] w-full max-w-sm lg:max-w-md">
+                  <Petals className="-bottom-16 -left-20 h-72 w-72 text-rose-200/60" />
+                  <div className="arch absolute -inset-3 border border-mauve-400/60" />
+                  <div className="arch relative flex h-full items-center justify-center overflow-hidden bg-rose-100">
+                    {p.photo ? (
+                      <Image src={p.photo.src} alt={p.photo.alt} fill sizes="(min-width: 1024px) 448px, 384px" className="object-cover" />
+                    ) : (
+                      <span className="font-display text-7xl text-plum">{p.initials}</span>
+                    )}
                   </div>
                 </div>
-                <h3 className="mt-6 text-2xl leading-tight">{p.name}</h3>
-                <p className="mt-1 text-sm uppercase tracking-[0.16em] text-mauve-600">{p.role}</p>
-                <p className="mt-4 text-sm leading-relaxed text-ink-soft">{p.bio}</p>
-                <p className="mt-5 inline-flex items-center gap-2 rounded-full bg-rose-50 px-4 py-1.5 text-xs text-wine-700">
-                  <Diamond className="h-3.5 w-3.5 text-mauve-500" /> Más de {p.years} años de experiencia
-                </p>
+                <div className="text-center lg:text-left">
+                  <p className="eyebrow">{p.role}</p>
+                  <h3 className="mt-4 text-4xl leading-tight md:text-5xl">{p.name}</h3>
+                  <p className="mt-6 text-lg leading-relaxed text-ink-soft">{p.bio}</p>
+                  <ul className="mt-7 flex flex-wrap justify-center gap-2 lg:justify-start">
+                    {p.specialties.map((s) => (
+                      <li key={s} className="rounded-full bg-rose-100 px-4 py-1.5 text-sm text-wine-800">
+                        {s}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-8">
+                    <Link href="/reservar" className="btn btn-primary">
+                      Reservar mi cita <ArrowRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                </div>
               </Reveal>
             ))}
           </div>

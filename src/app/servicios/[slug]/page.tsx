@@ -195,9 +195,13 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
               <ul className="mt-5 space-y-4">
                 {team.map((p) => (
                   <li key={p.id} className="flex items-center gap-4">
-                    <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-mauve-400/60 bg-rose-50 font-display text-lg text-plum">
-                      {p.initials}
-                    </span>
+                    {p.photo ? (
+                      <Image src={p.photo.mini} alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-full object-cover ring-1 ring-mauve-400/60" />
+                    ) : (
+                      <span className="inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-mauve-400/60 bg-rose-50 font-display text-lg text-plum">
+                        {p.initials}
+                      </span>
+                    )}
                     <span>
                       <span className="block font-display text-lg leading-tight text-wine-800">{p.name}</span>
                       <span className="text-xs text-ink-soft">Más de {p.years} años de experiencia</span>

@@ -187,7 +187,7 @@ scripts/          ← utilidades (token OAuth de Google, documentación de proce
 
 Todo está marcado con `TODO(propietario)` en el código:
 
-- [ ] Biografía y foto de Lina Marcela Ortiz (`src/content/professionals.ts`).
+- [ ] Validar la biografía de Lina Marcela Ortiz (`src/content/professionals.ts`).
 - [ ] Dirección, correo de contacto, Facebook y TikTok (hoy no se muestran); confirmar que `@marcelaortizcosmetologa` es el Instagram (`src/content/business.ts`).
 - [ ] Confirmar medios de pago y si se exige abono en algún servicio (`PAYMENT`).
 - [ ] Resolver los puntos de "Por confirmar" en [`docs/procesos.md`](docs/procesos.md) (duraciones, planes faciales, textos de salud).

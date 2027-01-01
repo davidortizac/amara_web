@@ -2,7 +2,7 @@ import type { Service, Skill } from "./services";
 
 /**
  * Equipo AMARA.
- * TODO(propietario): validar la biografía y agregar una foto.
+ * TODO(propietario): validar la biografía.
  * - `skills` define qué servicios puede atender cada profesional.
  * - Los masajes en pareja requieren 2 profesionales con la habilidad "masaje".
  * - `calendarId` (opcional): calendario propio del profesional dentro de la cuenta del
@@ -18,6 +18,8 @@ export type Professional = {
   skills: Skill[];
   specialties: string[];
   initials: string;
+  /** Foto para la portada (4:5) y miniatura cuadrada. Sin foto se muestran las iniciales. */
+  photo?: { src: string; mini: string; alt: string };
   calendarId?: string;
 };
 
@@ -31,6 +33,11 @@ export const PROFESSIONALS: Professional[] = [
     skills: ["facial", "corporal", "masaje"],
     specialties: ["Rituales faciales", "Aromaterapia", "Masajes relajantes", "Rituales en pareja", "Moldeo corporal"],
     initials: "LO",
+    photo: {
+      src: "/images/lina-marcela.jpg",
+      mini: "/images/lina-marcela-mini.jpg",
+      alt: "Terapeuta de AMARA con uniforme rosado durante una sesión, entre velas y madera",
+    },
   },
 ];
 

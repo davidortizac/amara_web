@@ -10,4 +10,6 @@ Fotos de [Unsplash](https://unsplash.com/license) (uso comercial gratuito, sin a
 | `corporal-seda.jpg` | Mat Kilkeary | https://unsplash.com/photos/yBLLzNcA6GU |
 | `corporal-escultura.jpg` | Icons8 Team | https://unsplash.com/photos/y2T5hT7pWx4 |
 
+`lina-marcela.jpg` y `lina-marcela-mini.jpg`: imagen entregada por AMARA.
+
 Las demás fotos de `public/images/` son recortes del catálogo y de la guía de cuidado facial.
