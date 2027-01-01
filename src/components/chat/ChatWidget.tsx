@@ -110,7 +110,7 @@ export function ChatWidget() {
 
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: "smooth" });
-  }, [messages, status]);
+  }, [messages, status, busy]);
 
   useEffect(() => {
     if (open) setTimeout(() => inputRef.current?.focus(), 250);
