@@ -5,8 +5,9 @@ Fotos de [Unsplash](https://unsplash.com/license) (uso comercial gratuito, sin a
 | Archivo | Autor | Origen |
 | --- | --- | --- |
 | `aromaterapia-hierbas.jpg` | Hanna Balan | https://unsplash.com/photos/S0JXrvAGex4 |
+| `guia-estetoscopio.jpg` | Alexandr Podvalny | https://unsplash.com/photos/tE7_jvK-_YU |
 | `corporal-equipo.jpg` | Patient Perfect | https://unsplash.com/photos/FIkfmwPTKqM |
 | `corporal-seda.jpg` | Mat Kilkeary | https://unsplash.com/photos/yBLLzNcA6GU |
 | `corporal-escultura.jpg` | Icons8 Team | https://unsplash.com/photos/y2T5hT7pWx4 |
 
-Las demás fotos de `public/images/` son recortes del catálogo.
+Las demás fotos de `public/images/` son recortes del catálogo y de la guía de cuidado facial.

@@ -45,11 +45,16 @@ export default function CuidadosPage() {
               </a>
             </nav>
           </div>
-          <div className="relative mx-auto aspect-[4/5] w-full max-w-xs lg:col-span-5 lg:max-w-sm">
-            <div className="arch absolute -inset-3 border border-mauve-400/60" />
-            <div className="arch relative h-full overflow-hidden">
-              <Image src="/images/guia-portada.jpg" alt="Mujer aplicando un sérum facial con gotero" fill priority sizes="(min-width: 1024px) 384px, 320px" className="object-cover" />
-            </div>
+          {/* Recorte sobre crema de la portada de la guía: se funde con el fondo, sin marco. */}
+          <div className="relative mx-auto aspect-[660/716] w-full max-w-sm lg:col-span-5 lg:max-w-none">
+            <Image
+              src="/images/guia-cuidado-facial.jpg"
+              alt="Mujer sonriente con los ojos cerrados tocando su rostro"
+              fill
+              priority
+              sizes="(min-width: 1024px) 490px, 384px"
+              className="object-contain mix-blend-multiply [mask-image:linear-gradient(#000_78%,transparent)]"
+            />
           </div>
         </div>
       </section>
@@ -134,7 +139,7 @@ export default function CuidadosPage() {
               </a>
             </div>
             <div className="relative aspect-[4/3] lg:aspect-auto">
-              <Image src="/images/guia-medico.jpg" alt="Médico revisando una historia clínica" fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover object-[50%_22%] lg:object-top" />
+              <Image src="/images/guia-estetoscopio.jpg" alt="Mano sosteniendo un estetoscopio" fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover object-[50%_4%] lg:object-center" />
             </div>
           </Reveal>
         </section>
