@@ -57,7 +57,7 @@ export async function POST(req: Request) {
   // Anti-bots: una verificación de Turnstile entrega un pase de 2 horas para el chat.
   let setCookie: string | undefined;
   if (turnstileEnabled() && !hasValidChatPass(req)) {
-    if (!(await verifyTurnstile(body.turnstile, clientIp(req)))) {
+    if (!(await verifyTurnstile(body.turnstile))) {
       return Response.json({ error: "Verificación requerida.", code: "captcha" }, { status: 403 });
     }
     setCookie = issueChatPass();

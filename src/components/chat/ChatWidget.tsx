@@ -1,12 +1,17 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { CHAT_LIMITS, SOCIAL } from "@/content/business";
+import { CHAT_LIMITS, SOCIAL, whatsappLink } from "@/content/business";
 import { ArrowUp, Close, GemHeart, SOCIAL_ICONS, Sparkle } from "../icons";
 import { RichText } from "./RichText";
-import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "../Turnstile";
+import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle, type TurnstileState } from "../Turnstile";
 
-type Msg = { role: "user" | "assistant"; content: string };
+type Msg = { role: "user" | "assistant"; content: string; failed?: boolean };
+
+/** Espera por la verificación silenciosa y, si hay que marcar la casilla, por la persona. */
+const CAPTCHA_WAIT_MS = 25_000;
+const CAPTCHA_INTERACTIVE_MS = 180_000;
+const CAPTCHA_ERROR = `No pudimos completar la verificación de seguridad. Toca **Reintentar**, abre la página en otro navegador o [escríbenos por WhatsApp](${whatsappLink("Hola AMARA, quisiera información.")}) y te atendemos. 🤍`;
 
 const WELCOME =
   "¡Hola! Soy **Alma**, tu anfitriona en AMARA. 🤍\n\nEstoy aquí para ayudarte a elegir tu experiencia ideal, resolver tus dudas sobre los tratamientos, cotizar y encontrar el horario perfecto para ti. ¿Qué te gustaría consentir hoy?";
@@ -44,21 +49,62 @@ export function ChatWidget() {
 
   // Anti-bots: el primer mensaje lleva un token de Turnstile y el servidor
   // responde con un pase de 2 horas; los siguientes mensajes ya no lo necesitan.
+  // A algunas personas Turnstile les pide marcar una casilla: se les avisa y se
+  // espera; al marcarla, el mensaje sale solo.
   const captchaRef = useRef<TurnstileHandle>(null);
   const tokenRef = useRef<string | null>(null);
+  const spentRef = useRef(false);
   const passedRef = useRef(false);
-  const waiters = useRef<((t: string | null) => void)[]>([]);
+  const stateRef = useRef<TurnstileState | null>(null);
+  const waiterRef = useRef<{ done: (t: string | null) => void; extend: () => void } | null>(null);
+  const [passed, setPassed] = useState(false);
+  const [captchaKey, setCaptchaKey] = useState(0);
   const onToken = useCallback((t: string | null) => {
     tokenRef.current = t;
-    if (t) waiters.current.splice(0).forEach((resolve) => resolve(t));
+    if (!t) return;
+    stateRef.current = null;
+    waiterRef.current?.done(t);
   }, []);
-  const getToken = useCallback((): Promise<string | null> => {
-    if (!TURNSTILE_SITE_KEY || passedRef.current) return Promise.resolve(null);
-    if (tokenRef.current) return Promise.resolve(tokenRef.current);
+  const onCaptchaState = useCallback((s: TurnstileState) => {
+    stateRef.current = s;
+    if (s === "interactiva") waiterRef.current?.extend();
+    else waiterRef.current?.done(null);
+  }, []);
+  /** Token de un solo uso, o null si no se pudo verificar. */
+  const getToken = useCallback((signal: AbortSignal): Promise<string | null> => {
+    const take = (t: string | null) => {
+      tokenRef.current = null;
+      if (t) spentRef.current = true;
+      return t;
+    };
+    if (tokenRef.current) return Promise.resolve(take(tokenRef.current));
+    setPassed(false);
     setStatus("Verificando la conexión…");
     return new Promise((resolve) => {
-      waiters.current.push(resolve);
-      setTimeout(() => resolve(null), 20_000);
+      let timer = setTimeout(() => done(null), CAPTCHA_WAIT_MS);
+      const done = (t: string | null) => {
+        clearTimeout(timer);
+        waiterRef.current = null;
+        setStatus(null);
+        resolve(take(t));
+      };
+      const extend = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => done(null), CAPTCHA_INTERACTIVE_MS);
+        setStatus("Marca la casilla de aquí abajo y te respondo enseguida.");
+      };
+      waiterRef.current = { done, extend };
+      signal.addEventListener("abort", () => done(null), { once: true });
+      if (stateRef.current === "bloqueada") {
+        // No cargó antes: se monta de nuevo por si la red ya lo permite.
+        stateRef.current = null;
+        spentRef.current = false;
+        setCaptchaKey((k) => k + 1);
+      } else if (spentRef.current) {
+        spentRef.current = false;
+        stateRef.current = null;
+        captchaRef.current?.reset();
+      } else if (stateRef.current === "interactiva") extend();
     });
   }, []);
 
@@ -71,10 +117,10 @@ export function ChatWidget() {
   }, [open]);
 
   const send = useCallback(
-    async (text: string) => {
+    async (text: string, previous: Msg[] = messages) => {
       const content = text.trim();
       if (!content || busy) return;
-      const history: Msg[] = [...messages, { role: "user", content }];
+      const history: Msg[] = [...previous, { role: "user", content }];
       setMessages([...history, { role: "assistant", content: "" }]);
       setInput("");
       setBusy(true);
@@ -83,30 +129,39 @@ export function ChatWidget() {
       const controller = new AbortController();
       abortRef.current = controller;
       let answer = "";
-      const update = (value: string) =>
-        setMessages((m) => [...m.slice(0, -1), { role: "assistant", content: value }]);
+      const update = (value: string, failed = false) =>
+        setMessages((m) => (controller.signal.aborted ? m : [...m.slice(0, -1), { role: "assistant", content: value, failed }]));
 
       try {
-        const turnstile = await getToken();
-        const res = await fetch("/api/chat", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ messages: history.filter((m) => m.content), turnstile }),
-          signal: controller.signal,
-        });
-        if (turnstile) {
-          tokenRef.current = null;
-          captchaRef.current?.reset();
+        const ask = (turnstile: string | null) =>
+          fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              messages: history.filter((m) => m.content && !m.failed).map(({ role, content }) => ({ role, content })),
+              turnstile,
+            }),
+            signal: controller.signal,
+          });
+        const verify = async () => {
+          const token = await getToken(controller.signal);
+          controller.signal.throwIfAborted();
+          if (!token) throw new Error(CAPTCHA_ERROR);
+          return token;
+        };
+        const needsToken = TURNSTILE_SITE_KEY && !passedRef.current;
+        let res = await ask(needsToken ? await verify() : null);
+        // El pase venció, el navegador no guarda cookies o el token caducó: se verifica una vez más, sin molestar.
+        if (res.status === 403 && TURNSTILE_SITE_KEY) {
+          passedRef.current = false;
+          res = await ask(await verify());
         }
         if (!res.ok || !res.body) {
           const err = (await res.json().catch(() => null)) as { error?: string; code?: string } | null;
-          if (err?.code === "captcha") {
-            passedRef.current = false;
-            throw new Error("Necesitamos confirmar que eres una persona. Envía tu mensaje de nuevo, por favor.");
-          }
-          throw new Error(err?.error ?? "No pude responder en este momento.");
+          throw new Error(err?.code === "captcha" ? CAPTCHA_ERROR : (err?.error ?? "No pude responder en este momento."));
         }
         passedRef.current = true;
+        setPassed(true);
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let buffer = "";
@@ -131,15 +186,16 @@ export function ChatWidget() {
               setStatus(ev.message);
             } else if (ev.type === "error" && ev.message) {
               answer = (answer.trim() ? answer.trim() + "\n\n" : "") + ev.message;
-              update(answer);
+              update(answer, true);
             }
           }
         }
       } catch (err) {
-        if ((err as Error).name !== "AbortError") {
+        if (!controller.signal.aborted) {
           update(
             (answer.trim() ? answer.trim() + "\n\n" : "") +
-              ((err as Error).message || "No pude responder en este momento. Intenta de nuevo, por favor."),
+              (err instanceof TypeError ? "Se perdió la conexión. Revisa tu internet e intenta de nuevo, por favor." : (err as Error).message),
+            true,
           );
         }
       } finally {
@@ -165,6 +221,11 @@ export function ChatWidget() {
   const reset = () => {
     abortRef.current?.abort();
     setMessages([]);
+  };
+
+  const retry = () => {
+    const question = messages.at(-2);
+    if (question?.role === "user") send(question.content, messages.slice(0, -2));
   };
 
   const showSuggestions = messages.length === 0;
@@ -244,6 +305,11 @@ export function ChatWidget() {
           {messages.map((m, i) =>
             m.content ? <Bubble key={i} role={m.role} content={m.content} /> : null,
           )}
+          {!busy && messages.at(-1)?.failed && (
+            <button type="button" onClick={retry} className="ml-9 rounded-full border border-mauve-400/50 bg-white px-4 py-2 text-[0.82rem] text-wine-800 transition-colors hover:border-plum">
+              Reintentar
+            </button>
+          )}
           {busy && (status || !messages.at(-1)?.content) && (
             <div className="flex items-center gap-2 pl-1 text-sm text-ink-soft">
               <span className="flex gap-1">
@@ -256,7 +322,7 @@ export function ChatWidget() {
           )}
         </div>
 
-        {hasOpened && <Turnstile ref={captchaRef} invisible action="chat" onToken={onToken} className="flex justify-center bg-rose-50 empty:hidden" />}
+        {hasOpened && <Turnstile key={captchaKey} ref={captchaRef} invisible action="chat" onToken={onToken} onState={onCaptchaState} className={`bg-rose-50 px-4 empty:hidden ${passed ? "hidden" : ""}`} />}
         <form
           className="border-t border-sand-200 bg-white/80 p-3"
           onSubmit={(e) => {

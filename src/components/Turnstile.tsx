@@ -37,21 +37,26 @@ function loadScript(): Promise<void> {
 
 export type TurnstileHandle = { reset: () => void };
 
+/** "interactiva": la persona debe marcar la casilla. "bloqueada": no se puede verificar en este navegador. */
+export type TurnstileState = "interactiva" | "bloqueada";
+
 /**
  * Verificación anti-bots de Cloudflare. Cada token sirve una sola vez:
  * después de usarlo hay que llamar a `reset()` para obtener uno nuevo.
  */
 export const Turnstile = forwardRef<
   TurnstileHandle,
-  { onToken: (token: string | null) => void; action: string; invisible?: boolean; className?: string }
->(function Turnstile({ onToken, action, invisible = false, className }, ref) {
+  { onToken: (token: string | null) => void; onState?: (state: TurnstileState) => void; action: string; invisible?: boolean; className?: string }
+>(function Turnstile({ onToken, onState, action, invisible = false, className }, ref) {
   const el = useRef<HTMLDivElement>(null);
   const widget = useRef<string | null>(null);
   const onTokenRef = useRef(onToken);
+  const onStateRef = useRef(onState);
 
   useEffect(() => {
     onTokenRef.current = onToken;
-  }, [onToken]);
+    onStateRef.current = onState;
+  }, [onToken, onState]);
 
   useImperativeHandle(ref, () => ({
     reset: () => {
@@ -71,13 +76,23 @@ export const Turnstile = forwardRef<
           action,
           language: "es",
           theme: "light",
+          size: "flexible",
           appearance: invisible ? "interaction-only" : "always",
           callback: (token: string) => onTokenRef.current(token),
           "expired-callback": () => onTokenRef.current(null),
+          // Turnstile reintenta solo tras un error; aquí solo se descarta el token.
           "error-callback": () => onTokenRef.current(null),
+          "before-interactive-callback": () => onStateRef.current?.("interactiva"),
+          "timeout-callback": () => {
+            if (widget.current) window.turnstile?.reset(widget.current);
+          },
+          "unsupported-callback": () => onStateRef.current?.("bloqueada"),
         });
       })
-      .catch(() => onTokenRef.current(null));
+      .catch(() => {
+        onTokenRef.current(null);
+        onStateRef.current?.("bloqueada");
+      });
     return () => {
       cancelled = true;
       if (widget.current && window.turnstile) window.turnstile.remove(widget.current);

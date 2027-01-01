@@ -62,6 +62,7 @@ export function BookingWizard() {
   const [time, setTime] = useState<string | null>(initial.time);
   const [contact, setContact] = useState<Contact>({ name: "", email: "", phone: "", notes: "", accept: false, healthConsent: false, website: "" });
   const [captcha, setCaptcha] = useState<string | null>(null);
+  const [captchaBlocked, setCaptchaBlocked] = useState(false);
   const captchaRef = useRef<TurnstileHandle>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -430,7 +431,16 @@ export function BookingWizard() {
                     . {POLICIES.cancellation}
                   </span>
                 </label>
-                <Turnstile ref={captchaRef} action="reserva" onToken={setCaptcha} className="sm:col-span-2" />
+                <Turnstile ref={captchaRef} action="reserva" onToken={setCaptcha} onState={(s) => setCaptchaBlocked(s === "bloqueada")} className="sm:col-span-2" />
+                {captchaBlocked && !captcha && (
+                  <p className="rounded-2xl bg-rose-100 px-5 py-4 text-sm text-wine-800 sm:col-span-2">
+                    Tu navegador o tu red no dejó cargar la verificación de seguridad. Abre la página en otro navegador o{" "}
+                    <a href={whatsappLink("Hola AMARA, no pude terminar mi reserva en la página. ¿Me ayudan?")} target="_blank" rel="noopener noreferrer" className="text-plum underline decoration-mauve-400 underline-offset-2">
+                      reserva por WhatsApp
+                    </a>
+                    .
+                  </p>
+                )}
                 {error && <p className="rounded-2xl bg-rose-100 px-5 py-4 text-sm text-wine-800 sm:col-span-2">{error}</p>}
                 <button type="submit" disabled={!canContinue || submitting} className="btn btn-primary sm:col-span-2">
                   {submitting ? "Reservando tu espacio…" : "Confirmar mi reserva"}
