@@ -511,7 +511,7 @@ export async function createBooking(input: CreateBookingInput, origin: string): 
     throw new BookingError("Ese horario acaba de ocuparse. Por favor elige otro.", 409);
   }
   await notifyOrInvite("confirmacion", event, meta, origin);
-  await record({ tipo: "reserva", origen: "cliente", meta, servicios: serviceNames(meta), cita: event.start });
+  await record({ tipo: "reserva", origen: "cliente", meta, servicios: serviceNames(meta), cita: event.start, total: formatCOP(quoteOf(meta).total) });
   return toView(event, meta);
 }
 

@@ -2,7 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import { BUSINESS } from "@/content/business";
 import type { BookingView } from "./bookings";
-import { bookingMail, type Mail, type MailKind } from "./mail-template";
+import { bookingMail, spaMail, type Mail, type MailKind, type SpaNotice } from "./mail-template";
 
 /**
  * Envío de correos con la API de Gmail, desde el correo de contacto y con el
@@ -22,15 +22,16 @@ function encodeHeader(s: string): string {
   return words.join("\r\n ");
 }
 
-export function buildMime(to: string, mail: Mail): string {
+export function buildMime(to: string, mail: Mail, replyTo?: string): string {
   // El correo ya se validó al reservar; esto impide inyectar encabezados si cambia esa regla.
-  if (/[\s<>,;:"]/.test(to)) throw new Error("Destinatario inválido");
+  if (/[\s<>,;:"]/.test(to + (replyTo ?? ""))) throw new Error("Destinatario inválido");
   const mixed = `amara-${randomUUID()}`;
   const alt = `amara-${randomUUID()}`;
   const part = (type: string, content: string, extra: string[] = []) => [`Content-Type: ${type}`, "Content-Transfer-Encoding: base64", ...extra, "", wrapped(content), ""];
   return [
     `From: AMARA Spa <${BUSINESS.email}>`,
     `To: ${to}`,
+    ...(replyTo ? [`Reply-To: ${replyTo}`] : []),
     `Subject: ${encodeHeader(mail.subject)}`,
     "MIME-Version: 1.0",
     "Auto-Submitted: auto-generated",
@@ -75,11 +76,20 @@ async function accessToken(): Promise<string> {
   return token.value;
 }
 
+export function sendBookingMail(kind: MailKind, booking: BookingView, origin: string, reason?: string): Promise<boolean> {
+  return send(booking.email, () => bookingMail(kind, booking, origin, reason));
+}
+
+/** Aviso al buzón del spa. Al responderlo, se le escribe a la persona. */
+export function sendSpaMail(notice: SpaNotice): Promise<boolean> {
+  return send(BUSINESS.email, () => spaMail(notice), notice.email);
+}
+
 /** Devuelve false si el correo no salió; nunca interrumpe la reserva. */
-export async function sendBookingMail(kind: MailKind, booking: BookingView, origin: string, reason?: string): Promise<boolean> {
+async function send(to: string, mail: () => Mail, replyTo?: string): Promise<boolean> {
   if (!mailEnabled()) return false;
   try {
-    const raw = Buffer.from(buildMime(booking.email, bookingMail(kind, booking, origin, reason)), "utf8").toString("base64url");
+    const raw = Buffer.from(buildMime(to, mail(), replyTo), "utf8").toString("base64url");
     const res = await fetch("https://gmail.googleapis.com/gmail/v1/users/me/messages/send", {
       method: "POST",
       headers: { Authorization: `Bearer ${await accessToken()}`, "Content-Type": "application/json" },

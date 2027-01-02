@@ -1,4 +1,4 @@
-import { BUSINESS, PAYMENT, SCHEDULE, whatsappLink } from "@/content/business";
+import { BUSINESS, PAYMENT, SCHEDULE, SITE_URL, whatsappLink } from "@/content/business";
 import { careGuideFor } from "@/content/care";
 import { getService } from "@/content/services";
 import type { BookingView } from "./bookings";
@@ -152,4 +152,32 @@ ${body.join("\n")}
     .join("\n\n");
 
   return { subject: `${copy.subject}: ${b.dateLabel.toLowerCase()}, ${formatTime12(b.time)}`, html, text, ics: firm ? icsContent(event) : undefined };
+}
+
+export type SpaNotice = { title: string; name: string; phone: string; email: string; services: string; when: string; before?: string; total?: string; code: string; pending: boolean; hasNotes: boolean };
+
+/** Aviso interno de una reserva, cambio o cancelación. Las notas de salud solo se ven en el panel. */
+export function spaMail(n: SpaNotice): Mail {
+  const panel = `${SITE_URL}/panel`;
+  const rows = [
+    ["Cita", n.when],
+    ["Antes era", n.before],
+    ["Servicio", n.services],
+    ["Valor", n.total],
+    ["Cliente", n.name],
+    ["Celular", n.phone],
+    ["Correo", n.email],
+    ["Código", n.code],
+    ["Notas", n.hasNotes ? "Dejó notas de salud. Míralas en el panel." : undefined],
+  ].filter((r): r is [string, string] => !!r[1]);
+  const action = n.pending ? "Es una solicitud: confírmala en el panel para que la persona reciba su confirmación." : "Para moverla o cancelarla, usa el panel: la persona recibe el aviso.";
+  const html = `<!doctype html>
+<html lang="es-CO"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(n.title)}</title></head>
+<body style="margin:0;padding:24px 12px;background:#fff9f3"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid ${LINE};border-radius:24px"><tr><td style="padding:28px 24px">
+<h1 style="margin:0 0 16px;${SERIF};font-size:28px;line-height:1.2;font-weight:400;color:${WINE}">${esc(n.title)}</h1>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.map(([k, v]) => `<tr><td width="90" valign="top" style="padding:8px 12px 8px 0;${SANS};font-size:14px;line-height:1.5;color:${SOFT}">${k}</td><td style="padding:8px 0;${SANS};font-size:16px;line-height:1.5;color:${INK}">${esc(v)}</td></tr>`).join("")}</table>
+${para(esc(action), "margin:16px 0")}${button(panel, "Abrir el panel")}${para("Si respondes este correo, le escribes directamente a la persona.", "margin:8px 0 0;font-size:14px")}
+</td></tr></table></body></html>`;
+  const text = [n.title, rows.map(([k, v]) => `${k}: ${v}`).join("\n"), action, `Panel: ${panel}`, "Si respondes este correo, le escribes directamente a la persona."].join("\n\n");
+  return { subject: `${n.title}: ${n.name}, ${n.when}`, html, text };
 }

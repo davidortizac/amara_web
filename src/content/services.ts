@@ -386,8 +386,8 @@ export const SERVICES: Service[] = [
     guests: 2,
     professionalsRequired: 2,
     skill: "masaje",
-    image: "/images/pareja-calma.jpg",
-    imageAlt: "Pareja recibiendo un masaje relajante en cabina privada",
+    image: "/images/pareja-pindas.jpg",
+    imageAlt: "Mano sosteniendo una pinda de tela rellena de hierbas, con tallos de limoncillo",
     includes: [
       "Cabina privada para dos",
       "Prueba de temperatura de las pindas",

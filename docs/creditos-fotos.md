@@ -1,6 +1,6 @@
 # Créditos de fotos
 
-Fotos de [Unsplash](https://unsplash.com/license) (uso comercial gratuito, sin atribución obligatoria), recortadas y con un ajuste leve de color. Son ilustrativas: no muestran a clientes ni las instalaciones de AMARA.
+Fotos de [Unsplash](https://unsplash.com/license) y [Pexels](https://www.pexels.com/license/) (uso comercial gratuito, sin atribución obligatoria), recortadas y con un ajuste leve de color. Son ilustrativas: no muestran a clientes ni las instalaciones de AMARA.
 
 | Archivo | Autor | Origen |
 | --- | --- | --- |
@@ -9,6 +9,7 @@ Fotos de [Unsplash](https://unsplash.com/license) (uso comercial gratuito, sin a
 | `corporal-equipo.jpg` | Patient Perfect | https://unsplash.com/photos/FIkfmwPTKqM |
 | `corporal-seda.jpg` | Mat Kilkeary | https://unsplash.com/photos/yBLLzNcA6GU |
 | `corporal-escultura.jpg` | Icons8 Team | https://unsplash.com/photos/y2T5hT7pWx4 |
+| `pareja-pindas.jpg` | Anna Tarazevich (Pexels) | https://www.pexels.com/photo/hand-relaxation-health-treatment-6560280/ |
 
 `lina-marcela*.jpg`, `isabel-ramirez*.jpg`, `yessica-facial*.jpg` y `guia-drenaje.jpg`: imágenes entregadas por AMARA.
 

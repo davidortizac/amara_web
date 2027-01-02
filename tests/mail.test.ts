@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { sampleBooking } from "@/lib/bookings";
-import { buildMime, sendBookingMail } from "@/lib/mail";
+import { buildMime, sendBookingMail, sendSpaMail } from "@/lib/mail";
 import { bookingMail } from "@/lib/mail-template";
 
 const ORIGIN = "https://amaraspa.com.co";
@@ -45,6 +45,21 @@ describe("correos al cliente", () => {
     expect(h.subject).toContain("Tu cita es hoy");
     expect(h.html + h.text).not.toContain("/mis-reservas");
     expect(d.ics ?? h.ics).toBeUndefined();
+  });
+
+  it("avisa al buzón del spa, con respuesta directa al cliente y sin las notas de salud", async () => {
+    vi.stubEnv("EMAIL_PROVIDER", "gmail");
+    const sent: string[] = [];
+    vi.stubGlobal("fetch", async (url: string, init: { body: string }) => {
+      if (url.includes("oauth2")) return Response.json({ access_token: "t", expires_in: 3600 });
+      sent.push(Buffer.from(JSON.parse(init.body).raw, "base64url").toString());
+      return Response.json({ id: "1" });
+    });
+    const ok = await sendSpaMail({ title: "Nueva reserva", name: "Ana <b>Ruiz</b>", phone: "300", email: "ana@example.com", services: "Ritual luminoso", when: "Lunes, 4 de enero de 2027, 11:00 a. m.", total: "$ 95.000", code: "ABCD-EFGH", pending: false, hasNotes: true });
+    expect(ok).toBe(true);
+    expect(sent[0]).toContain("To: contacto@amaraspa.com.co\r\nReply-To: ana@example.com\r\n");
+    const html = Buffer.from(sent[0].split("text/html; charset=UTF-8")[1].split("\r\n\r\n")[1], "base64").toString();
+    for (const part of ["Ana &lt;b&gt;", "ABCD-EFGH", "Míralas en el panel", "/panel"]) expect(html).toContain(part);
   });
 
   it("arma un mensaje válido y rechaza destinatarios alterados", () => {

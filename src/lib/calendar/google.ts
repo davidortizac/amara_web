@@ -163,10 +163,8 @@ export class GoogleCalendarProvider implements CalendarProvider {
         colorId: "8",
         reminders: {
           useDefault: false,
-          overrides: [
-            { method: "popup", minutes: 0 },
-            { method: "email", minutes: 0 },
-          ],
+          // El correo al spa lo envía la página (ver novedades.ts).
+          overrides: [{ method: "popup", minutes: 0 }],
         },
         extendedProperties: { private: { amaraAviso: "1" } },
       }),

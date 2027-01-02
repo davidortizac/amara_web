@@ -1,6 +1,7 @@
 import "server-only";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { calendar, type BookingMeta } from "./calendar";
+import { mailEnabled, sendSpaMail } from "./mail";
 import { addMinutes, formatLongDate, formatTime12, localDate, localTime } from "./time";
 
 /**
@@ -62,6 +63,8 @@ export async function record(input: {
   servicios: string;
   cita: Date;
   citaNueva?: Date;
+  /** Valor de la visita, ya con formato. */
+  total?: string;
   motivo?: string;
   por?: string;
 }): Promise<void> {
@@ -83,6 +86,23 @@ export async function record(input: {
   if (input.origen === "cliente") {
     const title = { reserva: input.meta.sol ? "Solicitud por confirmar" : "Nueva reserva", cambio: "Cambio de cita", cancelacion: "Cita cancelada" }[input.tipo as "reserva" | "cambio" | "cancelacion"];
     const date = input.citaNueva ? `Antes: ${when(input.cita)}\nAhora: ${when(input.citaNueva)}` : when(input.cita);
+    if (mailEnabled()) {
+      tasks.push(
+        sendSpaMail({
+          title,
+          name: row.nombre,
+          phone: row.telefono,
+          email: input.meta.email,
+          services: row.servicios,
+          when: when(input.citaNueva ?? input.cita),
+          before: input.citaNueva && when(input.cita),
+          total: input.total,
+          code: `${row.codigo.slice(0, 4)}-${row.codigo.slice(4)}`,
+          pending: !!input.meta.sol && input.tipo !== "cancelacion",
+          hasNotes: !!input.meta.n,
+        }),
+      );
+    }
     tasks.push(
       calendar().createNotice(
         `${title}: ${row.nombre}`,
