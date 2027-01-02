@@ -261,6 +261,7 @@ export function ChatWidget() {
         role="dialog"
         aria-label="Asistente AMARA"
         aria-hidden={!open}
+        inert={!open}
         className={`fixed inset-x-0 bottom-0 z-50 flex h-[88dvh] flex-col overflow-hidden rounded-t-[28px] bg-cream shadow-[0_30px_90px_-20px_rgba(42,14,27,0.55)] ring-1 ring-sand-200 transition-all duration-500 ease-[var(--ease-silk)] sm:inset-x-auto sm:bottom-7 sm:right-7 sm:h-[min(680px,calc(100dvh-4rem))] sm:w-[400px] sm:rounded-[28px] ${
           open ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-8 opacity-0"
         }`}

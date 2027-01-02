@@ -21,7 +21,7 @@ Configurables en [`src/content/business.ts`](src/content/business.ts) (`SCHEDULE
 - Horarios cada 30 min, pausa de 30 min entre citas, antelación mínima de 24 h y hasta 30 días en adelante.
 - Festivos de Colombia calculados automáticamente (Ley Emiliani), más fechas extra de cierre.
 - Un servicio puede exigir más antelación que la general con `minNoticeHours` en [`services.ts`](src/content/services.ts).
-- Una visita puede combinar hasta 4 servicios seguidos (máx. 4 h). Cada tramo se asigna a un profesional con la habilidad requerida; los rituales en pareja requieren **dos** y, mientras el equipo sea de una persona, se coordinan por WhatsApp (`bookableOnline`).
+- Una visita puede combinar hasta 4 servicios seguidos (máx. 4 h). Cada tramo se asigna a un profesional con la habilidad requerida; los rituales en pareja requieren **dos** y, mientras solo una persona reciba reservas en línea, se coordinan por WhatsApp (`bookableOnline`).
 - Cambios y cancelaciones en línea hasta 8 h antes.
 
 ### Cómo se calcula la disponibilidad
@@ -35,7 +35,7 @@ El calendario del propietario es la **única fuente de verdad**, así que no hay
 
 ## Catálogo, planes y procesos
 
-- **Guía de cuidado facial** (`/cuidados`): textos por ritual en `services.ts` (`preparation`, `aftercare`, `expect`); señales de alarma y fotos en [`src/content/care.ts`](src/content/care.ts).
+- **Guías de cuidado** facial (`/cuidados`) y corporal (`/cuidados/corporal`): textos en `services.ts` (`preparation`, `aftercare`, `expect`, `MASSAGE_CARE`, `BODY_CARE`); drenaje, señales de alarma y fotos en [`src/content/care.ts`](src/content/care.ts).
 - **Servicios:** [`src/content/services.ts`](src/content/services.ts). Cuatro secciones: Facial, Aromaterapia, Parejas y Corporal.
 - **Planes de varias sesiones:** [`src/content/plans.ts`](src/content/plans.ts). Se muestran en `/servicios#planes` y en cada servicio, y se venden por WhatsApp. La web no controla sesiones usadas, cuotas ni vigencia.
 - **Documentación de procesos:** [`docs/procesos.md`](docs/procesos.md). Se genera desde el contenido; tras cambiarlo ejecuta `npm run docs:procesos`.
@@ -192,7 +192,8 @@ Estrategia, búsquedas por página y pendientes: [`docs/seo.md`](docs/seo.md).
 
 Todo está marcado con `TODO(propietario)` en el código:
 
-- [ ] Validar la biografía de Lina Marcela Ortiz (`src/content/professionals.ts`).
+- [ ] Validar las biografías del equipo (`src/content/professionals.ts`).
+- [ ] Definir qué rituales y horario atienden Isabel y Yessica: con `skills` vacío se muestran en la portada, pero no reciben reservas en línea.
 - [ ] Dirección, Facebook y TikTok (hoy no se muestran); confirmar que `@marcelaortizcosmetologa` es el Instagram (`src/content/business.ts`).
 - [ ] Confirmar medios de pago y si se exige abono en algún servicio (`PAYMENT`).
 - [ ] Resolver los puntos de "Por confirmar" en [`docs/procesos.md`](docs/procesos.md) (duraciones, planes faciales, textos de salud).

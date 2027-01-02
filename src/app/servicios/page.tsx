@@ -5,14 +5,15 @@ import { Petals } from "@/components/Petals";
 import { Reveal } from "@/components/Reveal";
 import { ServiceCard } from "@/components/ServiceCard";
 import { ArrowRight } from "@/components/icons";
+import { BUSINESS } from "@/content/business";
 import { PlanCard } from "@/components/PlanCard";
 import { PLAN_HOW_TO, PLAN_LABELS, PLAN_TERMS, PLANS, type Plan } from "@/content/plans";
 import { CATEGORY_INTROS, CATEGORY_LABELS, CATEGORY_ORDER, SERVICES } from "@/content/services";
 
 export const metadata: Metadata = {
-  title: "Servicios y precios: faciales, masajes y moldeo corporal",
+  title: `Precios de faciales y masajes en ${BUSINESS.city}`,
   alternates: { canonical: "/servicios" },
-  description: "Rituales faciales, aromaterapia, masajes relajantes, experiencias en pareja y moldeo corporal, con planes de varias sesiones.",
+  description: `Precios de rituales faciales, aromaterapia, masajes en pareja y moldeo corporal en ${BUSINESS.city}, con planes de varias sesiones y reserva en línea.`,
 };
 
 const PLAN_ORDER: Plan["category"][] = ["facial", "corporal"];

@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { SERVICES } from "@/content/services";
-import { excerpt, faqJsonLd, serviceJsonLd, spaJsonLd } from "@/lib/seo";
+import { excerpt, faqJsonLd, serviceJsonLd, serviceTitle, spaJsonLd } from "@/lib/seo";
 
 describe("SEO", () => {
   it("los títulos de servicio son únicos y caben en Google", () => {
-    const titles = SERVICES.map((s) => `${s.name}: ${s.searchName}`);
+    const titles = SERVICES.map(serviceTitle);
+    for (const t of titles) expect(t.length, t).toBeLessThanOrEqual(60);
     expect(new Set(titles).size).toBe(titles.length);
     for (const s of SERVICES) expect(excerpt(s.description).length, s.id).toBeLessThanOrEqual(160);
   });

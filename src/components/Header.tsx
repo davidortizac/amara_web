@@ -10,7 +10,7 @@ const NAV = [
   { href: "/servicios", label: "Servicios" },
   { href: "/cuidados", label: "Cuidados" },
   { href: "/#experiencia", label: "Experiencia" },
-  { href: "/#equipo", label: "Tu especialista" },
+  { href: "/#equipo", label: "Equipo" },
   { href: "/mis-reservas", label: "Mis reservas" },
 ];
 

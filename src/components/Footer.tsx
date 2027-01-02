@@ -40,6 +40,7 @@ export function Footer() {
               {[
                 ["/servicios", "Servicios"],
                 ["/cuidados", "Guía de cuidado facial"],
+                ["/cuidados/corporal", "Guía de cuidado corporal"],
                 ["/reservar", "Reservar"],
                 ["/mis-reservas", "Mis reservas"],
                 ["/#experiencia", "La experiencia"],

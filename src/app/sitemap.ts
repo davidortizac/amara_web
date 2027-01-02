@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: base, priority: 1 },
     { url: `${base}/servicios`, priority: 0.9 },
     { url: `${base}/cuidados`, priority: 0.8 },
+    { url: `${base}/cuidados/corporal`, priority: 0.8 },
     { url: `${base}/reservar`, priority: 0.9 },
     { url: `${base}/privacidad`, priority: 0.3 },
     { url: `${base}/terminos`, priority: 0.3 },

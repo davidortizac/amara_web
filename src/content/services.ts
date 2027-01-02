@@ -1,9 +1,9 @@
 /**
  * Catálogo de servicios AMARA (edición diciembre de 2026).
  * Nombres, precios y descripciones: catálogo oficial (imágenes en docs/).
- * Preparación y cuidados faciales: "Guía de cuidado facial" de AMARA. Los de los
- * demás servicios y las contraindicaciones son una redacción propuesta, pendiente
- * de validar por el equipo (ver docs/procesos.md).
+ * Preparación, cuidados y qué esperar: guías de cuidado facial y corporal de AMARA.
+ * Las contraindicaciones son una redacción propuesta, pendiente de validar por el
+ * equipo (ver docs/procesos.md).
  * Para agregar un servicio basta con añadir un objeto a `SERVICES` y ejecutar
  * `npm run docs:procesos`. Los planes de varias sesiones están en plans.ts.
  */
@@ -92,34 +92,66 @@ const CBD_CONTRAINDICATIONS = [
 const CBD_NOTE =
   "Usa extracto botánico de CBD de aplicación externa. Si tomas medicamentos o te hacen controles de sustancias, cuéntanos antes de reservar.";
 
+/* Cuidados de masajes y aromaterapia: "Guía de cuidado corporal" de AMARA (ver care.ts). */
+export const MASSAGE_CARE = {
+  preparation: [
+    "Evita comidas muy pesadas o alcohol al menos 1 a 2 horas antes.",
+    "Ven con ropa cómoda y, si puedes, toma un baño tibio antes.",
+    "Cuéntanos si tienes alergia a alguna hierba o aceite esencial (como la lavanda), embarazo, fiebre o lesiones recientes.",
+  ],
+  aftercare: [
+    "Toma 1 o 2 vasos de agua o una infusión tibia al terminar.",
+    "Evita el aire frío directo y los cambios bruscos de temperatura, sobre todo después del calor de las pindas.",
+    "Si puedes, descansa un rato y deja el ejercicio intenso para otro día.",
+  ],
+  expect: [
+    "Sensación inmediata de ligereza y calma, y un sueño más profundo esa noche.",
+    "Con maniobras descontracturantes más firmes puede aparecer una molestia muscular leve, parecida a la de después de entrenar. Dura de 24 a 48 horas y cede con hidratación y calor suave.",
+  ],
+};
+
 const COUPLE_PREPARATION = [
   "Reserven con al menos 24 horas de antelación, para coordinar la agenda.",
   "Lleguen 10 minutos antes para instalarse juntos.",
-  "Eviten comidas pesadas durante las 2 horas previas.",
-  "Infórmennos alergias, lesiones o embarazo de cualquiera de los dos.",
+  "Eviten comidas muy pesadas o alcohol al menos 1 a 2 horas antes.",
+  "Vengan con ropa cómoda y, si pueden, tomen un baño tibio antes.",
+  "Infórmennos alergias a hierbas o aceites esenciales, embarazo, fiebre o lesiones recientes de cualquiera de los dos.",
 ];
 const COUPLE_AFTERCARE = [
-  "Hidrátense muy bien durante el resto del día.",
-  "Regálense un momento tranquilo después de la sesión para prolongar la calma.",
+  "Tomen 1 o 2 vasos de agua o una infusión tibia al terminar.",
+  "Eviten el aire frío directo y los cambios bruscos de temperatura.",
+  "Si pueden, descansen un rato y dejen el ejercicio intenso para otro día.",
 ];
 
-const BODY_PREPARATION = [
-  "Hidrátate bien el día anterior y el día de la sesión.",
-  "Evita comidas pesadas durante las 2 horas previas.",
-  "Ven sin cremas ni aceites en la zona a tratar.",
-  "Cuéntanos tus antecedentes médicos, cirugías e implantes antes de empezar.",
-];
-const BODY_AFTERCARE = [
-  "Toma suficiente agua durante las 48 horas siguientes.",
-  "Acompaña el proceso con alimentación balanceada y actividad física.",
-  "Evita sauna y sol directo en la zona durante 24 horas.",
-  "Un enrojecimiento leve es posible; si persiste o hay dolor, escríbenos.",
-];
+/* Cuidados de reducción y moldeo: "Guía de cuidado corporal" de AMARA (ver care.ts). */
+const VACUUM_EXPECT =
+  "Sensibilidad leve o pequeños morados: pueden aparecer tras la vacumterapia en zonas con celulitis o piel muy sensible. Suelen reabsorberse en 3 a 7 días.";
+export const BODY_CARE = {
+  preparation: [
+    "Hidratación clave: bebe entre 1,5 y 2 litros de agua el día anterior y en las horas previas a la sesión.",
+    "Alimentación: evita comidas copiosas, fritos, azúcares refinados y alcohol 24 horas antes.",
+    "Avísanos si tienes: embarazo o lactancia, marcapasos o implantes metálicos, alteraciones del hígado o los riñones, colesterol o triglicéridos muy altos sin control, o problemas de coagulación.",
+  ],
+  aftercareWindow: "primera semana",
+  aftercare: [
+    "Hidratación: mantén unos 2 litros de agua al día durante los 3 días siguientes.",
+    "Alimentación: evita por 48 a 72 horas el alcohol, las comidas altas en grasa y los azúcares simples.",
+    "Actividad física suave: haz una caminata rápida de 20 a 30 minutos el mismo día o al día siguiente.",
+    "Calor y sol: evita sauna, turco, agua muy caliente o sol directo en la zona tratada durante las primeras 24 a 48 horas, sobre todo tras la radiofrecuencia.",
+  ],
+  expect: [
+    "Enrojecimiento y calor local: muy comunes con la radiofrecuencia y la vacumterapia. Suelen desaparecer en pocas horas.",
+    VACUUM_EXPECT,
+    "Ganas frecuentes de orinar: es normal durante las primeras 24 a 48 horas tras el drenaje y la cavitación.",
+    "Zumbido suave en los oídos: puede percibirse solo durante la cavitación, por el ultrasonido, y desaparece al terminar la sesión.",
+  ],
+};
 const BODY_CONTRAINDICATIONS = [
   "Embarazo o lactancia",
   "Marcapasos u otros implantes electrónicos o metálicos",
   "Enfermedad hepática, renal o cardíaca",
-  "Trombosis, várices severas o uso de anticoagulantes",
+  "Trombosis, várices severas, problemas de coagulación o uso de anticoagulantes",
+  "Colesterol o triglicéridos muy altos sin control",
   "Cáncer activo o en tratamiento",
   "Heridas, infecciones o cirugía reciente en la zona",
 ];
@@ -220,7 +252,7 @@ export const SERVICES: Service[] = [
     slug: "ritual-porcelana",
     name: "Ritual Porcelana",
     shortName: "Ritual Porcelana",
-    searchName: "microagujas faciales",
+    searchName: "facial para la textura de la piel",
     category: "facial",
     tagline: "Textura y uniformidad, sesión a sesión.",
     description:
@@ -296,13 +328,10 @@ export const SERVICES: Service[] = [
     benefits: ["Relaja los músculos tensos", "Estimula la circulación", "Sensación envolvente de paz y calidez"],
     preparation: [
       "Llega 10 minutos antes para instalarte con calma.",
-      "Evita comidas pesadas durante las 2 horas previas.",
-      "Cuéntanos si tienes alergia a hierbas, flores, especias o aceites.",
+      ...MASSAGE_CARE.preparation,
     ],
-    aftercare: [
-      "Hidrátate muy bien durante el resto del día.",
-      "Evita cambios bruscos de temperatura después de la sesión.",
-    ],
+    aftercare: MASSAGE_CARE.aftercare,
+    expect: MASSAGE_CARE.expect,
     contraindications: HERBAL_CONTRAINDICATIONS,
   },
   {
@@ -331,13 +360,11 @@ export const SERVICES: Service[] = [
     benefits: ["Ayuda a liberar el estrés acumulado", "Alivia la sensación de fatiga muscular", "Favorece el descanso"],
     preparation: [
       "Llega 10 minutos antes para instalarte con calma.",
-      "Evita comidas pesadas durante las 2 horas previas.",
-      "Cuéntanos qué medicamentos tomas y si tienes alergias.",
+      ...MASSAGE_CARE.preparation,
+      "Cuéntanos también qué medicamentos tomas.",
     ],
-    aftercare: [
-      "Hidrátate muy bien durante el resto del día.",
-      "Si puedes, reserva la tarde o la noche para descansar.",
-    ],
+    aftercare: MASSAGE_CARE.aftercare,
+    expect: MASSAGE_CARE.expect,
     contraindications: CBD_CONTRAINDICATIONS,
     note: CBD_NOTE,
   },
@@ -370,6 +397,7 @@ export const SERVICES: Service[] = [
     benefits: ["Suelten tensiones al mismo tiempo", "Relaja los músculos y estimula la circulación", "Tiempo de conexión sin ruido"],
     preparation: COUPLE_PREPARATION,
     aftercare: COUPLE_AFTERCARE,
+    expect: MASSAGE_CARE.expect,
     contraindications: HERBAL_CONTRAINDICATIONS,
   },
   {
@@ -399,6 +427,7 @@ export const SERVICES: Service[] = [
     benefits: ["Ayuda a liberar el estrés de ambos", "Alivia la sensación de fatiga muscular", "Favorece el descanso"],
     preparation: COUPLE_PREPARATION,
     aftercare: COUPLE_AFTERCARE,
+    expect: MASSAGE_CARE.expect,
     contraindications: CBD_CONTRAINDICATIONS,
     note: CBD_NOTE,
   },
@@ -435,6 +464,7 @@ export const SERVICES: Service[] = [
       "Avísennos de alergias o restricciones alimentarias.",
     ],
     aftercare: COUPLE_AFTERCARE,
+    expect: MASSAGE_CARE.expect,
     contraindications: [...new Set([...HERBAL_CONTRAINDICATIONS.slice(0, 3), ...CBD_CONTRAINDICATIONS.slice(0, 3)])],
     note: "Si eligen lavanda y CBD, tengan en cuenta que usa extracto botánico de aplicación externa. El vino es solo para mayores de 18 años.",
     badge: "Experiencia cumbre",
@@ -461,8 +491,11 @@ export const SERVICES: Service[] = [
     imageAlt: "Tratamiento con equipo de radiofrecuencia sobre el abdomen",
     includes: ["Valoración del tejido y de tus antecedentes", "Cavitación en la zona", "Radiofrecuencia", "Recomendaciones de hidratación y hábitos"],
     benefits: ["Ayuda a movilizar la grasa localizada", "Mejora la firmeza de la piel", "Ayuda a estilizar el contorno abdominal"],
-    preparation: BODY_PREPARATION,
-    aftercare: BODY_AFTERCARE,
+    preparation: BODY_CARE.preparation,
+    aftercareWindow: BODY_CARE.aftercareWindow,
+    aftercare: BODY_CARE.aftercare,
+    // Este ritual no incluye vacumterapia.
+    expect: BODY_CARE.expect.filter((e) => e !== VACUUM_EXPECT),
     contraindications: BODY_CONTRAINDICATIONS,
     note: BODY_NOTE,
   },
@@ -486,8 +519,10 @@ export const SERVICES: Service[] = [
     imageAlt: "Masaje manual de drenaje sobre toallas blancas",
     includes: ["Valoración del tejido y de tus antecedentes", "Aparatología moldeadora", "Drenaje linfático", "Recomendaciones de hidratación y hábitos"],
     benefits: ["Mejora la apariencia de la piel de naranja", "Ayuda a disminuir la retención de líquidos", "Estimula la circulación"],
-    preparation: BODY_PREPARATION,
-    aftercare: BODY_AFTERCARE,
+    preparation: BODY_CARE.preparation,
+    aftercareWindow: BODY_CARE.aftercareWindow,
+    aftercare: BODY_CARE.aftercare,
+    expect: BODY_CARE.expect,
     contraindications: BODY_CONTRAINDICATIONS,
     note: BODY_NOTE,
   },
@@ -515,8 +550,10 @@ export const SERVICES: Service[] = [
       "Recomendaciones de hidratación y hábitos",
     ],
     benefits: ["Trabaja grasa, líquido y flacidez en una sola visita", "Mejora la firmeza de la piel", "Ayuda a definir el contorno"],
-    preparation: BODY_PREPARATION,
-    aftercare: [...BODY_AFTERCARE, "La vacumterapia puede dejar marcas leves que desaparecen en pocos días."],
+    preparation: BODY_CARE.preparation,
+    aftercareWindow: BODY_CARE.aftercareWindow,
+    aftercare: BODY_CARE.aftercare,
+    expect: BODY_CARE.expect,
     contraindications: BODY_CONTRAINDICATIONS,
     note: BODY_NOTE,
     badge: "Intensivo",

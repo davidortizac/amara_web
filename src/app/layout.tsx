@@ -23,16 +23,16 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "AMARA Spa · Faciales, masajes y moldeo corporal",
+    default: `Spa en ${BUSINESS.city}: faciales, masajes y moldeo · AMARA`,
     template: "%s · AMARA Spa",
   },
   description: BUSINESS.description,
-  keywords: ["spa", "masajes", "masaje en pareja", "limpieza facial", "aromaterapia", "moldeo corporal", "bienestar", "Colombia"],
+  keywords: ["spa", "masajes", "masaje en pareja", "limpieza facial", "aromaterapia", "moldeo corporal", "bienestar", `spa en ${BUSINESS.city}`],
   openGraph: {
     type: "website",
     locale: "es_CO",
     siteName: "AMARA Spa",
-    title: "AMARA Spa · Conecta tu interior",
+    title: `AMARA Spa en ${BUSINESS.city} · Conecta tu interior`,
     description: BUSINESS.description,
     images: [{ url: "/images/compartir.jpg", width: 1200, height: 630, alt: "AMARA Spa, conecta tu interior" }],
   },

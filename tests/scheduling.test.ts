@@ -7,7 +7,7 @@ import { toInstant } from "@/lib/time";
 
 const item = (id: string, professionalId?: string): VisitItem => ({ service: getService(id)!, professionalId });
 // Equipo de prueba: el motor debe funcionar con varias personas aunque hoy atienda una.
-const pro = (id: string, skills: Professional["skills"]): Professional => ({ id, skills, name: id, role: "", bio: "", years: 1, specialties: [], initials: "" });
+const pro = (id: string, skills: Professional["skills"]): Professional => ({ id, skills, name: id, role: "", bio: "", years: 1, experience: "", specialties: [], initials: "" });
 const TEAM = [pro("terapeuta-1", ["masaje"]), pro("terapeuta-2", ["masaje"]), pro("esteticista-1", ["facial", "corporal", "masaje"])];
 const daySlots = (date: string, items: VisitItem[], busy: BusyBlock[], now: Date) => slotsFor(date, items, busy, now, SCHEDULE, TEAM);
 // Lunes 5 de octubre de 2026, consultado el jueves anterior.

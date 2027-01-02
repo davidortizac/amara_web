@@ -1,7 +1,7 @@
 import { BUSINESS, FAQS, HOURS_TEXT, PACKAGE_DISCOUNTS, PAYMENT, POLICIES, SCHEDULE, SOCIAL } from "@/content/business";
-import { MEDICAL_SIGNS } from "@/content/care";
+import { BODY_GUIDES, BODY_MEDICAL_SIGNS, MEDICAL_SIGNS, type MedicalInfo } from "@/content/care";
 import { PLAN_HOW_TO, PLAN_LABELS, PLAN_TERMS, PLANS, planContents, planSavings } from "@/content/plans";
-import { bookableOnline, PROFESSIONALS, SOLO } from "@/content/professionals";
+import { BOOKABLE_TEAM, bookableOnline, PROFESSIONALS, SOLO } from "@/content/professionals";
 import { CATEGORY_LABELS, SERVICES } from "@/content/services";
 import { formatCOP } from "../pricing";
 
@@ -30,6 +30,16 @@ function servicesBlock(): string {
   ).join("\n\n");
 }
 
+/** El drenaje no es un servicio del catálogo: sus cuidados solo están en la guía corporal. */
+function drainageBlock(): string {
+  const g = BODY_GUIDES.find((x) => x.id === "drenaje-linfatico")!;
+  return [`- Antes: ${g.preparation.join(" ")}`, `- Durante: ${g.during.join(" ")}`, `- Después: ${g.aftercare.join(" ")}`, `- Qué esperar: ${g.expect.join(" ")}`].join("\n");
+}
+
+function signsBlock(info: MedicalInfo): string {
+  return [...info.signs.map((s) => `- Consultar a un médico. ${s.title}: ${s.text}`), `- ${info.urgent.title}. ${info.urgent.text}`].join("\n");
+}
+
 function plansBlock(): string {
   return PLANS.map(
     (p) => `- ${p.name} (${PLAN_LABELS[p.category]}): ${formatCOP(p.price)}, ahorro de ${formatCOP(planSavings(p))}. Incluye ${planContents(p)}. ${p.description}`,
@@ -38,7 +48,7 @@ function plansBlock(): string {
 
 function teamBlock(): string {
   return PROFESSIONALS.map(
-    (p) => `- ${p.name} (id: ${p.id}) — ${p.role}. Más de ${p.years} años de experiencia. Atiende: ${p.specialties.join(", ")}.`,
+    (p) => `- ${p.name} (id: ${p.id}) — ${p.role}. ${p.experience}. Especialidades: ${p.specialties.join(", ")}.${p.skills.length ? "" : " Sus citas todavía no se agendan en línea: se consultan por WhatsApp."}`,
   ).join("\n");
 }
 
@@ -81,7 +91,7 @@ Escribe en texto con markdown ligero: **negritas** para lo clave, listas con “
 - Las citas se programan cada ${SCHEDULE.slotStepMin} minutos, con al menos ${SCHEDULE.minNoticeHours} horas de antelación y hasta ${SCHEDULE.maxDaysAhead} días en el futuro. Una visita puede combinar hasta 4 servicios seguidos (máximo ${SCHEDULE.maxVisitMin / 60} horas).
 - Un paquete de 4 horas se agenda en línea con inicio hasta las 4:00 p. m. Si lo quieren después de esa hora, no lo ofrezcas como disponible: debe acordarse por WhatsApp para revisar la disponibilidad.
 - Dirección: ${BUSINESS.address}. WhatsApp: ${BUSINESS.phoneDisplay}. Correo: ${BUSINESS.email}.
-- Páginas: inicio /, servicios /servicios, guía de cuidado facial (antes, durante y después) /cuidados, reservar /reservar, mis reservas /mis-reservas.
+- Páginas: inicio /, servicios /servicios, guía de cuidado facial (antes, durante y después) /cuidados, guía de cuidado corporal (masajes, drenaje y moldeo) /cuidados/corporal, reservar /reservar, mis reservas /mis-reservas.
 - Redes sociales: ${SOCIAL.map((s) => `${s.label} ${s.handle} (${s.url})`).join(" · ")}.
 
 ## Servicios
@@ -89,10 +99,16 @@ ${servicesBlock()}
 
 Descuentos al combinar servicios en una visita: ${discounts}
 
-## Señales de alarma después de un facial
-Si alguien cuenta una de estas señales, no la minimices ni la interpretes: indícale con calma lo que corresponde y comparte [cuándo acudir al médico](/cuidados#medico).
-${MEDICAL_SIGNS.signs.map((s) => `- Consultar a un médico. ${s.title}: ${s.text}`).join("\n")}
-- ${MEDICAL_SIGNS.urgent.title}. ${MEDICAL_SIGNS.urgent.text}
+## Drenaje linfático manual
+Hace parte del Ritual Piel de Seda y no tiene precio propio en el catálogo. Si lo piden por separado o después de una cirugía, no cotices ni agendes: remite a WhatsApp. Después de una cirugía se necesita la autorización del cirujano.
+${drainageBlock()}
+
+## Señales de alarma después de una sesión
+Si alguien cuenta una de estas señales, no la minimices ni la interpretes: indícale con calma lo que corresponde y comparte cuándo acudir al médico.
+Después de un facial ([ver guía](/cuidados#medico)):
+${signsBlock(MEDICAL_SIGNS)}
+Después de un masaje, drenaje o moldeo ([ver guía](/cuidados/corporal#medico)):
+${signsBlock(BODY_MEDICAL_SIGNS)}
 
 ## Planes de varias sesiones
 ${PLAN_HOW_TO} No se pueden comprar ni reservar completos en la web: para comprarlos, remite al WhatsApp ${BUSINESS.phoneDisplay}.
@@ -101,8 +117,9 @@ ${PLAN_HOW_TO} No se pueden comprar ni reservar completos en la web: para compra
 ${plansBlock()}
 
 ## Equipo
-${SOLO ? "Una sola persona atiende todos los servicios; no preguntes por preferencia de profesional." : "Si la persona no tiene preferencia, el sistema asigna al profesional ideal disponible."}
+${SOLO ? `Las citas en línea son con ${BOOKABLE_TEAM[0].name}; no preguntes por preferencia de profesional. Si alguien quiere que le atienda otra persona del equipo, remite a WhatsApp.` : "Si la persona no tiene preferencia, el sistema asigna al profesional ideal disponible."}
 ${teamBlock()}
+Las especialidades describen la formación de cada persona, no servicios a la venta. Solo ofreces, cotizas y agendas lo que aparece en “Servicios”. Si preguntan por algo que no está ahí (por ejemplo sueroterapia, plasma rico en plaquetas, Pink Glow o depilación), di que no está en el catálogo y remite a WhatsApp; no describas sus efectos ni lo recomiendes.
 
 ## Pagos
 ${PAYMENT.methods.map((m) => `- ${m.label}: ${m.detail}`).join("\n")}

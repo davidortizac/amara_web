@@ -20,8 +20,9 @@ import {
   Shield,
   SOCIAL_ICONS,
   Sparkle,
+  MapPin,
 } from "@/components/icons";
-import { FAQS, HOURS_TEXT, SOCIAL, whatsappLink } from "@/content/business";
+import { BUSINESS, FAQS, HOURS_TEXT, PLACE, SOCIAL, whatsappLink } from "@/content/business";
 import { bookableOnline, PROFESSIONALS } from "@/content/professionals";
 import { CATEGORY_ORDER, SERVICES } from "@/content/services";
 import { formatCOP } from "@/lib/pricing";
@@ -59,7 +60,8 @@ const JOURNEY = [
 ];
 
 export default function Home() {
-  const totalYears = Math.max(...PROFESSIONALS.map((p) => p.years));
+  // El mínimo, para que la cifra sea cierta para cada persona del equipo.
+  const minYears = Math.min(...PROFESSIONALS.map((p) => p.years));
   const featured = SERVICES.find((s) => s.id === "calma-compartida-completa")!;
   // Una experiencia por sección del catálogo; el resto está en /servicios.
   const highlights = CATEGORY_ORDER.map((c) => {
@@ -76,7 +78,7 @@ export default function Home() {
         <Petals className="-bottom-44 -left-36 h-[420px] w-[420px] text-rose-200/45" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 px-5 md:px-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <p className="eyebrow animate-fade-up">Spa & bienestar integral</p>
+            <p className="eyebrow animate-fade-up">Spa & bienestar integral en {BUSINESS.city}</p>
             <h1 className="mt-6 animate-fade-up text-[3.4rem] leading-[0.95] [animation-delay:120ms] sm:text-7xl lg:text-[5.6rem]">
               Conecta con
               <br />
@@ -97,6 +99,9 @@ export default function Home() {
             <ul className="mt-12 flex animate-fade-up flex-wrap gap-x-8 gap-y-3 text-sm text-ink-soft [animation-delay:480ms]">
               <li className="inline-flex items-center gap-2">
                 <Clock className="h-4 w-4 text-mauve-500" /> Lunes a viernes, 11 a. m. – 5 p. m.
+              </li>
+              <li className="inline-flex items-center gap-2">
+                <MapPin className="h-4 w-4 text-mauve-500" /> {PLACE}
               </li>
               <li className="inline-flex items-center gap-2">
                 <Shield className="h-4 w-4 text-mauve-500" /> Atención personalizada
@@ -131,7 +136,7 @@ export default function Home() {
             <div className="card-glass absolute -right-1 top-8 flex animate-float items-center gap-3 rounded-2xl px-4 py-3 [animation-delay:1.5s] sm:right-2">
               <GemHeart className="h-8 w-8 text-mauve-500" strokeWidth={2.4} />
               <div>
-                <p className="font-display text-2xl leading-none text-wine-800">{totalYears}+</p>
+                <p className="font-display text-2xl leading-none text-wine-800">{minYears}+</p>
                 <p className="text-[0.7rem] uppercase tracking-[0.18em] text-ink-soft">años de experiencia</p>
               </div>
             </div>
@@ -155,7 +160,7 @@ export default function Home() {
                 <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-rose-100 text-plum transition-colors duration-700 group-hover:bg-wine-700 group-hover:text-mauve-300">
                   <p.icon className="h-6 w-6" />
                 </span>
-                <h3 className="mt-6 text-2xl">{p.title}</h3>
+                <h2 className="mt-6 text-2xl">{p.title}</h2>
                 <p className="mt-3 leading-relaxed text-ink-soft">{p.text}</p>
               </Reveal>
             ))}
@@ -295,42 +300,42 @@ export default function Home() {
       {/* EQUIPO */}
       <section id="equipo" className="py-24 md:py-32">
         <div className="mx-auto max-w-7xl px-5 md:px-8">
-          <SectionHeading eyebrow="Quien te atiende" title={<>Manos que <span className="text-plum">saben cuidar</span></>}>
-            Más de {totalYears} años de experiencia en cuidado facial, masajes y tratamientos corporales.
+          <SectionHeading eyebrow="Nuestro equipo" title={<>Manos que <span className="text-plum">saben cuidar</span></>}>
+            Cada una de nuestras especialistas tiene {minYears} años o más de experiencia.
           </SectionHeading>
-          <div className="mt-16 space-y-16">
-            {PROFESSIONALS.map((p) => (
-              <Reveal key={p.id} className="mx-auto grid max-w-5xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
-                <div className="relative mx-auto aspect-[4/5] w-full max-w-sm lg:max-w-md">
-                  <Petals className="-bottom-16 -left-20 h-72 w-72 text-rose-200/60" />
-                  <div className="arch absolute -inset-3 border border-mauve-400/60" />
-                  <div className="arch relative flex h-full items-center justify-center overflow-hidden bg-rose-100">
-                    {p.photo ? (
-                      <Image src={p.photo.src} alt={p.photo.alt} fill sizes="(min-width: 1024px) 448px, 384px" className="object-cover" />
-                    ) : (
-                      <span className="font-display text-7xl text-plum">{p.initials}</span>
-                    )}
+          <ul className="mt-16 flex flex-wrap justify-center gap-x-10 gap-y-16">
+            {PROFESSIONALS.map((p, i) => (
+              <li key={p.id} className="w-full md:w-[calc(50%-1.25rem)] lg:w-[calc(33.333%-1.75rem)]">
+                <Reveal delay={i * 120} className="text-center">
+                  <div className="relative mx-auto aspect-[4/5] w-full max-w-xs">
+                    <div className="arch absolute -inset-3 border border-mauve-400/60" />
+                    <div className="arch relative flex h-full items-center justify-center overflow-hidden bg-rose-100">
+                      {p.photo ? (
+                        <Image src={p.photo.src} alt={p.photo.alt} fill sizes="320px" className="object-cover" />
+                      ) : (
+                        <span className="font-display text-7xl text-plum">{p.initials}</span>
+                      )}
+                    </div>
                   </div>
-                </div>
-                <div className="text-center lg:text-left">
-                  <p className="eyebrow">{p.role}</p>
-                  <h3 className="mt-4 text-4xl leading-tight md:text-5xl">{p.name}</h3>
-                  <p className="mt-6 text-lg leading-relaxed text-ink-soft">{p.bio}</p>
-                  <ul className="mt-7 flex flex-wrap justify-center gap-2 lg:justify-start">
+                  <p className="eyebrow mt-10">{p.role}</p>
+                  <h3 className="mt-3 text-3xl leading-tight">{p.name}</h3>
+                  <p className="mt-2 text-sm text-mauve-600">{p.experience}</p>
+                  <p className="mt-4 leading-relaxed text-ink-soft">{p.bio}</p>
+                  <ul className="mt-6 flex flex-wrap justify-center gap-2">
                     {p.specialties.map((s) => (
                       <li key={s} className="rounded-full bg-rose-100 px-4 py-1.5 text-sm text-wine-800">
                         {s}
                       </li>
                     ))}
                   </ul>
-                  <div className="mt-8">
-                    <Link href="/reservar" className="btn btn-primary">
-                      Reservar mi cita <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  </div>
-                </div>
-              </Reveal>
+                </Reveal>
+              </li>
             ))}
+          </ul>
+          <div className="mt-14 text-center">
+            <Link href="/reservar" className="btn btn-primary">
+              Reservar mi cita <ArrowRight className="h-4 w-4" />
+            </Link>
           </div>
         </div>
       </section>

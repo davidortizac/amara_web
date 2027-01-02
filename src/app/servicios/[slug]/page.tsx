@@ -11,12 +11,12 @@ import { PlanCard } from "@/components/PlanCard";
 import { ServiceCard } from "@/components/ServiceCard";
 import { ArrowLeft, ArrowRight, Check, Clock, Diamond, Heart, Leaf, Shield, Sparkle, Users } from "@/components/icons";
 import { PAYMENT, POLICIES, SCHEDULE, whatsappLink } from "@/content/business";
-import { hasCareGuide } from "@/content/care";
+import { careGuideFor } from "@/content/care";
 import { PLAN_HOW_TO, PLAN_TERMS, plansFor } from "@/content/plans";
 import { bookableOnline, professionalsFor } from "@/content/professionals";
 import { getServiceBySlug, SERVICES } from "@/content/services";
 import { formatCOP } from "@/lib/pricing";
-import { excerpt, serviceJsonLd } from "@/lib/seo";
+import { serviceJsonLd, serviceSummary, serviceTitle } from "@/lib/seo";
 import { formatDuration } from "@/lib/time";
 
 export function generateStaticParams() {
@@ -27,10 +27,10 @@ export async function generateMetadata(props: PageProps<"/servicios/[slug]">): P
   const { slug } = await props.params;
   const s = getServiceBySlug(slug);
   if (!s) return {};
-  const title = `${s.name.includes("·") ? s.shortName : s.name}: ${s.searchName}`;
-  const description = excerpt(s.description);
+  const title = serviceTitle(s);
+  const description = serviceSummary(s);
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: `/servicios/${s.slug}` },
     openGraph: { type: "website", locale: "es_CO", siteName: "AMARA Spa", title, description, images: [{ url: s.image, alt: s.imageAlt }] },
@@ -45,6 +45,7 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
   const online = bookableOnline(service);
   const team = professionalsFor(service.skill);
   const plans = plansFor(service.id);
+  const guide = careGuideFor(service);
   // Primero los de la misma sección del catálogo.
   const others = SERVICES.filter((s) => s.id !== service.id)
     .sort((a, b) => Number(b.category === service.category) - Number(a.category === service.category))
@@ -138,12 +139,12 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
               </Reveal>
             ))}
           </div>
-          {hasCareGuide(service.id) && (
+          {guide && (
             <p className="flex flex-wrap gap-x-8 gap-y-3 px-2">
-              <Link href={`/cuidados#${service.slug}`} className="text-wine-800 underline decoration-mauve-400 underline-offset-4 hover:text-plum">
-                Ver la guía de cuidado facial
+              <Link href={guide.href} className="text-wine-800 underline decoration-mauve-400 underline-offset-4 hover:text-plum">
+                {guide.label}
               </Link>
-              <Link href="/cuidados#medico" className="text-wine-800 underline decoration-mauve-400 underline-offset-4 hover:text-plum">
+              <Link href={guide.medicalHref} className="text-wine-800 underline decoration-mauve-400 underline-offset-4 hover:text-plum">
                 ¿Cuándo acudir al médico?
               </Link>
             </p>

@@ -77,7 +77,7 @@ const md = `<!-- Archivo generado: no lo edites a mano. Cambia src/content y eje
 
 # AMARA · Catálogo y procesos
 
-Fuente de precios, nombres y descripciones: catálogo de diciembre de 2026 (imágenes en \`docs/\`). La preparación, los cuidados y qué esperar de los rituales faciales vienen de la "Guía de cuidado facial" de AMARA, publicada en \`/cuidados\`. En los demás servicios, esas indicaciones, el desarrollo detallado y todas las contraindicaciones **son una propuesta que el equipo debe validar**.
+Fuente de precios, nombres y descripciones: catálogo de diciembre de 2026 (imágenes en \`docs/\`). La preparación, los cuidados y qué esperar vienen de las guías de cuidado de AMARA, publicadas en \`/cuidados\` (facial) y \`/cuidados/corporal\` (masajes, drenaje y moldeo). El desarrollo detallado de los servicios no faciales y las contraindicaciones **son una propuesta que el equipo debe validar**.
 
 \\* Duración estimada: el catálogo no la indica.
 
@@ -108,7 +108,7 @@ ${plans}
 
 ### Ritual en pareja
 
-1. Se coordina por WhatsApp, con mínimo ${c.SCHEDULE.minNoticeHours} horas. La web no lo agenda mientras el equipo tenga una sola persona.
+1. Se coordina por WhatsApp, con mínimo ${c.SCHEDULE.minNoticeHours} horas. La web no lo agenda mientras una sola persona reciba reservas en línea.
 2. El equipo define cómo atender a las dos personas y bloquea ese espacio en el calendario del propietario.
 3. En la experiencia completa, el equipo confirma al recibirlos el masaje (pindas o lavanda y CBD), la bebida y las restricciones alimentarias.
 
@@ -125,6 +125,13 @@ ${plans}
 ${c.MEDICAL_SIGNS.signs.map((s) => `   - **${s.title}:** ${s.text}`).join("\n")}
 3. **${c.MEDICAL_SIGNS.urgent.title}.** ${c.MEDICAL_SIGNS.urgent.text}
 
+### Seguimiento después de un masaje, drenaje o moldeo
+
+1. Al terminar, comparte con la persona el enlace de su sección en \`/cuidados/corporal\`.
+2. ${c.BODY_MEDICAL_SIGNS.intro}
+${c.BODY_MEDICAL_SIGNS.signs.map((s) => `   - **${s.title}:** ${s.text}`).join("\n")}
+3. **${c.BODY_MEDICAL_SIGNS.urgent.title}.** ${c.BODY_MEDICAL_SIGNS.urgent.text}
+
 ### Venta y seguimiento de un plan
 
 1. La persona elige el plan en \`/servicios#planes\` o con Alma y escribe por WhatsApp.
@@ -134,12 +141,13 @@ ${c.MEDICAL_SIGNS.signs.map((s) => `   - **${s.title}:** ${s.text}`).join("\n")}
 
 ## Por confirmar
 
-- [ ] Cómo se atienden los rituales en pareja: el catálogo habla de "ambas terapeutas" y hoy el equipo es una sola persona.
+- [ ] Cómo se atienden los rituales en pareja: el catálogo habla de "ambas terapeutas" y hoy solo una persona recibe reservas en línea.
 - [ ] Duraciones marcadas con \\*.
 - [ ] Nombre del ritual de ${cop(360000)}: el catálogo repite "Ritual calma compartida"; aquí se llama "Experiencia completa".
 - [ ] Forma de pago y vigencia de los planes faciales. El catálogo solo las define para moldeo.
 - [ ] Nombre del facial con microagujas: el catálogo dice "Ritual Porcelana" y la guía de cuidado, "Ritual piel de porcelana". La web usa el del catálogo.
-- [ ] Preparación y cuidados de aromaterapia, parejas y corporal, y las contraindicaciones de todos los servicios.
+- [ ] Contraindicaciones de todos los servicios.
+- [ ] Drenaje linfático manual: si se vende aparte y con qué precio, y si se atiende después de una cirugía (hoy "cirugía reciente en la zona" es contraindicación).
 - [ ] Requisitos sanitarios vigentes en Colombia para microagujas, aparatología y productos con CBD, con un asesor.
 - [ ] La frase "hasta aproximadamente 2 cm desde la primera sesión" (Escultura Total): tener sustento, porque es publicidad.
 - [ ] En el catálogo impreso, corregir "capitación" por "cavitación" (página Corporal).

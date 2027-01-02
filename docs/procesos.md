@@ -2,7 +2,7 @@
 
 # AMARA · Catálogo y procesos
 
-Fuente de precios, nombres y descripciones: catálogo de diciembre de 2026 (imágenes en `docs/`). La preparación, los cuidados y qué esperar de los rituales faciales vienen de la "Guía de cuidado facial" de AMARA, publicada en `/cuidados`. En los demás servicios, esas indicaciones, el desarrollo detallado y todas las contraindicaciones **son una propuesta que el equipo debe validar**.
+Fuente de precios, nombres y descripciones: catálogo de diciembre de 2026 (imágenes en `docs/`). La preparación, los cuidados y qué esperar vienen de las guías de cuidado de AMARA, publicadas en `/cuidados` (facial) y `/cuidados/corporal` (masajes, drenaje y moldeo). El desarrollo detallado de los servicios no faciales y las contraindicaciones **son una propuesta que el equipo debe validar**.
 
 \* Duración estimada: el catálogo no la indica.
 
@@ -173,13 +173,20 @@ Masaje con pindas: saquitos de tela calientes rellenos de hierbas aromáticas, f
 **Preparación**
 
 - Llega 10 minutos antes para instalarte con calma.
-- Evita comidas pesadas durante las 2 horas previas.
-- Cuéntanos si tienes alergia a hierbas, flores, especias o aceites.
+- Evita comidas muy pesadas o alcohol al menos 1 a 2 horas antes.
+- Ven con ropa cómoda y, si puedes, toma un baño tibio antes.
+- Cuéntanos si tienes alergia a alguna hierba o aceite esencial (como la lavanda), embarazo, fiebre o lesiones recientes.
 
 **Cuidados posteriores**
 
-- Hidrátate muy bien durante el resto del día.
-- Evita cambios bruscos de temperatura después de la sesión.
+- Toma 1 o 2 vasos de agua o una infusión tibia al terminar.
+- Evita el aire frío directo y los cambios bruscos de temperatura, sobre todo después del calor de las pindas.
+- Si puedes, descansa un rato y deja el ejercicio intenso para otro día.
+
+**Qué esperar**
+
+- Sensación inmediata de ligereza y calma, y un sueño más profundo esa noche.
+- Con maniobras descontracturantes más firmes puede aparecer una molestia muscular leve, parecida a la de después de entrenar. Dura de 24 a 48 horas y cede con hidratación y calor suave.
 
 **No recomendado, o requiere consulta previa**
 
@@ -208,13 +215,21 @@ Una experiencia de relajación superior que combina maniobras suaves y descontra
 **Preparación**
 
 - Llega 10 minutos antes para instalarte con calma.
-- Evita comidas pesadas durante las 2 horas previas.
-- Cuéntanos qué medicamentos tomas y si tienes alergias.
+- Evita comidas muy pesadas o alcohol al menos 1 a 2 horas antes.
+- Ven con ropa cómoda y, si puedes, toma un baño tibio antes.
+- Cuéntanos si tienes alergia a alguna hierba o aceite esencial (como la lavanda), embarazo, fiebre o lesiones recientes.
+- Cuéntanos también qué medicamentos tomas.
 
 **Cuidados posteriores**
 
-- Hidrátate muy bien durante el resto del día.
-- Si puedes, reserva la tarde o la noche para descansar.
+- Toma 1 o 2 vasos de agua o una infusión tibia al terminar.
+- Evita el aire frío directo y los cambios bruscos de temperatura, sobre todo después del calor de las pindas.
+- Si puedes, descansa un rato y deja el ejercicio intenso para otro día.
+
+**Qué esperar**
+
+- Sensación inmediata de ligereza y calma, y un sueño más profundo esa noche.
+- Con maniobras descontracturantes más firmes puede aparecer una molestia muscular leve, parecida a la de después de entrenar. Dura de 24 a 48 horas y cede con hidratación y calor suave.
 
 **No recomendado, o requiere consulta previa**
 
@@ -246,13 +261,20 @@ Masaje para dos con pindas: saquitos de tela calientes rellenos de hierbas arom�
 
 - Reserven con al menos 24 horas de antelación, para coordinar la agenda.
 - Lleguen 10 minutos antes para instalarse juntos.
-- Eviten comidas pesadas durante las 2 horas previas.
-- Infórmennos alergias, lesiones o embarazo de cualquiera de los dos.
+- Eviten comidas muy pesadas o alcohol al menos 1 a 2 horas antes.
+- Vengan con ropa cómoda y, si pueden, tomen un baño tibio antes.
+- Infórmennos alergias a hierbas o aceites esenciales, embarazo, fiebre o lesiones recientes de cualquiera de los dos.
 
 **Cuidados posteriores**
 
-- Hidrátense muy bien durante el resto del día.
-- Regálense un momento tranquilo después de la sesión para prolongar la calma.
+- Tomen 1 o 2 vasos de agua o una infusión tibia al terminar.
+- Eviten el aire frío directo y los cambios bruscos de temperatura.
+- Si pueden, descansen un rato y dejen el ejercicio intenso para otro día.
+
+**Qué esperar**
+
+- Sensación inmediata de ligereza y calma, y un sueño más profundo esa noche.
+- Con maniobras descontracturantes más firmes puede aparecer una molestia muscular leve, parecida a la de después de entrenar. Dura de 24 a 48 horas y cede con hidratación y calor suave.
 
 **No recomendado, o requiere consulta previa**
 
@@ -282,13 +304,20 @@ Una experiencia de relajación superior para dos que combina maniobras suaves y 
 
 - Reserven con al menos 24 horas de antelación, para coordinar la agenda.
 - Lleguen 10 minutos antes para instalarse juntos.
-- Eviten comidas pesadas durante las 2 horas previas.
-- Infórmennos alergias, lesiones o embarazo de cualquiera de los dos.
+- Eviten comidas muy pesadas o alcohol al menos 1 a 2 horas antes.
+- Vengan con ropa cómoda y, si pueden, tomen un baño tibio antes.
+- Infórmennos alergias a hierbas o aceites esenciales, embarazo, fiebre o lesiones recientes de cualquiera de los dos.
 
 **Cuidados posteriores**
 
-- Hidrátense muy bien durante el resto del día.
-- Regálense un momento tranquilo después de la sesión para prolongar la calma.
+- Tomen 1 o 2 vasos de agua o una infusión tibia al terminar.
+- Eviten el aire frío directo y los cambios bruscos de temperatura.
+- Si pueden, descansen un rato y dejen el ejercicio intenso para otro día.
+
+**Qué esperar**
+
+- Sensación inmediata de ligereza y calma, y un sueño más profundo esa noche.
+- Con maniobras descontracturantes más firmes puede aparecer una molestia muscular leve, parecida a la de después de entrenar. Dura de 24 a 48 horas y cede con hidratación y calor suave.
 
 **No recomendado, o requiere consulta previa**
 
@@ -319,15 +348,22 @@ Masaje de aromaterapia en pareja, a elección entre pindas o lavanda y CBD, con 
 
 - Reserven con al menos 24 horas de antelación, para coordinar la agenda.
 - Lleguen 10 minutos antes para instalarse juntos.
-- Eviten comidas pesadas durante las 2 horas previas.
-- Infórmennos alergias, lesiones o embarazo de cualquiera de los dos.
+- Eviten comidas muy pesadas o alcohol al menos 1 a 2 horas antes.
+- Vengan con ropa cómoda y, si pueden, tomen un baño tibio antes.
+- Infórmennos alergias a hierbas o aceites esenciales, embarazo, fiebre o lesiones recientes de cualquiera de los dos.
 - Decidan qué masaje prefieren, pindas o lavanda y CBD: lo confirmamos al recibirlos.
 - Avísennos de alergias o restricciones alimentarias.
 
 **Cuidados posteriores**
 
-- Hidrátense muy bien durante el resto del día.
-- Regálense un momento tranquilo después de la sesión para prolongar la calma.
+- Tomen 1 o 2 vasos de agua o una infusión tibia al terminar.
+- Eviten el aire frío directo y los cambios bruscos de temperatura.
+- Si pueden, descansen un rato y dejen el ejercicio intenso para otro día.
+
+**Qué esperar**
+
+- Sensación inmediata de ligereza y calma, y un sueño más profundo esa noche.
+- Con maniobras descontracturantes más firmes puede aparecer una molestia muscular leve, parecida a la de después de entrenar. Dura de 24 a 48 horas y cede con hidratación y calor suave.
 
 **No recomendado, o requiere consulta previa**
 
@@ -361,24 +397,30 @@ Terapia focalizada que combina cavitación y radiofrecuencia para movilizar la g
 
 **Preparación**
 
-- Hidrátate bien el día anterior y el día de la sesión.
-- Evita comidas pesadas durante las 2 horas previas.
-- Ven sin cremas ni aceites en la zona a tratar.
-- Cuéntanos tus antecedentes médicos, cirugías e implantes antes de empezar.
+- Hidratación clave: bebe entre 1,5 y 2 litros de agua el día anterior y en las horas previas a la sesión.
+- Alimentación: evita comidas copiosas, fritos, azúcares refinados y alcohol 24 horas antes.
+- Avísanos si tienes: embarazo o lactancia, marcapasos o implantes metálicos, alteraciones del hígado o los riñones, colesterol o triglicéridos muy altos sin control, o problemas de coagulación.
 
-**Cuidados posteriores**
+**Cuidados posteriores (primera semana)**
 
-- Toma suficiente agua durante las 48 horas siguientes.
-- Acompaña el proceso con alimentación balanceada y actividad física.
-- Evita sauna y sol directo en la zona durante 24 horas.
-- Un enrojecimiento leve es posible; si persiste o hay dolor, escríbenos.
+- Hidratación: mantén unos 2 litros de agua al día durante los 3 días siguientes.
+- Alimentación: evita por 48 a 72 horas el alcohol, las comidas altas en grasa y los azúcares simples.
+- Actividad física suave: haz una caminata rápida de 20 a 30 minutos el mismo día o al día siguiente.
+- Calor y sol: evita sauna, turco, agua muy caliente o sol directo en la zona tratada durante las primeras 24 a 48 horas, sobre todo tras la radiofrecuencia.
+
+**Qué esperar**
+
+- Enrojecimiento y calor local: muy comunes con la radiofrecuencia y la vacumterapia. Suelen desaparecer en pocas horas.
+- Ganas frecuentes de orinar: es normal durante las primeras 24 a 48 horas tras el drenaje y la cavitación.
+- Zumbido suave en los oídos: puede percibirse solo durante la cavitación, por el ultrasonido, y desaparece al terminar la sesión.
 
 **No recomendado, o requiere consulta previa**
 
 - Embarazo o lactancia
 - Marcapasos u otros implantes electrónicos o metálicos
 - Enfermedad hepática, renal o cardíaca
-- Trombosis, várices severas o uso de anticoagulantes
+- Trombosis, várices severas, problemas de coagulación o uso de anticoagulantes
+- Colesterol o triglicéridos muy altos sin control
 - Cáncer activo o en tratamiento
 - Heridas, infecciones o cirugía reciente en la zona
 
@@ -401,24 +443,31 @@ Protocolo diseñado para mejorar la textura y apariencia de la piel de naranja. 
 
 **Preparación**
 
-- Hidrátate bien el día anterior y el día de la sesión.
-- Evita comidas pesadas durante las 2 horas previas.
-- Ven sin cremas ni aceites en la zona a tratar.
-- Cuéntanos tus antecedentes médicos, cirugías e implantes antes de empezar.
+- Hidratación clave: bebe entre 1,5 y 2 litros de agua el día anterior y en las horas previas a la sesión.
+- Alimentación: evita comidas copiosas, fritos, azúcares refinados y alcohol 24 horas antes.
+- Avísanos si tienes: embarazo o lactancia, marcapasos o implantes metálicos, alteraciones del hígado o los riñones, colesterol o triglicéridos muy altos sin control, o problemas de coagulación.
 
-**Cuidados posteriores**
+**Cuidados posteriores (primera semana)**
 
-- Toma suficiente agua durante las 48 horas siguientes.
-- Acompaña el proceso con alimentación balanceada y actividad física.
-- Evita sauna y sol directo en la zona durante 24 horas.
-- Un enrojecimiento leve es posible; si persiste o hay dolor, escríbenos.
+- Hidratación: mantén unos 2 litros de agua al día durante los 3 días siguientes.
+- Alimentación: evita por 48 a 72 horas el alcohol, las comidas altas en grasa y los azúcares simples.
+- Actividad física suave: haz una caminata rápida de 20 a 30 minutos el mismo día o al día siguiente.
+- Calor y sol: evita sauna, turco, agua muy caliente o sol directo en la zona tratada durante las primeras 24 a 48 horas, sobre todo tras la radiofrecuencia.
+
+**Qué esperar**
+
+- Enrojecimiento y calor local: muy comunes con la radiofrecuencia y la vacumterapia. Suelen desaparecer en pocas horas.
+- Sensibilidad leve o pequeños morados: pueden aparecer tras la vacumterapia en zonas con celulitis o piel muy sensible. Suelen reabsorberse en 3 a 7 días.
+- Ganas frecuentes de orinar: es normal durante las primeras 24 a 48 horas tras el drenaje y la cavitación.
+- Zumbido suave en los oídos: puede percibirse solo durante la cavitación, por el ultrasonido, y desaparece al terminar la sesión.
 
 **No recomendado, o requiere consulta previa**
 
 - Embarazo o lactancia
 - Marcapasos u otros implantes electrónicos o metálicos
 - Enfermedad hepática, renal o cardíaca
-- Trombosis, várices severas o uso de anticoagulantes
+- Trombosis, várices severas, problemas de coagulación o uso de anticoagulantes
+- Colesterol o triglicéridos muy altos sin control
 - Cáncer activo o en tratamiento
 - Heridas, infecciones o cirugía reciente en la zona
 
@@ -441,25 +490,31 @@ Sesión intensiva de 2 horas con aparatología personalizada según tu necesidad
 
 **Preparación**
 
-- Hidrátate bien el día anterior y el día de la sesión.
-- Evita comidas pesadas durante las 2 horas previas.
-- Ven sin cremas ni aceites en la zona a tratar.
-- Cuéntanos tus antecedentes médicos, cirugías e implantes antes de empezar.
+- Hidratación clave: bebe entre 1,5 y 2 litros de agua el día anterior y en las horas previas a la sesión.
+- Alimentación: evita comidas copiosas, fritos, azúcares refinados y alcohol 24 horas antes.
+- Avísanos si tienes: embarazo o lactancia, marcapasos o implantes metálicos, alteraciones del hígado o los riñones, colesterol o triglicéridos muy altos sin control, o problemas de coagulación.
 
-**Cuidados posteriores**
+**Cuidados posteriores (primera semana)**
 
-- Toma suficiente agua durante las 48 horas siguientes.
-- Acompaña el proceso con alimentación balanceada y actividad física.
-- Evita sauna y sol directo en la zona durante 24 horas.
-- Un enrojecimiento leve es posible; si persiste o hay dolor, escríbenos.
-- La vacumterapia puede dejar marcas leves que desaparecen en pocos días.
+- Hidratación: mantén unos 2 litros de agua al día durante los 3 días siguientes.
+- Alimentación: evita por 48 a 72 horas el alcohol, las comidas altas en grasa y los azúcares simples.
+- Actividad física suave: haz una caminata rápida de 20 a 30 minutos el mismo día o al día siguiente.
+- Calor y sol: evita sauna, turco, agua muy caliente o sol directo en la zona tratada durante las primeras 24 a 48 horas, sobre todo tras la radiofrecuencia.
+
+**Qué esperar**
+
+- Enrojecimiento y calor local: muy comunes con la radiofrecuencia y la vacumterapia. Suelen desaparecer en pocas horas.
+- Sensibilidad leve o pequeños morados: pueden aparecer tras la vacumterapia en zonas con celulitis o piel muy sensible. Suelen reabsorberse en 3 a 7 días.
+- Ganas frecuentes de orinar: es normal durante las primeras 24 a 48 horas tras el drenaje y la cavitación.
+- Zumbido suave en los oídos: puede percibirse solo durante la cavitación, por el ultrasonido, y desaparece al terminar la sesión.
 
 **No recomendado, o requiere consulta previa**
 
 - Embarazo o lactancia
 - Marcapasos u otros implantes electrónicos o metálicos
 - Enfermedad hepática, renal o cardíaca
-- Trombosis, várices severas o uso de anticoagulantes
+- Trombosis, várices severas, problemas de coagulación o uso de anticoagulantes
+- Colesterol o triglicéridos muy altos sin control
 - Cáncer activo o en tratamiento
 - Heridas, infecciones o cirugía reciente en la zona
 
@@ -501,7 +556,7 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 
 ### Ritual en pareja
 
-1. Se coordina por WhatsApp, con mínimo 24 horas. La web no lo agenda mientras el equipo tenga una sola persona.
+1. Se coordina por WhatsApp, con mínimo 24 horas. La web no lo agenda mientras una sola persona reciba reservas en línea.
 2. El equipo define cómo atender a las dos personas y bloquea ese espacio en el calendario del propietario.
 3. En la experiencia completa, el equipo confirma al recibirlos el masaje (pindas o lavanda y CBD), la bebida y las restricciones alimentarias.
 
@@ -519,6 +574,16 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
    - **Si tu piel reacciona de forma inusual:** Pequeñas ampollas agrupadas con líquido, picor intenso, una erupción fuera de la zona trabajada o bultos duros que no desaparecen con el paso de las semanas.
 3. **Acude de inmediato a urgencias.** Si presentas dificultad para respirar, hinchazón repentina en labios, lengua o garganta, ronchas en todo el cuerpo acompañadas de mareo o cambios en tu visión.
 
+### Seguimiento después de un masaje, drenaje o moldeo
+
+1. Al terminar, comparte con la persona el enlace de su sección en `/cuidados/corporal`.
+2. Las reacciones leves tras tu sesión suelen ceder poco a poco cada día. Sin embargo, tu bienestar es lo más importante: te recomendamos consultar a un médico si notas alguno de estos signos.
+   - **En la zona trabajada:** Dolor intenso que aumenta en lugar de ceder, enrojecimiento o calor que se extiende más allá de la zona, ampollas o quemaduras tras la radiofrecuencia, endurecimiento anormal o, si es postoperatorio, secreción con mal olor.
+   - **Síntomas generales:** Fiebre, mareos persistentes o náuseas fuertes.
+   - **Hinchazón repentina en una sola zona:** Si viene con dolor y enrojecimiento, puede ser una señal de alerta vascular. Busca atención médica lo más pronto posible; no lo dudes ni esperes a que pase.
+   - **Zumbido persistente:** Si después de una sesión de cavitación el zumbido en los oídos no desaparece en unas horas o se acompaña de dolor.
+3. **Acude de inmediato a urgencias.** Si presentas dificultad para respirar, dolor en el pecho, hinchazón súbita de labios o garganta, o ronchas en todo el cuerpo.
+
 ### Venta y seguimiento de un plan
 
 1. La persona elige el plan en `/servicios#planes` o con Alma y escribe por WhatsApp.
@@ -528,12 +593,13 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 
 ## Por confirmar
 
-- [ ] Cómo se atienden los rituales en pareja: el catálogo habla de "ambas terapeutas" y hoy el equipo es una sola persona.
+- [ ] Cómo se atienden los rituales en pareja: el catálogo habla de "ambas terapeutas" y hoy solo una persona recibe reservas en línea.
 - [ ] Duraciones marcadas con \*.
 - [ ] Nombre del ritual de $360.000: el catálogo repite "Ritual calma compartida"; aquí se llama "Experiencia completa".
 - [ ] Forma de pago y vigencia de los planes faciales. El catálogo solo las define para moldeo.
 - [ ] Nombre del facial con microagujas: el catálogo dice "Ritual Porcelana" y la guía de cuidado, "Ritual piel de porcelana". La web usa el del catálogo.
-- [ ] Preparación y cuidados de aromaterapia, parejas y corporal, y las contraindicaciones de todos los servicios.
+- [ ] Contraindicaciones de todos los servicios.
+- [ ] Drenaje linfático manual: si se vende aparte y con qué precio, y si se atiende después de una cirugía (hoy "cirugía reciente en la zona" es contraindicación).
 - [ ] Requisitos sanitarios vigentes en Colombia para microagujas, aparatología y productos con CBD, con un asesor.
 - [ ] La frase "hasta aproximadamente 2 cm desde la primera sesión" (Escultura Total): tener sustento, porque es publicidad.
 - [ ] En el catálogo impreso, corregir "capitación" por "cavitación" (página Corporal).

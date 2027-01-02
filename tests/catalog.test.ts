@@ -1,9 +1,9 @@
 import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BUSINESS } from "@/content/business";
-import { CARE_GUIDES } from "@/content/care";
+import { BODY_GUIDES, CARE_GUIDES, careGuideFor } from "@/content/care";
 import { PLANS, planSavings } from "@/content/plans";
-import { bookableOnline, professionalsFor } from "@/content/professionals";
+import { BOOKABLE_TEAM, bookableOnline, PROFESSIONALS, professionalsFor } from "@/content/professionals";
 import { CATEGORY_ORDER, getService, SERVICES } from "@/content/services";
 
 describe("catálogo", () => {
@@ -29,6 +29,18 @@ describe("catálogo", () => {
     for (const g of CARE_GUIDES) expect(existsSync(`public${g.image}`), g.image).toBe(true);
   });
 
+  it("todos los servicios enlazan a una guía de cuidado que existe", () => {
+    for (const s of SERVICES) {
+      expect(careGuideFor(s)?.href, s.id).toMatch(s.category === "facial" ? /^\/cuidados#/ : /^\/cuidados\/corporal#/);
+      expect(s.expect?.length, s.id).toBeGreaterThan(0);
+    }
+    for (const g of BODY_GUIDES) {
+      expect(existsSync(`public${g.image}`), g.image).toBe(true);
+      expect(g.services.length, g.id).toBeGreaterThan(0);
+    }
+    expect(getService("silueta-definida")!.expect!.join(" ")).not.toMatch(/morados/);
+  });
+
   it("los ahorros de los planes de moldeo coinciden con los impresos en el catálogo", () => {
     const savings = Object.fromEntries(PLANS.filter((p) => p.category === "corporal").map((p) => [p.id, planSavings(p)]));
     expect(savings).toEqual({
@@ -47,5 +59,13 @@ describe("catálogo", () => {
 
   it("el enlace de WhatsApp usa el mismo número que se muestra", () => {
     expect(BUSINESS.phoneDisplay.replace(/\D/g, "")).toBe(BUSINESS.whatsapp);
+  });
+});
+
+describe("equipo", () => {
+  it("quien no tiene servicios asignados se muestra, pero no recibe reservas", () => {
+    const visibles = PROFESSIONALS.filter((p) => p.skills.length === 0).map((p) => p.id);
+    expect(visibles).toEqual(["isabel-ramirez", "yessica-gutierrez"]);
+    expect(BOOKABLE_TEAM.map((p) => p.id)).toEqual(["lina-ortiz"]);
   });
 });

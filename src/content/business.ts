@@ -10,10 +10,13 @@ export const BUSINESS = {
   name: "AMARA",
   tagline: "conecta tu interior",
   description:
-    "Spa de bienestar integral: rituales faciales, aromaterapia, masajes relajantes, experiencias en pareja y moldeo corporal, en un espacio diseñado para que te sientas especial desde el primer momento.",
-  city: "Colombia",
-  // TODO(propietario): reemplazar por la dirección real.
-  address: "Te compartimos la ubicación por WhatsApp",
+    "Spa de bienestar integral en Medellín: rituales faciales, aromaterapia, masajes relajantes, experiencias en pareja y moldeo corporal, en un espacio diseñado para que te sientas especial desde el primer momento.",
+  city: "Medellín",
+  region: "Antioquia",
+  // TODO(propietario): barrio o sector, p. ej. "Laureles". Se muestra junto a la ciudad.
+  area: "",
+  // La dirección exacta no se publica, por decisión del propietario.
+  address: "Medellín, Colombia. Te compartimos la ubicación exacta por WhatsApp",
   mapsUrl: "",
   phoneDisplay: "+57 3053422547",
   /** Solo dígitos, con indicativo de país. Se usa para enlaces de WhatsApp. */
@@ -27,6 +30,9 @@ export const BUSINESS = {
   /** Colombia no tiene horario de verano, por eso el desfase es fijo. */
   utcOffset: "-05:00",
 } as const;
+
+/** "Laureles, Medellín" o solo la ciudad si no hay barrio. */
+export const PLACE = [BUSINESS.area, BUSINESS.city].filter(Boolean).join(", ");
 
 /** URL base para metadatos, sitemap y robots. */
 export const SITE_URL = (
@@ -127,6 +133,10 @@ export const POLICIES = {
 } as const;
 
 export const FAQS = [
+  {
+    q: "¿Dónde está AMARA?",
+    a: `Estamos en ${PLACE}. Atendemos solo con cita y te compartimos la ubicación exacta por WhatsApp.`,
+  },
   {
     q: "¿Cómo reservo mi cita?",
     a: "Desde la sección Reservar eliges uno o varios servicios, el día y la hora. La cita queda confirmada al instante y te llega la invitación a tu correo.",

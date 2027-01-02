@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { SCHEDULE } from "@/content/business";
-import { bookableOnline, PROFESSIONALS } from "@/content/professionals";
+import { bookableOnline, BOOKABLE_TEAM } from "@/content/professionals";
 import { SERVICES, getService } from "@/content/services";
 import { BookingError, getAvailability, getBooking } from "../bookings";
 import { CalendarError } from "../calendar";
@@ -9,7 +9,7 @@ import { formatCOP, quote } from "../pricing";
 import { addDays, DATE_RE, daysBetween, formatLongDate, formatTime12, localDate, TIME_RE } from "../time";
 
 const serviceIds = SERVICES.map((s) => s.id) as [string, ...string[]];
-const professionalIds = PROFESSIONALS.map((p) => p.id) as [string, ...string[]];
+const professionalIds = BOOKABLE_TEAM.map((p) => p.id) as [string, ...string[]];
 
 const servicesSchema = {
   type: "array",
@@ -120,7 +120,7 @@ export const TOOL_STATUS: Record<ToolName, string> = {
 
 /** Asigna el profesional preferido al primer servicio que pueda realizar. */
 function itemsWithPreference(servicios: string[], profesional?: string) {
-  const pro = PROFESSIONALS.find((p) => p.id === profesional);
+  const pro = BOOKABLE_TEAM.find((p) => p.id === profesional);
   let assigned = false;
   return servicios.map((id) => {
     const s = getService(id)!;
