@@ -60,8 +60,9 @@ export const BODY_GUIDES: BodyGuide[] = [
     id: "drenaje-linfatico",
     title: "Drenaje linfático manual",
     intro: "Una maniobra muy suave y rítmica. Hace parte del Ritual Piel de Seda.",
-    image: "/images/corporal-seda.jpg",
-    imageAlt: "Mano apoyada con suavidad durante un drenaje, entre toallas blancas",
+    image: "/images/guia-drenaje.jpg",
+    imageAlt: "Terapeuta con uniforme rosado realiza un masaje suave en la pierna de una clienta recostada",
+    imagePosition: "71% 15%",
     preparation: [
       "Hidrátate bien: toma agua con regularidad durante el día.",
       "Piel limpia y ligera: ven sin cremas, aceites ni lociones pesadas en la zona a tratar.",

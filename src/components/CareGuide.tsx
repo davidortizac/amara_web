@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { whatsappLink } from "@/content/business";
@@ -9,6 +10,29 @@ import { Reveal } from "./Reveal";
 
 export const GUIDE_CHIP =
   "rounded-full border border-wine-700/20 bg-white/60 px-5 py-2 text-sm text-wine-800 backdrop-blur transition-colors hover:border-mauve-500 hover:bg-white";
+
+const GUIDES = [
+  { href: "/cuidados", label: "Facial" },
+  { href: "/cuidados/corporal", label: "Corporal" },
+];
+
+/** Selector para pasar de una guía a la otra, arriba en ambas páginas. */
+export function GuideSwitch({ current }: { current: string }) {
+  return (
+    <nav aria-label="Guías de cuidado" className="mb-8 inline-flex animate-fade-up rounded-full bg-white/70 p-1 ring-1 ring-sand-200">
+      {GUIDES.map((g) => (
+        <Link
+          key={g.href}
+          href={g.href}
+          aria-current={g.href === current ? "page" : undefined}
+          className={`rounded-full px-6 py-2.5 text-sm transition-colors ${g.href === current ? "bg-plum text-cream" : "text-wine-800 hover:bg-rose-100"}`}
+        >
+          {g.label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
 
 /** Antes, durante, después y qué esperar de un ritual, con su foto. */
 export function CareArticle({

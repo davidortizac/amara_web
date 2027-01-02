@@ -389,14 +389,14 @@ export default function Home() {
                     href={s.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group flex items-center gap-4 rounded-full border border-sand-200 bg-white py-2.5 pl-2.5 pr-6 transition-all duration-500 hover:border-mauve-400 hover:shadow-[0_20px_40px_-25px_rgba(135,50,84,0.5)]"
+                    className="group flex min-w-0 max-w-full items-center gap-4 rounded-full border border-sand-200 bg-white py-2.5 pl-2.5 pr-6 transition-all duration-500 hover:border-mauve-400 hover:shadow-[0_20px_40px_-25px_rgba(135,50,84,0.5)]"
                   >
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-wine-700 to-wine-800 text-cream">
+                    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-wine-700 to-wine-800 text-cream">
                       <Icon className="h-5 w-5" />
                     </span>
-                    <span>
+                    <span className="min-w-0">
                       <span className="block text-xs uppercase tracking-[0.2em] text-ink-soft">{s.label}</span>
-                      <span className="font-medium text-wine-800">{s.handle}</span>
+                      <span className="break-all font-medium text-wine-800">{s.handle}</span>
                     </span>
                   </a>
                 );

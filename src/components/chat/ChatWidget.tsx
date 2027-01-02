@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { CHAT_LIMITS, SOCIAL, whatsappLink } from "@/content/business";
 import { ArrowUp, Close, GemHeart, SOCIAL_ICONS, Sparkle } from "../icons";
@@ -24,6 +25,7 @@ const SUGGESTIONS = [
 ];
 
 export function ChatWidget() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -35,7 +37,7 @@ export function ChatWidget() {
   const abortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    const t = setTimeout(() => setNudge(true), 6000);
+    const t = setTimeout(() => setNudge(true), 3000);
     return () => clearTimeout(t);
   }, []);
 
@@ -234,16 +236,27 @@ export function ChatWidget() {
     <>
       {/* Botón flotante */}
       <div className={`fixed bottom-5 right-5 z-50 flex items-end gap-3 transition-all duration-500 md:bottom-7 md:right-7 ${open ? "pointer-events-none translate-y-4 opacity-0" : ""}`}>
-        {nudge && !open && (
-          <button
-            type="button"
-            onClick={openChat}
-            className="card-glass mb-2 hidden max-w-[220px] animate-fade-up rounded-2xl rounded-br-sm px-4 py-3 text-left text-sm leading-snug text-wine-800 sm:block"
-          >
-            <span className="font-display text-base">Hola, soy Alma.</span>
-            <br />
-            ¿Te ayudo a elegir tu experiencia?
-          </button>
+        {nudge && !hasOpened && (
+          // Al reservar en el celular se oculta: taparía los botones del formulario.
+          <div className={`relative mb-1 animate-fade-up ${pathname.startsWith("/reservar") ? "hidden sm:block" : ""}`}>
+            <button
+              type="button"
+              onClick={openChat}
+              className="block max-w-[min(240px,calc(100vw-7.25rem))] rounded-2xl rounded-br-sm bg-white py-3 pl-4 pr-10 text-left text-sm leading-snug text-wine-800 shadow-[0_18px_45px_-18px_rgba(107,35,68,0.6)] ring-1 ring-mauve-400/40 transition-colors hover:bg-rose-50"
+            >
+              <span className="font-display text-lg">Hola, soy Alma.</span>
+              <br />
+              ¿Te ayudo a elegir tu experiencia?
+            </button>
+            <button
+              type="button"
+              onClick={() => setNudge(false)}
+              aria-label="Cerrar el mensaje de Alma"
+              className="absolute right-0 top-0 inline-flex h-10 w-10 items-center justify-center text-ink-soft hover:text-plum"
+            >
+              <Close className="h-4 w-4" />
+            </button>
+          </div>
         )}
         <button
           type="button"

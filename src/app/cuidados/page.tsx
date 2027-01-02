@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AskAlmaButton } from "@/components/AskAlma";
-import { CareArticle, GUIDE_CHIP, MedicalSigns } from "@/components/CareGuide";
+import { CareArticle, GUIDE_CHIP, GuideSwitch, MedicalSigns } from "@/components/CareGuide";
 import { JsonLd } from "@/components/JsonLd";
 import { Petals } from "@/components/Petals";
 import { Reveal } from "@/components/Reveal";
@@ -25,6 +25,7 @@ export default function CuidadosPage() {
         <Petals className="-bottom-40 -left-32 h-[420px] w-[420px] text-rose-200/45" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 md:px-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
+            <GuideSwitch current="/cuidados" />
             <p className="eyebrow animate-fade-up">El cuidado continúa en casa</p>
             <h1 className="mt-5 animate-fade-up text-5xl leading-[1] [animation-delay:120ms] md:text-7xl">
               Guía de <span className="text-plum">cuidado facial</span>
