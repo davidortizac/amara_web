@@ -1,7 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "amara-web",
-  "main": ".open-next/worker.js",
+  "main": "worker.mjs",
   "compatibility_date": "2026-09-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   // Dominio público. Cloudflare crea el DNS y el certificado al desplegar.
@@ -10,6 +10,8 @@
     { "pattern": "www.amaraspa.com.co", "custom_domain": true }
   ],
   "workers_dev": false,
+  // Cada 15 minutos: recordatorios de cita por WhatsApp (worker.mjs).
+  "triggers": { "crons": ["*/15 * * * *"] },
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS"

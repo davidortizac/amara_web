@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import type { PanelBlock, PanelBooking, PanelDay, PendingRequest } from "@/lib/bookings";
 import type { Novedad } from "@/lib/novedades";
+import type { ReminderInfo } from "@/lib/recordatorios";
 import { formatCOP } from "@/lib/pricing";
 import { addDays, formatLongDate, formatTime12, localDate, localTime } from "@/lib/time";
 import { Calendar, ChevronLeft, ChevronRight, Clock, WhatsApp } from "../icons";
@@ -74,7 +75,7 @@ type DoneFor = Done | null | ((emailed: boolean) => Done);
 function Agenda() {
   const [from, setFrom] = useState(() => localDate(new Date()));
   const [version, setVersion] = useState(0);
-  const [loaded, setLoaded] = useState<{ key: string; days?: PanelDay[]; pending?: PendingRequest[]; error?: string } | null>(null);
+  const [loaded, setLoaded] = useState<{ key: string; days?: PanelDay[]; pending?: PendingRequest[]; reminders?: Record<string, ReminderInfo[]>; error?: string } | null>(null);
   const [done, setDone] = useState<Done | null>(null);
   const key = `${from}|${version}`;
   const today = localDate(new Date());
@@ -82,8 +83,8 @@ function Agenda() {
 
   useEffect(() => {
     let live = true;
-    api<{ days: PanelDay[]; pending: PendingRequest[] }>(`agenda?desde=${from}`)
-      .then(({ days, pending }) => live && setLoaded({ key, days, pending }))
+    api<{ days: PanelDay[]; pending: PendingRequest[]; reminders: Record<string, ReminderInfo[]> }>(`agenda?desde=${from}`)
+      .then(({ days, pending, reminders }) => live && setLoaded({ key, days, pending, reminders }))
       .catch((err) => live && setLoaded({ key, error: messageOf(err) }));
     return () => {
       live = false;
@@ -189,6 +190,7 @@ function Agenda() {
                       {e.kind === "cita" ? (
                         <BookingCard
                           b={e}
+                          reminders={current.reminders?.[e.code]}
                           onDone={(result) => {
                             setDone(result);
                             refresh();
@@ -219,7 +221,10 @@ function Block({ b }: { b: PanelBlock }) {
   );
 }
 
-function BookingCard({ b, onDone }: { b: PanelBooking; onDone: (done: Done | null) => void }) {
+const REMINDER: Record<ReminderInfo["tipo"], string> = { "dia-antes": "Recordatorio del día anterior", "dos-horas": "Recordatorio de dos horas antes" };
+const REMINDER_STATE: Record<ReminderInfo["estado"], string> = { enviado: "enviado", enviando: "en proceso", reintentar: "se intentará de nuevo", fallo: "no salió" };
+
+function BookingCard({ b, reminders, onDone }: { b: PanelBooking; reminders?: ReminderInfo[]; onDone: (done: Done | null) => void }) {
   const [mode, setMode] = useState<"cancelar" | "mover" | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -266,16 +271,22 @@ function BookingCard({ b, onDone }: { b: PanelBooking; onDone: (done: Done | nul
           </ul>
           {b.plan && <p className="mt-2 text-wine-800">Plan {b.plan.name}: primera sesión. Programen ese día las siguientes.</p>}
           <p className="mt-2 text-sm text-ink-soft">
-            {formatCOP(b.quote.total)} · Código {b.codeDisplay}
+            {formatCOP(b.quote.total)} · Código {b.codeDisplay} · {b.phone}
           </p>
+          {reminders?.map((r) => (
+            <p key={r.tipo} className={`mt-1 text-sm ${r.estado === "fallo" ? "text-wine-800" : "text-ink-soft"}`}>
+              {REMINDER[r.tipo]}: {REMINDER_STATE[r.estado]}
+              {r.estado === "fallo" && `. ${r.detalle}. Escríbele con el botón.`}
+            </p>
+          ))}
           {b.notes && (
             <p className="mt-3 rounded-2xl bg-rose-50 px-4 py-3 text-sm text-wine-800">
               <strong className="font-medium">Notas de salud:</strong> {b.notes}
             </p>
           )}
           <div className="mt-4 flex flex-wrap gap-2">
-            <a href={clientWhatsapp(b.phone, `Hola ${first}, te escribimos de AMARA Spa sobre tu cita del ${appointment}`)} target="_blank" rel="noopener noreferrer" className={`${SMALL_BTN} inline-flex items-center gap-2`}>
-              <WhatsApp className="h-4 w-4" /> {b.phone}
+            <a href={clientWhatsapp(b.phone, b.started || b.pending ? `Hola ${first}, te escribimos de AMARA Spa sobre tu cita del ${appointment}` : `Hola ${first}, te recordamos tu cita en AMARA Spa: ${appointment} ¡Te esperamos!`)} target="_blank" rel="noopener noreferrer" className={`${SMALL_BTN} inline-flex items-center gap-2`}>
+              <WhatsApp className="h-4 w-4" /> {b.started || b.pending ? b.phone : "Recordar cita"}
             </a>
             {b.started ? (
               (["asistio", "no-asistio"] as const).map((v) => (

@@ -429,6 +429,7 @@ export function BookingWizard() {
                 <label>
                   <span className="mb-2 block text-sm text-wine-800">Celular / WhatsApp</span>
                   <input className="field" type="tel" autoComplete="tel" required value={contact.phone} onChange={(e) => setContact({ ...contact, phone: e.target.value })} placeholder="300 000 0000" />
+                  <span className="mt-2 block text-xs text-ink-soft">Lo usamos para recordarte tu cita por WhatsApp.</span>
                 </label>
                 <label className="sm:col-span-2">
                   <span className="mb-2 block text-sm text-wine-800">

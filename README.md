@@ -152,6 +152,17 @@ Para esta prueba con el calendario de prueba, agrega `ALLOW_MOCK_CALENDAR=true`.
    - *Security → WAF*: dejar activas las reglas administradas gratuitas.
 8. **Verificar:** abrir el sitio, hacer una reserva real y confirmar que llega al calendario, y probar el chat.
 
+### Recordatorios por WhatsApp
+
+El Worker revisa la agenda cada 15 minutos (`triggers` en `wrangler.jsonc`) y escribe a cada persona el día anterior (desde las 10:00 a. m.) y dos horas antes de su cita. Horas y nombres de plantilla: `REMINDERS` en [`business.ts`](src/content/business.ts). No se envía nada hasta tener los secretos `WHATSAPP_TOKEN` (usuario del sistema, permiso `whatsapp_business_messaging`) y `WHATSAPP_PHONE_ID`. El número no puede estar activo en la app de WhatsApp.
+
+Plantillas en Meta, categoría **Utilidad**, idioma **Español**, variables por número:
+
+- `recordatorio_dia_antes`: «Hola, {{1}}. Te recordamos tu cita en AMARA Spa: mañana, {{2}}, a las {{3}}. Si necesitas cambiarla o cancelarla, hazlo con el botón hasta 8 horas antes. Este número solo envía recordatorios.» Botón de URL dinámica **Ver mi cita**: `https://amaraspa.com.co/r/{{1}}`.
+- `recordatorio_dos_horas`: «Hola, {{1}}. Tu cita en AMARA Spa es hoy a las {{2}}. ¡Te esperamos! Si tienes un imprevisto, escríbenos al WhatsApp 305 342 2547. Este número solo envía recordatorios.»
+
+El panel muestra si WhatsApp aceptó cada recordatorio; no confirma la lectura ni la entrega.
+
 ### Seguridad incluida
 
 | Capa | Dónde |

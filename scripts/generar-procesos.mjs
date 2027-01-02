@@ -106,6 +106,7 @@ ${plans}
 3. La cita se crea en el calendario del propietario y el cliente recibe la confirmación por correo, con su código, el valor, la preparación y el botón para modificarla o cancelarla.
 4. ${c.POLICIES.cancellation}
 5. El spa recibe un aviso en Google Calendar por cada reserva, cambio o cancelación hecha en la web.
+6. Cuando se active WhatsApp, la persona recibe un recordatorio el día anterior y otro ${c.REMINDERS.hoursBefore} horas antes. Mientras tanto, el equipo puede usar **Recordar cita** en \`/panel\`.
 
 ### Gestión desde el spa (\`/panel\`)
 

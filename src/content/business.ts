@@ -76,6 +76,20 @@ export const SCHEDULE = {
   extraClosedDates: [] as string[],
 } as const;
 
+/** Recordatorios de cita por WhatsApp (ver README → Recordatorios por WhatsApp). */
+export const REMINDERS = {
+  /** El del día anterior sale entre estas horas, también los domingos para las citas del lunes. */
+  dayBeforeFrom: "10:00",
+  dayBeforeUntil: "20:00",
+  /** Si la persona acaba de reservar, se espera: ya tiene la confirmación en su correo. */
+  afterBookingHours: 2,
+  hoursBefore: 2,
+  /** Con menos minutos que estos ya no se envía. */
+  lastMinutes: 45,
+  /** Nombres de las plantillas aprobadas en Meta. */
+  templates: { "dia-antes": "recordatorio_dia_antes", "dos-horas": "recordatorio_dos_horas" },
+} as const;
+
 /**
  * Límites de consumo del asistente de IA. Al alcanzarlos, Alma no llama a la IA
  * y remite a WhatsApp. Una pregunta gasta entre 8.000 y 20.000 tokens, porque
