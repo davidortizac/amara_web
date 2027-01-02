@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { SCHEDULE } from "@/content/business";
-import { bookableOnline, BOOKABLE_TEAM } from "@/content/professionals";
+import { BOOKABLE_TEAM, instantBooking } from "@/content/professionals";
 import { SERVICES, getService } from "@/content/services";
 import { BookingError, getAvailability, getBooking } from "../bookings";
 import { CalendarError } from "../calendar";
@@ -191,9 +191,7 @@ export async function runTool(name: string, rawInput: unknown): Promise<ToolResu
 
       case "crear_enlace_reserva": {
         const input = parsed.data as z.infer<typeof schemas.crear_enlace_reserva>;
-        if (input.servicios.some((id) => !bookableOnline(getService(id)!))) {
-          return { content: "Los rituales en pareja no se reservan en línea: se coordinan por WhatsApp. No entregues enlace de reserva.", isError: true };
-        }
+        const request = input.servicios.some((id) => !instantBooking(getService(id)!));
         const qs = new URLSearchParams({ servicios: input.servicios.join(",") });
         if (input.profesional) qs.set("profesional", input.profesional);
         const today = localDate(new Date());
@@ -203,7 +201,7 @@ export async function runTool(name: string, rawInput: unknown): Promise<ToolResu
         }
         if (fecha) qs.set("fecha", fecha);
         if (fecha && input.hora) qs.set("hora", input.hora);
-        return { content: JSON.stringify({ enlace: `/reservar?${qs}`, ...(fecha ? { dia: formatLongDate(fecha) } : {}) }) };
+        return { content: JSON.stringify({ enlace: `/reservar?${qs}`, ...(fecha ? { dia: formatLongDate(fecha) } : {}), ...(request ? { nota: "Es una solicitud: el spa la confirma por correo." } : {}) }) };
       }
 
       case "consultar_reserva": {

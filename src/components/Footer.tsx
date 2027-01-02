@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { BUSINESS, HOURS_TEXT, SOCIAL, whatsappLink } from "@/content/business";
+import { BUSINESS, HOURS_TEXT, SOCIAL } from "@/content/business";
 import { Petals } from "./Petals";
 import { Logo } from "./Logo";
-import { Clock, Mail, MapPin, SOCIAL_ICONS, WhatsApp } from "./icons";
+import { Clock, Mail, MapPin, SOCIAL_ICONS } from "./icons";
+import { AskAlmaButton } from "./AskAlma";
 
 export function Footer() {
   return (
@@ -65,10 +66,9 @@ export function Footer() {
                 <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-mauve-300" /> {BUSINESS.address}
               </li>
               <li className="flex gap-3">
-                <WhatsApp className="mt-0.5 h-5 w-5 shrink-0 text-mauve-300" />
-                <a href={whatsappLink("Hola AMARA, quisiera información.")} target="_blank" rel="noopener noreferrer" className="hover:text-mauve-300">
-                  {BUSINESS.phoneDisplay}
-                </a>
+                <AskAlmaButton className="inline-flex items-start gap-3 text-left hover:text-mauve-300 [&>svg]:mt-0.5 [&>svg]:h-5 [&>svg]:w-5 [&>svg]:shrink-0 [&>svg]:text-mauve-300">
+                  Pregúntale a Alma: precios, horarios, planes y cuidados
+                </AskAlmaButton>
               </li>
               <li className="flex gap-3">
                 <Mail className="mt-0.5 h-5 w-5 shrink-0 text-mauve-300" />

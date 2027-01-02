@@ -1,9 +1,9 @@
-import { existsSync } from "node:fs";
+import { existsSync, globSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { BUSINESS } from "@/content/business";
 import { BODY_GUIDES, CARE_GUIDES, careGuideFor } from "@/content/care";
 import { PLANS, planSavings } from "@/content/plans";
-import { BOOKABLE_TEAM, bookableOnline, PROFESSIONALS, professionalsFor } from "@/content/professionals";
+import { BOOKABLE_TEAM, instantBooking, PROFESSIONALS, professionalsFor } from "@/content/professionals";
 import { CATEGORY_ORDER, getService, SERVICES } from "@/content/services";
 
 describe("catálogo", () => {
@@ -13,7 +13,7 @@ describe("catálogo", () => {
     for (const s of SERVICES) {
       expect(existsSync(`public${s.image}`), s.image).toBe(true);
       expect(professionalsFor(s.skill).length, s.id).toBeGreaterThan(0);
-      if (s.professionalsRequired === 1) expect(bookableOnline(s), s.id).toBe(true);
+      if (s.professionalsRequired === 1) expect(instantBooking(s), s.id).toBe(true);
     }
   });
 
@@ -59,6 +59,14 @@ describe("catálogo", () => {
 
   it("el enlace de WhatsApp usa el mismo número que se muestra", () => {
     expect(BUSINESS.phoneDisplay.replace(/\D/g, "")).toBe(BUSINESS.whatsapp);
+  });
+});
+
+describe("WhatsApp solo en casos excepcionales", () => {
+  it("ninguna página nueva enlaza a WhatsApp para reservar, cotizar o preguntar", () => {
+    const linked = globSync("src/**/*.tsx").filter((f) => /whatsappLink|wa\.me/.test(readFileSync(f, "utf8"))).map((f) => f.split("/").pop()).sort();
+    // Chat o verificación caídos, paquete después de las 4 p. m., cambio tardío y el panel interno.
+    expect(linked).toEqual(["BookingWizard.tsx", "ChatWidget.tsx", "DateTimePicker.tsx", "ManageBooking.tsx", "SpaPanel.tsx"]);
   });
 });
 

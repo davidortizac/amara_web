@@ -137,7 +137,7 @@ export const MEDICAL_SIGNS: MedicalInfo = {
     title: "Acude de inmediato a urgencias",
     text: "Si presentas dificultad para respirar, hinchazón repentina en labios, lengua o garganta, ronchas en todo el cuerpo acompañadas de mareo o cambios en tu visión.",
   },
-  outro: "Si tienes cualquier duda sobre cómo va tu recuperación, escríbenos por WhatsApp: estamos aquí para acompañarte.",
+  outro: "Si tienes cualquier duda sobre cómo va tu recuperación, pregúntale a Alma, nuestra asistente: está aquí para acompañarte.",
 };
 
 export const BODY_MEDICAL_SIGNS: MedicalInfo = {

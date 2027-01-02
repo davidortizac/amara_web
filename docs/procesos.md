@@ -248,7 +248,7 @@ Masaje para dos con pindas: saquitos de tela calientes rellenos de hierbas arom�
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $235.000 por pareja | 60 min \* | 2 | Lina Marcela Ortiz · por WhatsApp | 24 h |
+| $235.000 por pareja | 60 min \* | 2 | Lina Marcela Ortiz · por solicitud | 24 h |
 
 **Desarrollo de la sesión**
 
@@ -289,7 +289,7 @@ Una experiencia de relajación superior para dos que combina maniobras suaves y 
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $290.000 por pareja | 60 min \* | 2 | Lina Marcela Ortiz · por WhatsApp | 24 h |
+| $290.000 por pareja | 60 min \* | 2 | Lina Marcela Ortiz · por solicitud | 24 h |
 
 > **Importante:** Usa extracto botánico de CBD de aplicación externa. Si tomas medicamentos o te hacen controles de sustancias, cuéntanos antes de reservar.
 
@@ -332,7 +332,7 @@ Masaje de aromaterapia en pareja, a elección entre pindas o lavanda y CBD, con 
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| $360.000 por pareja | 90 min \* | 2 | Lina Marcela Ortiz · por WhatsApp | 24 h |
+| $360.000 por pareja | 90 min \* | 2 | Lina Marcela Ortiz · por solicitud | 24 h |
 
 > **Importante:** Si eligen lavanda y CBD, tengan en cuenta que usa extracto botánico de aplicación externa. El vino es solo para mayores de 18 años.
 
@@ -520,11 +520,11 @@ Sesión intensiva de 2 horas con aparatología personalizada según tu necesidad
 
 ## Planes de varias sesiones
 
-Los planes se compran por WhatsApp y cada sesión se agenda en una fecha distinta.
+Reservas en línea la primera sesión y, ese día, programamos contigo las siguientes.
 
 ### Planes faciales
 
-Consulta la forma de pago y la vigencia con nuestro equipo.
+En tu primera sesión acordamos la forma de pago y la vigencia.
 
 | Plan | Incluye | Precio | A precio de lista | Ahorro |
 | --- | --- | --- | --- | --- |
@@ -552,7 +552,7 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 1. La persona elige hasta 4 servicios (máximo 4 horas), profesional, fecha y hora en `/reservar`, o recibe de Alma un enlace precargado.
 2. El sistema valida horario, festivos, antelación mínima y disponibilidad del equipo.
 3. La cita se crea en el calendario del propietario y el cliente recibe la confirmación por correo, con su código, el valor, la preparación y el botón para modificarla o cancelarla.
-4. Puedes cancelar o reprogramar sin costo hasta 8 horas antes de tu cita desde “Mis reservas” o escribiéndonos por WhatsApp.
+4. Puedes cancelar o reprogramar sin costo hasta 8 horas antes de tu cita desde “Mis reservas”.
 5. El spa recibe un aviso en Google Calendar por cada reserva, cambio o cancelación hecha en la web.
 
 ### Gestión desde el spa (`/panel`)
@@ -564,8 +564,8 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 
 ### Ritual en pareja
 
-1. Se coordina por WhatsApp, con mínimo 24 horas. La web no lo agenda mientras una sola persona reciba reservas en línea.
-2. El equipo define cómo atender a las dos personas y bloquea ese espacio en el calendario del propietario.
+1. Se solicita en `/reservar` como los demás, con mínimo 24 horas. Mientras una sola persona reciba reservas en línea, entra como solicitud y aparta el horario.
+2. El equipo revisa si hay dos terapeutas y, en `/panel`, toca **Confirmar cita**, la mueve o la cancela. La persona recibe un correo en cada caso.
 3. En la experiencia completa, el equipo confirma al recibirlos el masaje (pindas o lavanda y CBD), la bebida y las restricciones alimentarias.
 
 ### Tratamiento con microagujas o aparatología
@@ -594,9 +594,9 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 
 ### Venta y seguimiento de un plan
 
-1. La persona elige el plan en `/servicios#planes` o con Alma y escribe por WhatsApp.
+1. La persona elige el plan en `/servicios#planes`, en `/reservar` o con Alma, y reserva en línea la primera sesión. La cita muestra el plan y su valor total.
 2. El equipo confirma el plan, la valoración y la forma de pago. En moldeo: 50 % al iniciar y 50 % en la tercera sesión.
-3. Cada sesión se agenda por separado. Si se reserva en la web, la cita muestra el precio de lista: el equipo debe anotar que pertenece a un plan.
+3. En esa primera visita, el equipo programa las siguientes sesiones directamente en Google Calendar.
 4. El equipo lleva la cuenta de sesiones usadas, cuotas y vigencia (3 meses en moldeo). **La web no lleva este control.**
 
 ## Por confirmar

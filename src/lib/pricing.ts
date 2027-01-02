@@ -1,4 +1,5 @@
 import { PACKAGE_DISCOUNTS } from "@/content/business";
+import { planFirstService, type Plan } from "@/content/plans";
 import { getService, type Service } from "@/content/services";
 
 export type QuoteLine = {
@@ -76,9 +77,16 @@ export function quote(serviceIds: string[]): Quote {
   };
 }
 
-export function quoteAsText(q: Quote): string {
-  const rows = q.lines.map((l) => `• ${l.name} (${l.durationMin} min): ${formatCOP(l.price)}`);
-  if (q.discount > 0) rows.push(`Descuento paquete ${q.discountPercent}%: -${formatCOP(q.discount)}`);
-  rows.push(`Total: ${formatCOP(q.total)}`);
-  return rows.join("\n");
+/** Un plan tiene precio fijo; en la visita se realiza su primera sesión. */
+export function planQuote(plan: Plan): Quote {
+  const first = getService(planFirstService(plan))!;
+  return {
+    lines: [{ serviceId: first.id, name: plan.name, durationMin: first.durationMin, price: plan.price, guests: first.guests }],
+    subtotal: plan.price,
+    discountPercent: 0,
+    discount: 0,
+    total: plan.price,
+    durationMin: first.durationMin,
+    isPackage: false,
+  };
 }

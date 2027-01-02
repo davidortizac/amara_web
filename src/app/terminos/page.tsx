@@ -80,8 +80,7 @@ export default function TerminosPage() {
 
       <h2>8. Ley aplicable y contacto</h2>
       <p>
-        Estos términos se rigen por las leyes de la República de Colombia. Para cualquier inquietud escríbenos al WhatsApp{" "}
-        <strong>{BUSINESS.phoneDisplay}</strong> o al correo <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.
+        Estos términos se rigen por las leyes de la República de Colombia. Para cualquier inquietud escríbenos al correo <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.
       </p>
     </LegalPage>
   );

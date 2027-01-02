@@ -9,7 +9,7 @@ import { addMinutes, formatLongDate, formatTime12, localDate, localTime } from "
  * fallan, la reserva no se afecta. Vive en D1 (mismo binding del asistente) y
  * se borra a los 12 meses. Las notas de salud nunca se guardan aquí.
  */
-export type NovedadTipo = "reserva" | "cambio" | "cancelacion" | "asistio" | "no-asistio";
+export type NovedadTipo = "reserva" | "cambio" | "cancelacion" | "confirmada" | "asistio" | "no-asistio";
 
 export type Novedad = {
   id: number;
@@ -81,12 +81,12 @@ export async function record(input: {
   const tasks: Promise<unknown>[] = [save(row)];
   // Lo que hace el propio spa no necesita aviso.
   if (input.origen === "cliente") {
-    const title = { reserva: "Nueva reserva", cambio: "Cambio de cita", cancelacion: "Cita cancelada" }[input.tipo as "reserva" | "cambio" | "cancelacion"];
+    const title = { reserva: input.meta.sol ? "Solicitud por confirmar" : "Nueva reserva", cambio: "Cambio de cita", cancelacion: "Cita cancelada" }[input.tipo as "reserva" | "cambio" | "cancelacion"];
     const date = input.citaNueva ? `Antes: ${when(input.cita)}\nAhora: ${when(input.citaNueva)}` : when(input.cita);
     tasks.push(
       calendar().createNotice(
         `${title}: ${row.nombre}`,
-        `${row.servicios}\n${date}\nTeléfono: ${row.telefono}\n\nAviso automático de la página. Puedes borrarlo: no afecta la cita.`,
+        `${input.meta.sol ? "Confírmala en el panel del spa.\n" : ""}${row.servicios}\n${date}\nTeléfono: ${row.telefono}\n\nAviso automático de la página. Puedes borrarlo: no afecta la cita.`,
       ),
     );
   }

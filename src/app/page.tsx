@@ -22,8 +22,8 @@ import {
   Sparkle,
   MapPin,
 } from "@/components/icons";
-import { BUSINESS, FAQS, HOURS_TEXT, PLACE, SOCIAL, whatsappLink } from "@/content/business";
-import { bookableOnline, PROFESSIONALS } from "@/content/professionals";
+import { BUSINESS, FAQS, HOURS_TEXT, PLACE, SOCIAL } from "@/content/business";
+import { PROFESSIONALS } from "@/content/professionals";
 import { CATEGORY_ORDER, SERVICES } from "@/content/services";
 import { formatCOP } from "@/lib/pricing";
 import { faqJsonLd, spaJsonLd } from "@/lib/seo";
@@ -267,15 +267,9 @@ export default function Home() {
                 {featured.description}
               </p>
               <div className="mt-10 flex flex-wrap gap-4">
-                {bookableOnline(featured) ? (
-                  <Link href={`/reservar?servicios=${featured.id}`} className="btn btn-light">
-                    Reservar en pareja
-                  </Link>
-                ) : (
-                  <a href={whatsappLink(`Hola AMARA, quiero reservar: ${featured.name}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-light">
-                    Reservar por WhatsApp
-                  </a>
-                )}
+                <Link href={`/reservar?servicios=${featured.id}`} className="btn btn-light">
+                  Reservar en pareja
+                </Link>
                 <Link href={`/servicios/${featured.slug}`} className="btn border border-mauve-300/50 text-cream hover:border-mauve-300 hover:bg-white/5">
                   Conocer el ritual
                 </Link>

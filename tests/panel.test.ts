@@ -8,6 +8,11 @@ vi.mock("@/lib/calendar", async (original) => ({
   calendar: () => ({
     listEvents: async () => fake.events,
     findByCode: async (c: string) => fake.events.find((e) => e.booking?.code === c) ?? null,
+    createEvent: async (i: { start: Date; end: Date; meta: BookingMeta }) => {
+      const ev: CalendarEvent = { id: `id-${i.meta.code}`, start: i.start, end: i.end, allDay: false, free: false, booking: i.meta };
+      fake.events = [...fake.events, ev];
+      return ev;
+    },
     cancelEvent: async (...a: unknown[]) => {
       fake.cancelled.push(a);
       fake.events = fake.events.filter((e) => e.id !== a[0]);
@@ -25,7 +30,7 @@ vi.mock("@/lib/calendar", async (original) => ({
   }),
 }));
 
-const { cancelBooking, getAgenda, markAttendance, staffCancel, staffReschedule, staffSlots } = await import("@/lib/bookings");
+const { cancelBooking, getAgenda, markAttendance, createBooking, pendingRequests, staffCancel, staffConfirm, staffReschedule, staffSlots } = await import("@/lib/bookings");
 const { listNovedades } = await import("@/lib/novedades");
 const { checkClaims, isAllowed, requirePanel, sessionCookie, sessionEmail } = await import("@/lib/panel-auth");
 
@@ -87,6 +92,29 @@ describe("acceso al panel", () => {
     expect(checkClaims(c, "n", "app")).toBe("a@b.co");
     for (const bad of [{ iss: "x" }, { aud: "otra" }, { exp: 1 }, { nonce: "z" }, { email_verified: false }]) expect(checkClaims({ ...c, ...bad }, "n", "app")).toBeNull();
     expect(checkClaims({ ...c, aud: "" }, "n", "")).toBeNull();
+  });
+});
+
+describe("carrito: planes y parejas", () => {
+  const contact = { name: "Ana Prueba", email: "ana@example.com", phone: "3001234567" };
+
+  it("un plan reserva su primera sesión con el precio del plan", async () => {
+    const b = await createBooking({ ...contact, plan: "silueta-5", items: [{ serviceId: "silueta-definida" }], date: day, time: "15:00" }, ORIGIN);
+    expect(b.quote.total).toBe(575_000);
+    expect(b.plan?.name).toContain("5 sesiones");
+    expect(b.pending).toBe(false);
+    await expect(createBooking({ ...contact, plan: "silueta-5", items: [{ serviceId: "ritual-luminoso" }], date: day, time: "13:00" }, ORIGIN)).rejects.toThrow(/plan/);
+  });
+
+  it("una pareja entra como solicitud, aparta el horario y el spa la confirma", async () => {
+    const b = await createBooking({ ...contact, items: [{ serviceId: "hechizo-herbal" }], date: day, time: "15:00" }, ORIGIN);
+    expect(b.pending).toBe(true);
+    expect(fake.notices[0]).toContain("Solicitud por confirmar");
+    expect((await pendingRequests()).map((p) => p.code)).toEqual([b.code]);
+    await expect(createBooking({ ...contact, items: [{ serviceId: "ritual-luminoso" }], date: day, time: "15:00" }, ORIGIN)).rejects.toThrow(/ocuparse/);
+    await staffConfirm(b.code, ORIGIN, "contacto@amaraspa.com.co");
+    expect(await pendingRequests()).toEqual([]);
+    expect((await listNovedades())[0].tipo).toBe("confirmada");
   });
 });
 

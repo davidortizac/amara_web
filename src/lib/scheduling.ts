@@ -143,9 +143,12 @@ export function assignVisit(
     });
 
     if (item.professionalId && free[0]?.id !== item.professionalId) return null;
-    if (free.length < service.professionalsRequired) return null;
+    // Si el equipo en línea no alcanza (rituales en pareja), se aparta a quienes hay
+    // y el spa confirma la solicitud.
+    const needed = Math.min(service.professionalsRequired, qualified.length);
+    if (!needed || free.length < needed) return null;
 
-    const chosen = free.slice(0, service.professionalsRequired).map((p) => p.id);
+    const chosen = free.slice(0, needed).map((p) => p.id);
     chosen.forEach((id) => usedInVisit.add(id));
     segments.push({ serviceId: service.id, professionalIds: chosen, start: segStart, end: segEnd });
     cursor = segEnd;

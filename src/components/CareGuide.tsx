@@ -1,10 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { whatsappLink } from "@/content/business";
 import type { MedicalInfo } from "@/content/care";
 import { CareText } from "./CareText";
-import { Clock, Diamond, Leaf, Shield, Sparkle, WhatsApp } from "./icons";
+import { Clock, Diamond, Leaf, Shield, Sparkle } from "./icons";
+import { AskAlmaButton } from "./AskAlma";
 import { Petals } from "./Petals";
 import { Reveal } from "./Reveal";
 
@@ -111,7 +111,7 @@ export function CareArticle({
 }
 
 /** Señales para consultar a un médico o ir a urgencias. */
-export function MedicalSigns({ info, whatsappText }: { info: MedicalInfo; whatsappText: string }) {
+export function MedicalSigns({ info, question }: { info: MedicalInfo; question: string }) {
   return (
     <section id="medico" className="scroll-mt-28">
       <Reveal className="grid overflow-hidden rounded-[32px] bg-rose-50 ring-1 ring-rose-200 lg:grid-cols-[1fr_320px]">
@@ -134,9 +134,7 @@ export function MedicalSigns({ info, whatsappText }: { info: MedicalInfo; whatsa
             </div>
           </div>
           <p className="mt-8 max-w-2xl leading-relaxed text-ink-soft">{info.outro}</p>
-          <a href={whatsappLink(whatsappText)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-6">
-            <WhatsApp className="h-4 w-4" /> Escribir por WhatsApp
-          </a>
+          <AskAlmaButton question={question} className="btn btn-primary mt-6" />
         </div>
         <div className="relative aspect-[4/3] lg:aspect-auto">
           <Image src="/images/guia-estetoscopio.jpg" alt="Mano sosteniendo un estetoscopio" fill sizes="(min-width: 1024px) 320px, 100vw" className="object-cover object-[50%_4%] lg:object-center" />

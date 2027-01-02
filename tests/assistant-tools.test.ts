@@ -37,13 +37,10 @@ describe("herramientas de Alma", () => {
     );
   });
 
-  it("no ofrece reserva en línea de los rituales en pareja con una sola profesional", async () => {
-    const link = await runTool("crear_enlace_reserva", { servicios: ["hechizo-herbal"] });
-    expect(link.isError).toBe(true);
-    const day = addDays(localDate(new Date()), 5);
-    const slots = await runTool("consultar_disponibilidad", { servicios: ["hechizo-herbal"], fecha_desde: day });
-    expect(slots.isError).toBe(true);
-    expect(slots.content).toMatch(/WhatsApp/);
+  it("los rituales en pareja van al carrito como solicitud por confirmar", async () => {
+    const link = JSON.parse((await runTool("crear_enlace_reserva", { servicios: ["hechizo-herbal"] })).content);
+    expect(link.enlace).toBe("/reservar?servicios=hechizo-herbal");
+    expect(link.nota).toMatch(/solicitud/);
   });
 
   it("corrige el año cuando el modelo entrega una fecha pasada", async () => {

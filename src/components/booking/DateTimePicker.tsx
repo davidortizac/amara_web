@@ -5,7 +5,7 @@ import { SCHEDULE, whatsappLink } from "@/content/business";
 import { getService } from "@/content/services";
 import { latestStart } from "@/lib/scheduling";
 import { addDays, formatLongDate, formatTime12, isoWeekday, localDate } from "@/lib/time";
-import { ChevronLeft, ChevronRight, Clock, WhatsApp } from "../icons";
+import { ChevronLeft, ChevronRight, Clock } from "../icons";
 
 export type ItemRequest = { serviceId: string; professionalId?: string | null };
 type Slot = { time: string; end: string };
@@ -172,14 +172,9 @@ export function DateTimePicker({
         {error && (
           <div className="mt-4 rounded-2xl bg-rose-100 px-4 py-4 text-sm text-wine-800">
             <p>{error}</p>
-            <a
-              href={whatsappLink(`Hola AMARA, quiero reservar: ${items.map((i) => getService(i.serviceId)?.name).filter(Boolean).join(" + ")}.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-primary mt-4 w-full"
-            >
-              <WhatsApp className="h-4 w-4" /> Reservar por WhatsApp
-            </a>
+            <button type="button" className="btn btn-primary mt-4 w-full" onClick={() => setFetched((prev) => Object.fromEntries(Object.entries(prev).filter(([k]) => k !== rangeKey)))}>
+              Intentar de nuevo
+            </button>
           </div>
         )}
       </div>

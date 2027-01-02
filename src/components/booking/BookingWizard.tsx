@@ -5,13 +5,14 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { PACKAGE_DISCOUNTS, POLICIES, SCHEDULE, whatsappLink } from "@/content/business";
-import { bookableOnline, PROFESSIONALS, SOLO } from "@/content/professionals";
+import { getPlan, PLAN_LABELS, planContents, planFirstService, PLANS } from "@/content/plans";
+import { instantBooking, PROFESSIONALS, SOLO } from "@/content/professionals";
 import { CATEGORY_LABELS, CATEGORY_ORDER, getService, SERVICES } from "@/content/services";
 import type { BookingView } from "@/lib/bookings";
-import { formatCOP, quote, quoteAsText } from "@/lib/pricing";
+import { formatCOP, planQuote, quote } from "@/lib/pricing";
 import { addDays, formatDuration, formatLongDate, formatTime12, localDate, minutesToTime, timeToMinutes } from "@/lib/time";
 import { askAlma } from "../AskAlma";
-import { ArrowLeft, ArrowRight, Check, Clock, Close, GemHeart, Plus, Sparkle, User, Users, WhatsApp } from "../icons";
+import { ArrowLeft, ArrowRight, Check, Clock, Close, GemHeart, Plus, Sparkle, User, Users } from "../icons";
 import { BookingConfirmation } from "./BookingConfirmation";
 import { Turnstile, TURNSTILE_SITE_KEY, type TurnstileHandle } from "../Turnstile";
 import { DateTimePicker } from "./DateTimePicker";
@@ -24,15 +25,13 @@ const stepFrom = (step: number, dir: 1 | -1) => (SOLO && step + dir === 1 ? step
 
 type Contact = { name: string; email: string; phone: string; notes: string; accept: boolean; healthConsent: boolean; website: string };
 
-type Initial = { step: number; selected: string[]; prefs: Record<string, string>; date: string | null; time: string | null };
+type Initial = { plan: string | null; step: number; selected: string[]; prefs: Record<string, string>; date: string | null; time: string | null };
 
 /** Estado inicial a partir de la URL (enlaces de servicios o del asistente). */
 function fromParams(params: URLSearchParams): Initial {
-  const ids = [...new Set((params.get("servicios") ?? "").split(",").filter((id) => {
-    const s = getService(id);
-    return s && bookableOnline(s);
-  }))].slice(0, 4);
-  const init: Initial = { step: 0, selected: ids, prefs: {}, date: null, time: null };
+  const plan = getPlan(params.get("plan"));
+  const ids = plan ? [planFirstService(plan)] : [...new Set((params.get("servicios") ?? "").split(",").filter((id) => getService(id)))].slice(0, 4);
+  const init: Initial = { plan: plan?.id ?? null, step: 0, selected: ids, prefs: {}, date: null, time: null };
   if (!ids.length) return init;
   const pro = PROFESSIONALS.find((p) => p.id === params.get("profesional"));
   const target = pro && ids.find((id) => pro.skills.includes(getService(id)!.skill));
@@ -56,6 +55,7 @@ export function BookingWizard() {
   const params = useSearchParams();
   const [initial] = useState(() => fromParams(new URLSearchParams(params.toString())));
   const [step, setStep] = useState(initial.step);
+  const [planId, setPlanId] = useState(initial.plan);
   const [selected, setSelected] = useState<string[]>(initial.selected);
   const [prefs, setPrefs] = useState<Record<string, string>>(initial.prefs);
   const [date, setDate] = useState<string | null>(initial.date);
@@ -78,6 +78,7 @@ export function BookingWizard() {
     const next = fromParams(new URLSearchParams(query));
     if (next.selected.length) {
       setStep(next.step);
+      setPlanId(next.plan);
       setSelected(next.selected);
       setPrefs(next.prefs);
       setDate(next.date);
@@ -86,7 +87,10 @@ export function BookingWizard() {
     }
   }
 
-  const q = useMemo(() => quote(selected), [selected]);
+  const plan = getPlan(planId);
+  const q = useMemo(() => (plan ? planQuote(plan) : quote(selected)), [plan, selected]);
+  // Los rituales en pareja no se confirman al instante: entran como solicitud.
+  const request = selected.some((id) => !instantBooking(getService(id)!));
   const items = useMemo(() => selected.map((id) => ({ serviceId: id, professionalId: prefs[id] || null })), [selected, prefs]);
   const tooLong = q.durationMin > SCHEDULE.maxVisitMin;
 
@@ -96,8 +100,19 @@ export function BookingWizard() {
     requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   };
 
+  const choosePlan = (id: string) => {
+    const next = getPlan(id === planId ? null : id);
+    setPlanId(next?.id ?? null);
+    setSelected(next ? [planFirstService(next)] : []);
+    setPrefs({});
+    setTime(null);
+  };
+
+  // Un plan se reserva solo: al elegir una sesión suelta se empieza una visita nueva.
   const toggle = (id: string) => {
-    setSelected((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= 4 ? cur : [...cur, id]));
+    setPlanId(null);
+    if (plan) setSelected([id]);
+    else setSelected((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : cur.length >= 4 ? cur : [...cur, id]));
     setTime(null);
   };
 
@@ -134,7 +149,7 @@ export function BookingWizard() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         // Las notas pueden contener datos de salud: solo se envían con autorización expresa.
-        body: JSON.stringify({ items, date, time, ...contact, notes: contact.healthConsent ? contact.notes : "", turnstile: captcha }),
+        body: JSON.stringify({ items, plan: planId ?? undefined, date, time, ...contact, notes: contact.healthConsent ? contact.notes : "", turnstile: captcha }),
       });
       const data = (await res.json()) as { booking?: BookingView; error?: string };
       if (!res.ok || !data.booking) {
@@ -211,11 +226,11 @@ export function BookingWizard() {
               <p className="mt-3 text-ink-soft">
                 Elige una experiencia o combina hasta cuatro para crear tu propio paquete. Se realizan una tras otra en la misma visita.
               </p>
-              {CATEGORY_ORDER.filter((cat) => SERVICES.some((s) => s.category === cat && bookableOnline(s))).map((cat) => (
+              {CATEGORY_ORDER.filter((cat) => SERVICES.some((s) => s.category === cat)).map((cat) => (
               <div key={cat} role="group" aria-label={CATEGORY_LABELS[cat]} className="mt-8 grid gap-4">
                 <h3 className="text-2xl">{CATEGORY_LABELS[cat]}</h3>
-                {SERVICES.filter((s) => s.category === cat && bookableOnline(s)).map((s) => {
-                  const on = selected.includes(s.id);
+                {SERVICES.filter((s) => s.category === cat).map((s) => {
+                  const on = !plan && selected.includes(s.id);
                   const order = selected.indexOf(s.id) + 1;
                   return (
                     <button
@@ -261,15 +276,34 @@ export function BookingWizard() {
               </div>
               ))}
 
-              {SERVICES.some((s) => !bookableOnline(s)) && (
-                <p className="mt-8 rounded-[24px] bg-rose-50 p-6 text-sm text-wine-800 ring-1 ring-rose-200">
-                  ¿Buscas un ritual en pareja? Lo coordinamos contigo por{" "}
-                  <a href={whatsappLink("Hola AMARA, quiero reservar un ritual en pareja.")} target="_blank" rel="noopener noreferrer" className="text-plum underline decoration-mauve-400 underline-offset-2">
-                    WhatsApp
-                  </a>
-                  , con mínimo {SCHEDULE.minNoticeHours} horas de antelación.
-                </p>
-              )}
+              <div role="group" aria-label="Planes de varias sesiones" className="mt-10">
+                <h3 className="text-2xl">Planes de varias sesiones</h3>
+                <p className="mt-2 text-sm text-ink-soft">Reservas la primera sesión y, ese día, programamos contigo las siguientes.</p>
+                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                  {PLANS.map((p) => {
+                    const on = p.id === planId;
+                    return (
+                      <button
+                        key={p.id}
+                        type="button"
+                        aria-pressed={on}
+                        onClick={() => choosePlan(p.id)}
+                        className={`flex items-start gap-4 rounded-[24px] border p-5 text-left transition-colors duration-300 ${on ? "border-mauve-400 bg-rose-50" : "border-sand-200 bg-white hover:border-mauve-400/60"}`}
+                      >
+                        <span className="flex-1">
+                          <span className="block text-xs text-ink-soft">{PLAN_LABELS[p.category]}</span>
+                          <span className="mt-1 block font-display text-xl leading-tight text-wine-800">{p.name}</span>
+                          <span className="mt-1 block text-sm text-ink-soft">{planContents(p)}</span>
+                          <span className="mt-2 block font-sans text-lg font-semibold text-plum">{formatCOP(p.price)}</span>
+                        </span>
+                        <span className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border ${on ? "border-transparent bg-wine-700 text-cream" : "border-mauve-400/60 text-wine-700"}`}>
+                          {on ? <Check className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
 
               {selected.length > 1 && (
                 <div className="mt-8 rounded-[24px] bg-rose-50 p-6 ring-1 ring-rose-200">
@@ -374,7 +408,9 @@ export function BookingWizard() {
           {step === 3 && (
             <section className="animate-fade-up">
               <h2 className="text-4xl">Un último detalle</h2>
-              <p className="mt-3 text-ink-soft">Con estos datos confirmamos tu cita y te enviamos la confirmación por correo.</p>
+              <p className="mt-3 text-ink-soft">
+                {request ? "Apartamos el horario, revisamos la disponibilidad de las dos terapeutas y te confirmamos por correo." : "Con estos datos confirmamos tu cita y te enviamos la confirmación por correo."}
+              </p>
               <form
                 className="mt-8 grid gap-5 rounded-[28px] bg-white p-6 ring-1 ring-sand-200 sm:grid-cols-2 sm:p-8"
                 onSubmit={(e) => {
@@ -436,14 +472,14 @@ export function BookingWizard() {
                   <p className="rounded-2xl bg-rose-100 px-5 py-4 text-sm text-wine-800 sm:col-span-2">
                     Tu navegador o tu red no dejó cargar la verificación de seguridad. Abre la página en otro navegador o{" "}
                     <a href={whatsappLink("Hola AMARA, no pude terminar mi reserva en la página. ¿Me ayudan?")} target="_blank" rel="noopener noreferrer" className="text-plum underline decoration-mauve-400 underline-offset-2">
-                      reserva por WhatsApp
+                      pide ayuda por WhatsApp
                     </a>
                     .
                   </p>
                 )}
                 {error && <p className="rounded-2xl bg-rose-100 px-5 py-4 text-sm text-wine-800 sm:col-span-2">{error}</p>}
                 <button type="submit" disabled={!canContinue || submitting} className="btn btn-primary sm:col-span-2">
-                  {submitting ? "Reservando tu espacio…" : "Confirmar mi reserva"}
+                  {submitting ? "Reservando tu espacio…" : request ? "Enviar mi solicitud" : "Confirmar mi reserva"}
                 </button>
               </form>
             </section>
@@ -480,7 +516,7 @@ export function BookingWizard() {
               <p className="text-[0.65rem] uppercase tracking-[0.3em] text-mauve-300">Tu cotización</p>
               <p className="mt-2 font-sans font-semibold text-4xl">{formatCOP(q.total)}</p>
               <p className="mt-1 text-sm text-rose-100/80">
-                {q.lines.length ? `${formatDuration(q.durationMin)} · ${q.isPackage ? "paquete personalizado" : "experiencia individual"}` : "Elige tu experiencia"}
+                {q.lines.length ? `${formatDuration(q.durationMin)} · ${plan ? "primera sesión" : q.isPackage ? "paquete personalizado" : request ? "experiencia en pareja" : "experiencia individual"}` : "Elige tu experiencia"}
               </p>
             </div>
             <div className="px-7 py-6">
@@ -526,26 +562,26 @@ export function BookingWizard() {
               {PACKAGE_DISCOUNTS.length === 0 && q.isPackage && (
                 <p className="mt-4 text-xs text-ink-soft">Paquete cotizado con los precios de lista de cada servicio.</p>
               )}
+              {plan && <p className="mt-4 text-sm leading-relaxed text-ink-soft">Incluye {planContents(plan)}. Reservas la primera y, ese día, programamos contigo las siguientes.</p>}
               {q.lines.length > 0 && (
-                <a
-                  href={whatsappLink(`Hola AMARA, quisiera esta cotización:\n${quoteAsText(q)}`)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-plum hover:text-wine-800"
+                <button
+                  type="button"
+                  onClick={() => askAlma(`Tengo una pregunta sobre ${plan ? `el plan ${plan.name}` : q.lines.map((l) => l.name).join(" + ")}.`)}
+                  className="mt-5 inline-flex items-center gap-2 text-sm text-plum underline decoration-mauve-400 underline-offset-4 hover:text-wine-800"
                 >
-                  <WhatsApp className="h-4 w-4" /> Enviar cotización por WhatsApp
-                </a>
+                  <Sparkle className="h-4 w-4" /> Resolver una duda con Alma
+                </button>
               )}
               <div className="mauve-rule my-5" />
               <ul className="space-y-2 text-xs text-ink-soft">
                 <li className="flex gap-2">
-                  <Check className="h-4 w-4 shrink-0 text-mauve-500" /> Confirmación inmediata en tu correo
+                  <Check className="h-4 w-4 shrink-0 text-mauve-500" /> {request ? "Te confirmamos por correo" : "Confirmación inmediata en tu correo"}
                 </li>
                 <li className="flex gap-2">
                   <Check className="h-4 w-4 shrink-0 text-mauve-500" /> Cambios sin costo hasta {SCHEDULE.changeDeadlineHours} h antes
                 </li>
                 <li className="flex gap-2">
-                  <User className="h-4 w-4 shrink-0 text-mauve-500" /> Pagas el día de tu cita
+                  <User className="h-4 w-4 shrink-0 text-mauve-500" /> {plan ? "Pagas en el spa" : "Pagas el día de tu cita"}
                 </li>
               </ul>
               <p className="mt-5 text-xs text-ink-soft">

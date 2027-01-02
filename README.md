@@ -21,7 +21,7 @@ Configurables en [`src/content/business.ts`](src/content/business.ts) (`SCHEDULE
 - Horarios cada 30 min, pausa de 30 min entre citas, antelación mínima de 24 h y hasta 30 días en adelante.
 - Festivos de Colombia calculados automáticamente (Ley Emiliani), más fechas extra de cierre.
 - Un servicio puede exigir más antelación que la general con `minNoticeHours` en [`services.ts`](src/content/services.ts).
-- Una visita puede combinar hasta 4 servicios seguidos (máx. 4 h). Cada tramo se asigna a un profesional con la habilidad requerida; los rituales en pareja requieren **dos** y, mientras solo una persona reciba reservas en línea, se coordinan por WhatsApp (`bookableOnline`).
+- Una visita puede combinar hasta 4 servicios seguidos (máx. 4 h). Cada tramo se asigna a un profesional con la habilidad requerida; los rituales en pareja requieren **dos** y, mientras solo una persona reciba reservas en línea, entran como solicitud: apartan el horario y el spa los confirma en `/panel` (`instantBooking`).
 - Cambios y cancelaciones en línea hasta 8 h antes. El spa puede mover o cancelar en cualquier momento desde `/panel`.
 
 ### Cómo se calcula la disponibilidad
@@ -46,7 +46,7 @@ Agenda de 7 días, cancelar con motivo, mover citas, marcar asistencia e histori
 
 - **Guías de cuidado** facial (`/cuidados`) y corporal (`/cuidados/corporal`): textos en `services.ts` (`preparation`, `aftercare`, `expect`, `MASSAGE_CARE`, `BODY_CARE`); drenaje, señales de alarma y fotos en [`src/content/care.ts`](src/content/care.ts).
 - **Servicios:** [`src/content/services.ts`](src/content/services.ts). Cuatro secciones: Facial, Aromaterapia, Parejas y Corporal.
-- **Planes de varias sesiones:** [`src/content/plans.ts`](src/content/plans.ts). Se muestran en `/servicios#planes` y en cada servicio, y se venden por WhatsApp. La web no controla sesiones usadas, cuotas ni vigencia.
+- **Planes de varias sesiones:** [`src/content/plans.ts`](src/content/plans.ts). Se muestran en `/servicios#planes` y en cada servicio, y se reservan en `/reservar?plan=ID` (primera sesión). La web no controla sesiones usadas, cuotas ni vigencia.
 - **Documentación de procesos:** [`docs/procesos.md`](docs/procesos.md). Se genera desde el contenido; tras cambiarlo ejecuta `npm run docs:procesos`.
 
 ## Puesta en marcha local

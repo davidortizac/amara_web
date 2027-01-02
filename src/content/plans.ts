@@ -3,8 +3,8 @@ import { getService, type ServiceCategory } from "./services";
 /**
  * Planes de varias sesiones (páginas "Facial" y "Moldeo" del catálogo).
  *
- * No son lo mismo que combinar servicios en una visita: un plan se compra con
- * el equipo por WhatsApp y cada sesión se agenda en una fecha distinta.
+ * No son lo mismo que combinar servicios en una visita: en la web se reserva la
+ * primera sesión del plan y las siguientes se programan con el equipo en el spa.
  */
 export type Plan = {
   id: string;
@@ -64,11 +64,20 @@ export const PLAN_LABELS: Record<Plan["category"], string> = { facial: "Planes f
  * los de moldeo. TODO(propietario): confirmar las de los planes faciales.
  */
 export const PLAN_TERMS: Record<Plan["category"], string> = {
-  facial: "Consulta la forma de pago y la vigencia con nuestro equipo.",
+  facial: "En tu primera sesión acordamos la forma de pago y la vigencia.",
   corporal: "Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigencia de 3 meses.",
 };
 
-export const PLAN_HOW_TO = "Los planes se compran por WhatsApp y cada sesión se agenda en una fecha distinta.";
+export const PLAN_HOW_TO = "Reservas en línea la primera sesión y, ese día, programamos contigo las siguientes.";
+
+export function getPlan(id: unknown): Plan | undefined {
+  return PLANS.find((p) => p.id === id);
+}
+
+/** Servicio con el que empieza el plan: es la sesión que se reserva en la web. */
+export function planFirstService(plan: Plan): string {
+  return plan.sessions[0].serviceId;
+}
 
 export function planSessions(plan: Plan): number {
   return plan.sessions.reduce((sum, s) => sum + s.count, 0);

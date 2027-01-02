@@ -34,7 +34,7 @@ ${s.description}
 
 | Precio | Duración | Personas | Profesionales | Antelación mínima |
 | --- | --- | --- | --- | --- |
-| ${cop(s.price)} ${s.guests === 2 ? "por pareja" : "por persona"} | ${min(s)} | ${s.guests} | ${c.bookableOnline(s) ? `${s.professionalsRequired} (${team})` : `${team} · por WhatsApp`} | ${s.minNoticeHours ?? c.SCHEDULE.minNoticeHours} h |
+| ${cop(s.price)} ${s.guests === 2 ? "por pareja" : "por persona"} | ${min(s)} | ${s.guests} | ${c.instantBooking(s) ? `${s.professionalsRequired} (${team})` : `${team} · por solicitud`} | ${s.minNoticeHours ?? c.SCHEDULE.minNoticeHours} h |
 ${s.note ? `\n> **Importante:** ${s.note}\n` : ""}
 **Desarrollo de la sesión**
 
@@ -116,8 +116,8 @@ ${plans}
 
 ### Ritual en pareja
 
-1. Se coordina por WhatsApp, con mínimo ${c.SCHEDULE.minNoticeHours} horas. La web no lo agenda mientras una sola persona reciba reservas en línea.
-2. El equipo define cómo atender a las dos personas y bloquea ese espacio en el calendario del propietario.
+1. Se solicita en \`/reservar\` como los demás, con mínimo ${c.SCHEDULE.minNoticeHours} horas. Mientras una sola persona reciba reservas en línea, entra como solicitud y aparta el horario.
+2. El equipo revisa si hay dos terapeutas y, en \`/panel\`, toca **Confirmar cita**, la mueve o la cancela. La persona recibe un correo en cada caso.
 3. En la experiencia completa, el equipo confirma al recibirlos el masaje (pindas o lavanda y CBD), la bebida y las restricciones alimentarias.
 
 ### Tratamiento con microagujas o aparatología
@@ -142,9 +142,9 @@ ${c.BODY_MEDICAL_SIGNS.signs.map((s) => `   - **${s.title}:** ${s.text}`).join("
 
 ### Venta y seguimiento de un plan
 
-1. La persona elige el plan en \`/servicios#planes\` o con Alma y escribe por WhatsApp.
+1. La persona elige el plan en \`/servicios#planes\`, en \`/reservar\` o con Alma, y reserva en línea la primera sesión. La cita muestra el plan y su valor total.
 2. El equipo confirma el plan, la valoración y la forma de pago. En moldeo: 50 % al iniciar y 50 % en la tercera sesión.
-3. Cada sesión se agenda por separado. Si se reserva en la web, la cita muestra el precio de lista: el equipo debe anotar que pertenece a un plan.
+3. En esa primera visita, el equipo programa las siguientes sesiones directamente en Google Calendar.
 4. El equipo lleva la cuenta de sesiones usadas, cuotas y vigencia (3 meses en moldeo). **La web no lleva este control.**
 
 ## Por confirmar

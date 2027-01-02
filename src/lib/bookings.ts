@@ -1,12 +1,13 @@
 import "server-only";
 import { randomInt } from "node:crypto";
+import { getPlan, PLAN_TERMS, planContents, planFirstService } from "@/content/plans";
 import { BUSINESS, POLICIES, SCHEDULE } from "@/content/business";
-import { BOOKABLE_TEAM, bookableOnline, getProfessional, PROFESSIONALS } from "@/content/professionals";
+import { BOOKABLE_TEAM, getProfessional, instantBooking, PROFESSIONALS, professionalsFor } from "@/content/professionals";
 import { getService } from "@/content/services";
 import { calendar, type Attendance, type BookingMeta, type CalendarEvent } from "./calendar";
 import { mailEnabled, sendBookingMail } from "./mail";
 import { record } from "./novedades";
-import { quote, formatCOP, type Quote } from "./pricing";
+import { planQuote, quote, formatCOP, type Quote } from "./pricing";
 import { safeEqual, sign } from "./signing";
 import {
   daySlots,
@@ -58,8 +59,8 @@ export function toVisitItems(items: ItemRequest[]): VisitItem[] {
     if (!it || typeof it.serviceId !== "string") throw new BookingError("Servicio inválido.");
     const service = getService(it.serviceId);
     if (!service) throw new BookingError(`Servicio desconocido: ${it.serviceId}`);
-    if (!bookableOnline(service)) {
-      throw new BookingError(`${service.name} se coordina por WhatsApp (${BUSINESS.phoneDisplay}), con mínimo ${service.minNoticeHours ?? SCHEDULE.minNoticeHours} horas de antelación.`);
+    if (!professionalsFor(service.skill).length) {
+      throw new BookingError(`${service.name} no está disponible para reservar en este momento.`);
     }
     if (seen.has(service.id)) continue;
     seen.add(service.id);
@@ -193,7 +194,8 @@ export type BookingAuth = { email?: string; token?: string };
 
 /** Nombres cortos de los servicios de una reserva, para avisos e historial. */
 export function serviceNames(meta: BookingMeta): string {
-  return meta.items.map((i) => getService(i.s)?.shortName ?? i.s).join(" + ");
+  const plan = getPlan(meta.plan);
+  return meta.items.map((i) => getService(i.s)?.shortName ?? i.s).join(" + ") + (plan ? ` (plan ${plan.name}, 1.ª sesión)` : "");
 }
 
 async function findAuthorized(rawCode: string, auth: BookingAuth) {
@@ -238,15 +240,24 @@ export type BookingView = {
     preferredId?: string;
   }[];
   quote: Quote;
+  /** Plan del que esta cita es la primera sesión. */
+  plan?: { id: string; name: string; contents: string; terms: string };
+  /** Solicitud que el spa todavía no confirma (rituales en pareja). */
+  pending: boolean;
   canModify: boolean;
   changeDeadline: string;
   manageToken: string;
 };
 
+function quoteOf(meta: BookingMeta): Quote {
+  const plan = getPlan(meta.plan);
+  return plan ? planQuote(plan) : quote(meta.items.map((i) => i.s));
+}
+
 function toView(event: CalendarEvent, meta: BookingMeta): BookingView {
   const date = localDate(event.start);
   const deadline = addMinutes(event.start, -SCHEDULE.changeDeadlineHours * 60);
-  const q = quote(meta.items.map((i) => i.s));
+  const plan = getPlan(meta.plan);
   return {
     code: meta.code,
     codeDisplay: formatCode(meta.code),
@@ -271,7 +282,9 @@ function toView(event: CalendarEvent, meta: BookingMeta): BookingView {
         preferredId: meta.pref?.[it.s],
       };
     }),
-    quote: q,
+    quote: quoteOf(meta),
+    plan: plan && { id: plan.id, name: plan.name, contents: planContents(plan), terms: PLAN_TERMS[plan.category] },
+    pending: meta.sol === 1,
     canModify: new Date() < deadline,
     changeDeadline: deadline.toISOString(),
     manageToken: manageToken(meta.code),
@@ -284,7 +297,7 @@ function toView(event: CalendarEvent, meta: BookingMeta): BookingView {
 
 function eventContent(meta: BookingMeta, start: Date, origin: string) {
   const notes = meta.n;
-  const q = quote(meta.items.map((i) => i.s));
+  const q = quoteOf(meta);
   const lines = meta.items.map((it) => {
     const s = getService(it.s)!;
     const t = localTime(addMinutes(start, it.o));
@@ -294,12 +307,13 @@ function eventContent(meta: BookingMeta, start: Date, origin: string) {
   const prep = [...new Set(meta.items.flatMap((it) => getService(it.s)?.preparation ?? []))].slice(0, 5);
   const link = manageUrl(origin, meta.code);
 
-  const summary = `AMARA · ${serviceNames(meta)} — ${meta.name}`;
+  const summary = `${meta.sol ? "Por confirmar · " : ""}AMARA · ${serviceNames(meta)} — ${meta.name}`;
   const text = [
     `Reserva AMARA ${formatCode(meta.code)}`,
     "",
     ...lines,
     "",
+    meta.plan ? `Plan: ${getPlan(meta.plan)?.name ?? meta.plan} (1.ª sesión)` : "",
     `Inversión: ${formatCOP(q.total)}${q.discount ? ` (incluye descuento de paquete ${q.discountPercent}%)` : ""}`,
     "",
     `Cliente: ${meta.name}`,
@@ -313,7 +327,7 @@ function eventContent(meta: BookingMeta, start: Date, origin: string) {
     `Gestiona tu reserva: ${link}`,
     POLICIES.cancellation,
     "",
-    `${BUSINESS.address} · WhatsApp ${BUSINESS.phoneDisplay}`,
+    BUSINESS.address,
   ]
     .filter((l, i, arr) => !(l === "" && arr[i - 1] === ""))
     .join("\n");
@@ -333,6 +347,8 @@ function eventContent(meta: BookingMeta, start: Date, origin: string) {
 
 export type CreateBookingInput = {
   items: ItemRequest[];
+  /** Id del plan, si la visita es su primera sesión. */
+  plan?: string;
   date: string;
   time: string;
   name: string;
@@ -435,7 +451,8 @@ function guestOf(meta: BookingMeta) {
  * Envía el correo de AMARA. Si falla, agrega al cliente como invitado para que
  * el calendario le mande su invitación: nadie se queda sin confirmación.
  */
-async function notifyOrInvite(kind: "confirmacion" | "cambio", event: CalendarEvent, meta: BookingMeta, origin: string) {
+async function notifyOrInvite(tipo: "confirmacion" | "cambio", event: CalendarEvent, meta: BookingMeta, origin: string) {
+  const kind = meta.sol ? "solicitud" : tipo;
   if (!meta.m || (await sendBookingMail(kind, toView(event, meta), origin))) return;
   const invited: BookingMeta = { ...meta, m: undefined };
   const content = eventContent(invited, event.start, origin);
@@ -454,6 +471,10 @@ async function notifyOrInvite(kind: "confirmacion" | "cambio", event: CalendarEv
 
 export async function createBooking(input: CreateBookingInput, origin: string): Promise<BookingView> {
   const visit = toVisitItems(input.items);
+  const plan = input.plan ? getPlan(input.plan) : undefined;
+  if (input.plan && (!plan || visit.length !== 1 || visit[0].service.id !== planFirstService(plan))) {
+    throw new BookingError("Ese plan no está disponible. Elígelo de nuevo.");
+  }
   const contact = validateContact(input);
   const slot = await pickSlot(visit, input.date, input.time);
 
@@ -467,6 +488,8 @@ export async function createBooking(input: CreateBookingInput, origin: string): 
     n: contact.notes ? contact.notes.slice(0, 200) : undefined,
     c: new Date().toISOString(),
     ...(mailEnabled() && { m: 1 as const }),
+    ...(plan && { plan: plan.id }),
+    ...(visit.some((v) => !instantBooking(v.service)) && { sol: 1 as const }),
   };
   const content = eventContent(meta, slot.start, origin);
   const cal = calendar();
@@ -631,7 +654,7 @@ export async function staffCancel(code: unknown, reason: unknown, origin: string
   const message = [
     `Hola, ${meta.name}. Tuvimos que cancelar tu cita en AMARA del ${formatLongDate(localDate(event.start))} a las ${formatTime12(localTime(event.start))}`,
     `Motivo: ${motivo}`,
-    `Puedes elegir otro horario en ${origin}/reservar o escribirnos por WhatsApp al ${BUSINESS.phoneDisplay}.`,
+    `Puedes elegir otro horario en ${origin}/reservar o preguntarle a Alma, nuestra asistente, en la página.`,
     `Reserva ${formatCode(meta.code)}`,
   ].join("\n\n");
   await calendar().cancelEvent(event.id, motivo, message);
@@ -658,8 +681,43 @@ export async function markAttendance(code: unknown, attendance: unknown, por: st
   await record({ tipo: attendance, origen: "spa", meta, servicios: serviceNames(meta), cita: event.start, por });
 }
 
+/** El spa acepta una solicitud: la cita queda en firme y la persona recibe la confirmación. */
+export async function staffConfirm(code: unknown, origin: string, por: string): Promise<void> {
+  const { event, meta } = await findForStaff(code);
+  if (!meta.sol) return;
+  assertUpcoming(event);
+  const confirmed: BookingMeta = { ...meta, sol: undefined };
+  const content = eventContent(confirmed, event.start, origin);
+  const saved = await calendar().updateEvent(event.id, {
+    summary: content.summary,
+    descriptionText: content.text,
+    descriptionHtml: content.html,
+    start: event.start,
+    end: event.end,
+    attendee: guestOf(confirmed),
+    meta: confirmed,
+  });
+  await notifyOrInvite("confirmacion", saved, confirmed, origin);
+  await record({ tipo: "confirmada", origen: "spa", meta: confirmed, servicios: serviceNames(meta), cita: event.start, por });
+}
+
+export type PendingRequest = { code: string; name: string; services: string; date: string; label: string };
+
+/** Solicitudes por confirmar de los próximos 90 días, sin importar la semana que se vea. */
+export async function pendingRequests(): Promise<PendingRequest[]> {
+  const now = new Date();
+  const events = await calendar().listEvents(now, addMinutes(now, STAFF_RULES.maxDaysAhead * 1440));
+  return events
+    .filter((e) => e.booking?.sol && e.start > now)
+    .sort((a, b) => a.start.getTime() - b.start.getTime())
+    .map((e) => {
+      const date = localDate(e.start);
+      return { code: e.booking!.code, name: e.booking!.name, services: serviceNames(e.booking!), date, label: `${formatLongDate(date)}, ${formatTime12(localTime(e.start))}` };
+    });
+}
+
 /** Reserva ficticia para la vista previa de los correos y las pruebas. */
-export function sampleBooking(serviceIds: string[]): BookingView {
+export function sampleBooking(serviceIds: string[], extra: Partial<BookingMeta> = {}): BookingView {
   let offset = 0;
   const items = serviceIds.map((s) => {
     const item = { s, p: [BOOKABLE_TEAM[0].id], o: offset };
@@ -667,6 +725,6 @@ export function sampleBooking(serviceIds: string[]): BookingView {
     return item;
   });
   const start = toInstant(addDays(localDate(new Date()), 5), "11:00");
-  const meta: BookingMeta = { code: "EJEMPL22", name: "Camila Ejemplo", email: "camila@example.com", phone: "300 123 4567", items, c: new Date().toISOString() };
+  const meta: BookingMeta = { code: "EJEMPL22", name: "Camila Ejemplo", email: "camila@example.com", phone: "300 123 4567", items, c: new Date().toISOString(), ...extra };
   return toView({ id: "ejemplo", start, end: addMinutes(start, offset), allDay: false, free: false, booking: meta }, meta);
 }

@@ -1,14 +1,14 @@
 "use client";
 
 import Link from "next/link";
-import { SOCIAL, whatsappLink } from "@/content/business";
+import { SOCIAL } from "@/content/business";
 import { getService } from "@/content/services";
 import type { BookingView } from "@/lib/bookings";
 import { downloadIcs, googleCalendarUrl } from "@/lib/calendar-links";
 import { formatCOP } from "@/lib/pricing";
 import { formatTime12 } from "@/lib/time";
 import { Petals } from "../Petals";
-import { Calendar, Check, Download, GemHeart, SOCIAL_ICONS, WhatsApp } from "../icons";
+import { Calendar, Check, Download, GemHeart, SOCIAL_ICONS } from "../icons";
 
 export function BookingConfirmation({ booking, title = "¡Tu experiencia está reservada!" }: { booking: BookingView; title?: string }) {
   const event = {
@@ -32,10 +32,11 @@ export function BookingConfirmation({ booking, title = "¡Tu experiencia está r
             <span className="mx-auto inline-flex h-20 w-20 animate-fade-up items-center justify-center rounded-full bg-white shadow-lg ring-1 ring-mauve-400/50">
               <GemHeart className="h-11 w-11 text-mauve-500" strokeWidth={2.2} />
             </span>
-            <h2 className="mt-7 text-4xl leading-tight md:text-5xl">{title}</h2>
+            <h2 className="mt-7 text-4xl leading-tight md:text-5xl">{booking.pending ? "Recibimos tu solicitud" : title}</h2>
             <p className="mx-auto mt-4 max-w-md text-ink-soft">
-              Gracias, {booking.name.split(" ")[0]}. Te enviamos la confirmación a <strong className="font-medium text-wine-800">{booking.email}</strong>.
-              Te esperamos con todo listo para ti.
+              Gracias, {booking.name.split(" ")[0]}.{" "}
+              {booking.pending ? "Apartamos este horario y te confirmaremos la cita en" : "Te enviamos la confirmación a"}{" "}
+              <strong className="font-medium text-wine-800">{booking.email}</strong>.{!booking.pending && " Te esperamos con todo listo para ti."}
             </p>
             <div className="mx-auto mt-8 inline-flex flex-col items-center rounded-2xl border border-dashed border-mauve-500/60 bg-white/70 px-8 py-4">
               <span className="text-[0.65rem] uppercase tracking-[0.3em] text-ink-soft">Código de reserva</span>
@@ -56,9 +57,15 @@ export function BookingConfirmation({ booking, title = "¡Tu experiencia está r
             <div className="sm:text-right">
               <p className="eyebrow">Inversión</p>
               <p className="mt-2 font-sans font-semibold text-3xl text-wine-800">{formatCOP(booking.quote.total)}</p>
-              <p className="text-xs text-ink-soft">Pagas el día de tu cita</p>
+              <p className="text-xs text-ink-soft">{booking.plan ? "Valor total del plan" : "Pagas el día de tu cita"}</p>
             </div>
           </div>
+
+          {booking.plan && (
+            <p className="rounded-2xl bg-rose-50 px-5 py-4 text-sm leading-relaxed text-wine-800">
+              Es la primera sesión de tu plan <strong className="font-medium">{booking.plan.name}</strong>, que incluye {booking.plan.contents}. Ese día programamos contigo las siguientes. {booking.plan.terms}
+            </p>
+          )}
 
           <ul className="divide-y divide-sand-200 rounded-3xl bg-rose-50/60 px-6">
             {booking.items.map((i) => (
@@ -74,22 +81,14 @@ export function BookingConfirmation({ booking, title = "¡Tu experiencia está r
             ))}
           </ul>
 
-          <div className="grid gap-3 sm:grid-cols-3">
+          {!booking.pending && <div className="grid gap-3 sm:grid-cols-2">
             <a href={googleCalendarUrl(event)} target="_blank" rel="noopener noreferrer" className="btn btn-ghost !px-4 !text-[0.7rem]">
               <Calendar className="h-4 w-4" /> Google Calendar
             </a>
             <button type="button" onClick={() => downloadIcs(event)} className="btn btn-ghost !px-4 !text-[0.7rem]">
               <Download className="h-4 w-4" /> Outlook / iCal
             </button>
-            <a
-              href={whatsappLink(`Hola AMARA, acabo de reservar (código ${booking.codeDisplay}) para el ${booking.dateLabel} a las ${formatTime12(booking.time)}.`)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-ghost !px-4 !text-[0.7rem]"
-            >
-              <WhatsApp className="h-4 w-4" /> WhatsApp
-            </a>
-          </div>
+          </div>}
 
           {prep.length > 0 && (
             <div>

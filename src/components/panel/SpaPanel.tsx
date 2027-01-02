@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import type { PanelBlock, PanelBooking, PanelDay } from "@/lib/bookings";
+import type { PanelBlock, PanelBooking, PanelDay, PendingRequest } from "@/lib/bookings";
 import type { Novedad } from "@/lib/novedades";
 import { formatCOP } from "@/lib/pricing";
 import { addDays, formatLongDate, formatTime12, localDate, localTime } from "@/lib/time";
@@ -74,7 +74,7 @@ type DoneFor = Done | null | ((emailed: boolean) => Done);
 function Agenda() {
   const [from, setFrom] = useState(() => localDate(new Date()));
   const [version, setVersion] = useState(0);
-  const [loaded, setLoaded] = useState<{ key: string; days?: PanelDay[]; error?: string } | null>(null);
+  const [loaded, setLoaded] = useState<{ key: string; days?: PanelDay[]; pending?: PendingRequest[]; error?: string } | null>(null);
   const [done, setDone] = useState<Done | null>(null);
   const key = `${from}|${version}`;
   const today = localDate(new Date());
@@ -82,8 +82,8 @@ function Agenda() {
 
   useEffect(() => {
     let live = true;
-    api<{ days: PanelDay[] }>(`agenda?desde=${from}`)
-      .then(({ days }) => live && setLoaded({ key, days }))
+    api<{ days: PanelDay[]; pending: PendingRequest[] }>(`agenda?desde=${from}`)
+      .then(({ days, pending }) => live && setLoaded({ key, days, pending }))
       .catch((err) => live && setLoaded({ key, error: messageOf(err) }));
     return () => {
       live = false;
@@ -141,6 +141,24 @@ function Agenda() {
               </a>
             )}
           </div>
+        )}
+        {!!current?.pending?.length && (
+          <section aria-label="Solicitudes por confirmar" className="mt-6 rounded-[24px] bg-rose-100 p-5">
+            <h2 className="text-2xl">Por confirmar</h2>
+            <ul className="mt-2">
+              {current.pending.map((p) => (
+                <li key={p.code} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2 text-wine-800">
+                  <span>
+                    {p.name} · {p.services}
+                    <span className="block text-sm text-ink-soft">{p.label}</span>
+                  </span>
+                  <button type="button" onClick={() => move(p.date)} className={`${SMALL_BTN} bg-white`}>
+                    Ver ese día
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
         {current?.days && <p className="mt-6 text-sm text-ink-soft">{total === 0 ? "No hay citas en estos 7 días." : total === 1 ? "1 cita en estos 7 días." : `${total} citas en estos 7 días.`}</p>}
       </div>
@@ -237,6 +255,7 @@ function BookingCard({ b, onDone }: { b: PanelBooking; onDone: (done: Done | nul
           </span>
         </p>
         <div className="min-w-0">
+          {b.pending && <p className="mb-2 inline-block rounded-full bg-rose-100 px-3 py-1 text-sm text-wine-800">Solicitud por confirmar</p>}
           <h3 className="text-2xl leading-tight">{b.name}</h3>
           <ul className="mt-1 text-ink-soft">
             {b.items.map((i) => (
@@ -245,6 +264,7 @@ function BookingCard({ b, onDone }: { b: PanelBooking; onDone: (done: Done | nul
               </li>
             ))}
           </ul>
+          {b.plan && <p className="mt-2 text-wine-800">Plan {b.plan.name}: primera sesión. Programen ese día las siguientes.</p>}
           <p className="mt-2 text-sm text-ink-soft">
             {formatCOP(b.quote.total)} · Código {b.codeDisplay}
           </p>
@@ -272,6 +292,16 @@ function BookingCard({ b, onDone }: { b: PanelBooking; onDone: (done: Done | nul
               ))
             ) : (
               <>
+                {b.pending && (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => run({ accion: "confirmar" }, { text: `Confirmaste la cita de ${b.name}. Le enviamos la confirmación por correo.` })}
+                    className={`${SMALL_BTN} !border-wine-800 !bg-wine-800 !text-cream`}
+                  >
+                    Confirmar cita
+                  </button>
+                )}
                 <button type="button" aria-expanded={mode === "mover"} onClick={() => toggle("mover")} className={SMALL_BTN}>
                   Mover
                 </button>
@@ -418,6 +448,7 @@ const TIPOS: Record<Novedad["tipo"], string> = {
   reserva: "Nueva reserva",
   cambio: "Cambio de cita",
   cancelacion: "Cancelación",
+  confirmada: "Solicitud confirmada",
   asistio: "Asistió",
   "no-asistio": "No asistió",
 };

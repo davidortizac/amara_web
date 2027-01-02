@@ -87,10 +87,11 @@ export const BOOKABLE_TEAM = PROFESSIONALS.filter((p) => p.skills.length > 0);
 export const SOLO = BOOKABLE_TEAM.length === 1;
 
 /**
- * Un servicio se reserva en línea si hay suficientes profesionales para atenderlo.
- * Los rituales en pareja piden dos: con menos, se coordinan por WhatsApp.
+ * Un servicio se confirma al instante si hay suficientes profesionales para atenderlo.
+ * Los rituales en pareja piden dos: con menos, la reserva entra como solicitud, aparta
+ * el horario y el spa la confirma desde el panel.
  */
-export function bookableOnline(service: Pick<Service, "skill" | "professionalsRequired">): boolean {
+export function instantBooking(service: Pick<Service, "skill" | "professionalsRequired">): boolean {
   return professionalsFor(service.skill).length >= service.professionalsRequired;
 }
 

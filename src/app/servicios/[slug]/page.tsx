@@ -10,10 +10,10 @@ import { Reveal } from "@/components/Reveal";
 import { PlanCard } from "@/components/PlanCard";
 import { ServiceCard } from "@/components/ServiceCard";
 import { ArrowLeft, ArrowRight, Check, Clock, Diamond, Heart, Leaf, Shield, Sparkle, Users } from "@/components/icons";
-import { PAYMENT, POLICIES, SCHEDULE, whatsappLink } from "@/content/business";
+import { PAYMENT, POLICIES, SCHEDULE } from "@/content/business";
 import { careGuideFor } from "@/content/care";
 import { PLAN_HOW_TO, PLAN_TERMS, plansFor } from "@/content/plans";
-import { bookableOnline, professionalsFor } from "@/content/professionals";
+import { instantBooking, professionalsFor } from "@/content/professionals";
 import { getServiceBySlug, SERVICES } from "@/content/services";
 import { formatCOP } from "@/lib/pricing";
 import { serviceJsonLd, serviceSummary, serviceTitle } from "@/lib/seo";
@@ -42,7 +42,7 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
   const service = getServiceBySlug(slug);
   if (!service) notFound();
 
-  const online = bookableOnline(service);
+  const instant = instantBooking(service);
   const team = professionalsFor(service.skill);
   const plans = plansFor(service.id);
   const guide = careGuideFor(service);
@@ -88,15 +88,9 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
               </span>
             </div>
             <div className="mt-10 flex flex-wrap gap-4">
-              {online ? (
-                <Link href={`/reservar?servicios=${service.id}`} className="btn btn-primary">
-                  Reservar <ArrowRight className="h-4 w-4" />
-                </Link>
-              ) : (
-                <a href={whatsappLink(`Hola AMARA, quiero reservar: ${service.name}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-                  Reservar por WhatsApp
-                </a>
-              )}
+              <Link href={`/reservar?servicios=${service.id}`} className="btn btn-primary">
+                Reservar <ArrowRight className="h-4 w-4" />
+              </Link>
               <AskAlmaButton question={`Tengo preguntas sobre ${service.name}.`} />
             </div>
           </div>
@@ -172,20 +166,13 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
                 {formatDuration(service.durationMin)} · {service.guests === 2 ? "precio por pareja" : "precio por persona"}
               </p>
               <p className="mt-2 text-sm text-ink-soft">Reserva con al menos {service.minNoticeHours ?? SCHEDULE.minNoticeHours} horas de antelación.</p>
-              {online ? (
-                <>
-                  <Link href={`/reservar?servicios=${service.id}`} className="btn btn-primary mt-8 w-full">
-                    Reservar esta experiencia
-                  </Link>
-                  <Link href={`/reservar?servicios=${service.id}&paquete=1`} className="btn btn-ghost mt-3 w-full">
-                    Combinar con otro servicio
-                  </Link>
-                </>
-              ) : (
-                <a href={whatsappLink(`Hola AMARA, quiero reservar: ${service.name}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-8 w-full">
-                  Reservar por WhatsApp
-                </a>
-              )}
+              {!instant && <p className="mt-2 text-sm text-ink-soft">La atienden dos terapeutas: envías tu solicitud y te confirmamos por correo.</p>}
+              <Link href={`/reservar?servicios=${service.id}`} className="btn btn-primary mt-8 w-full">
+                Reservar esta experiencia
+              </Link>
+              <Link href={`/reservar?servicios=${service.id}&paquete=1`} className="btn btn-ghost mt-3 w-full">
+                Combinar con otro servicio
+              </Link>
               <div className="mauve-rule my-7" />
               <ul className="space-y-2 text-sm text-ink-soft">
                 {PAYMENT.methods.map((m) => (
@@ -214,7 +201,7 @@ export default async function ServicePage(props: PageProps<"/servicios/[slug]">)
                   </li>
                 ))}
               </ul>
-              {online && service.professionalsRequired === 2 && (
+              {instant && service.professionalsRequired === 2 && (
                 <p className="mt-5 text-sm text-ink-soft">Esta experiencia se realiza con dos terapeutas al mismo tiempo.</p>
               )}
             </Reveal>

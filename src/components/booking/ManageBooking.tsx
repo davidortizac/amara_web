@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
-import { POLICIES, SCHEDULE, whatsappLink } from "@/content/business";
+import { BUSINESS, POLICIES, SCHEDULE, whatsappLink } from "@/content/business";
 import type { BookingView } from "@/lib/bookings";
 import { formatCOP } from "@/lib/pricing";
 import { formatLongDate, formatTime12 } from "@/lib/time";
 import { AskAlmaButton } from "../AskAlma";
-import { Calendar, Close, GemHeart, WhatsApp } from "../icons";
+import { Calendar, Close, GemHeart, Mail } from "../icons";
 import { BookingConfirmation } from "./BookingConfirmation";
 import { DateTimePicker } from "./DateTimePicker";
 
@@ -144,9 +144,9 @@ export function ManageBooking() {
         <div className="space-y-4 md:col-span-2">
           <div className="rounded-[28px] bg-rose-50 p-7 ring-1 ring-rose-200">
             <p className="font-display text-xl text-wine-800">¿No encuentras tu código?</p>
-            <p className="mt-2 text-sm text-ink-soft">Está en el correo de confirmación. También podemos ayudarte por WhatsApp.</p>
-            <a href={whatsappLink("Hola AMARA, necesito ayuda con mi reserva.")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-5 w-full !text-[0.7rem]">
-              <WhatsApp className="h-4 w-4" /> Escribir por WhatsApp
+            <p className="mt-2 text-sm text-ink-soft">Está en el correo que te enviamos al reservar. Revisa también la carpeta de spam.</p>
+            <a href={`mailto:${BUSINESS.email}?subject=${encodeURIComponent("No encuentro mi código de reserva")}`} className="btn btn-ghost mt-5 w-full !text-[0.7rem]">
+              <Mail className="h-4 w-4" /> Pedirlo por correo
             </a>
           </div>
           <div className="rounded-[28px] bg-white p-7 ring-1 ring-sand-200">
@@ -164,7 +164,7 @@ export function ManageBooking() {
       <div className="overflow-hidden rounded-[32px] bg-white shadow-[0_30px_70px_-45px_rgba(135,50,84,0.55)] ring-1 ring-sand-200">
         <div className="flex flex-col gap-4 bg-gradient-to-br from-wine-900 to-wine-800 px-8 py-7 text-cream sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="text-[0.65rem] uppercase tracking-[0.3em] text-mauve-300">Reserva {booking.codeDisplay}</p>
+            <p className="text-[0.65rem] uppercase tracking-[0.3em] text-mauve-300">{booking.pending ? "Solicitud por confirmar" : "Reserva"} {booking.codeDisplay}</p>
             <p className="mt-2 font-display text-3xl">{booking.dateLabel}</p>
             <p className="text-rose-100/85">
               {formatTime12(booking.time)} – {formatTime12(booking.endTime)}

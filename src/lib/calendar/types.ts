@@ -18,6 +18,10 @@ export type BookingMeta = {
   c: string;
   /** 1 = la página envía los correos al cliente; si falta, los envía el calendario (invitado). */
   m?: 1;
+  /** Plan de varias sesiones: esta cita es la primera. */
+  plan?: string;
+  /** 1 = solicitud que el spa todavía no confirma. */
+  sol?: 1;
   /** Asistencia, marcada desde el panel del spa. */
   st?: Attendance;
 };

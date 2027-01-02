@@ -83,7 +83,7 @@ export default function CuidadosPage() {
           </CareArticle>
         ))}
 
-        <MedicalSigns info={MEDICAL_SIGNS} whatsappText="Hola AMARA, tengo una duda sobre mi recuperación después de un ritual facial." />
+        <MedicalSigns info={MEDICAL_SIGNS} question="Tengo una duda sobre mi recuperación después de un ritual facial." />
       </div>
 
       <section className="px-5 md:px-8">

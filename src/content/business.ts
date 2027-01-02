@@ -16,7 +16,7 @@ export const BUSINESS = {
   // TODO(propietario): barrio o sector, p. ej. "Laureles". Se muestra junto a la ciudad.
   area: "",
   // La dirección exacta no se publica, por decisión del propietario.
-  address: "Medellín, Colombia. Te compartimos la ubicación exacta por WhatsApp",
+  address: "Medellín, Colombia. Te compartimos la ubicación exacta antes de tu cita",
   mapsUrl: "",
   phoneDisplay: "+57 3053422547",
   /** Solo dígitos, con indicativo de país. Se usa para enlaces de WhatsApp. */
@@ -114,7 +114,7 @@ export const PAYMENT = {
     {
       id: "transferencia",
       label: "Transferencia o billetera digital",
-      detail: "Transferencia bancaria, Nequi o Daviplata. Te enviamos los datos por WhatsApp al confirmar.",
+      detail: "Transferencia bancaria, Nequi o Daviplata. Te damos los datos en el spa, el día de tu cita.",
     },
   ],
   // TODO(propietario): si se exige abono para ciertos servicios, indicarlo aquí.
@@ -124,7 +124,7 @@ export const PAYMENT = {
 
 export const POLICIES = {
   cancellation:
-    `Puedes cancelar o reprogramar sin costo hasta ${SCHEDULE.changeDeadlineHours} horas antes de tu cita desde “Mis reservas” o escribiéndonos por WhatsApp.`,
+    `Puedes cancelar o reprogramar sin costo hasta ${SCHEDULE.changeDeadlineHours} horas antes de tu cita desde “Mis reservas”.`,
   lateArrival:
     "Si llegas tarde haremos lo posible por atenderte completo; si la agenda no lo permite, la sesión terminará a la hora prevista.",
   minimumAge: "Los servicios están dirigidos a mayores de 18 años. Menores deben venir acompañados de un adulto responsable.",
@@ -135,11 +135,11 @@ export const POLICIES = {
 export const FAQS = [
   {
     q: "¿Dónde está AMARA?",
-    a: `Estamos en ${PLACE}. Atendemos solo con cita y te compartimos la ubicación exacta por WhatsApp.`,
+    a: `Estamos en ${PLACE}. Atendemos solo con cita y te compartimos la ubicación exacta antes de ella.`,
   },
   {
     q: "¿Cómo reservo mi cita?",
-    a: "Desde la sección Reservar eliges uno o varios servicios, el día y la hora. La cita queda confirmada al instante y te llega la confirmación a tu correo.",
+    a: "Desde la sección Reservar eliges uno o varios servicios, el día y la hora. La cita queda confirmada al instante y te llega la confirmación a tu correo. Los rituales en pareja se solicitan igual y te los confirmamos por correo.",
   },
   {
     q: "¿Puedo combinar varios servicios en una misma visita?",
@@ -155,15 +155,15 @@ export const FAQS = [
   },
   {
     q: "¿Puedo cancelar o cambiar mi cita?",
-    a: `Claro. Hasta ${SCHEDULE.changeDeadlineHours} horas antes, sin costo, desde Mis reservas con tu código y correo, o escribiéndonos por WhatsApp.`,
+    a: `Claro. Hasta ${SCHEDULE.changeDeadlineHours} horas antes, sin costo, desde Mis reservas con tu código y correo.`,
   },
   {
     q: "¿Tienen planes de varias sesiones?",
-    a: "Sí. Hay planes faciales y de moldeo corporal con un valor preferencial. Se compran por WhatsApp y cada sesión se agenda en una fecha distinta. Los de moldeo se pueden pagar en dos cuotas y tienen una vigencia de 3 meses.",
+    a: "Sí. Hay planes faciales y de moldeo corporal con un valor preferencial. Elige el tuyo en Reservar y agenda la primera sesión; las siguientes se programan con el equipo en esa visita. Los de moldeo se pueden pagar en dos cuotas y tienen una vigencia de 3 meses.",
   },
   {
     q: "¿Con cuánta anticipación debo reservar?",
-    a: `Con mínimo ${SCHEDULE.minNoticeHours} horas, y puedes agendar hasta con un mes de anticipación. Los rituales en pareja se coordinan por WhatsApp.`,
+    a: `Con mínimo ${SCHEDULE.minNoticeHours} horas, y puedes agendar hasta con un mes de anticipación. Los rituales en pareja se solicitan en la misma página y te confirmamos por correo.`,
   },
   {
     q: "¿Los tratamientos con microagujas o aparatología tienen requisitos?",

@@ -1,7 +1,7 @@
-import { whatsappLink } from "@/content/business";
+import Link from "next/link";
 import { planContents, planListPrice, planSavings, type Plan } from "@/content/plans";
 import { formatCOP } from "@/lib/pricing";
-import { WhatsApp } from "./icons";
+import { ArrowRight } from "./icons";
 
 export function PlanCard({ plan }: { plan: Plan }) {
   return (
@@ -14,14 +14,9 @@ export function PlanCard({ plan }: { plan: Plan }) {
         <p className="mt-1 text-sm text-ink-soft">
           <s>{formatCOP(planListPrice(plan))}</s> · ahorras {formatCOP(planSavings(plan))}
         </p>
-        <a
-          href={whatsappLink(`Hola AMARA, quiero información del plan ${plan.name} (${formatCOP(plan.price)}).`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-ghost mt-5 w-full"
-        >
-          <WhatsApp className="h-4 w-4" /> Quiero este plan
-        </a>
+        <Link href={`/reservar?plan=${plan.id}`} className="btn btn-ghost mt-5 w-full">
+          Quiero este plan <ArrowRight className="h-4 w-4" />
+        </Link>
       </div>
     </article>
   );

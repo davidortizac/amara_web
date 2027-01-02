@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { AskAlmaButton } from "@/components/AskAlma";
 import { CareArticle, GUIDE_CHIP, GuideSwitch, MedicalSigns } from "@/components/CareGuide";
 import { JsonLd } from "@/components/JsonLd";
 import { Petals } from "@/components/Petals";
 import { Reveal } from "@/components/Reveal";
-import { ArrowRight, WhatsApp } from "@/components/icons";
-import { whatsappLink } from "@/content/business";
+import { ArrowRight } from "@/components/icons";
+import { AskAlmaButton } from "@/components/AskAlma";
 import { BODY_GUIDES, BODY_MEDICAL_SIGNS } from "@/content/care";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
@@ -77,14 +76,14 @@ export default function CuidadoCorporalPage() {
             {guide.id === "drenaje-linfatico" && (
               <p className="max-w-2xl leading-relaxed text-ink-soft">
                 ¿Vienes de una cirugía? Necesitas la autorización de tu cirujano.{" "}
-                <a href={whatsappLink("Hola AMARA, quiero consultar por drenaje linfático después de una cirugía.")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-wine-800 underline decoration-mauve-400 underline-offset-4 hover:text-plum">
-                  <WhatsApp className="h-4 w-4" /> Consúltanos antes de reservar
-                </a>
+                <AskAlmaButton question="Quiero consultar por drenaje linfático después de una cirugía." className="inline-flex items-center gap-1.5 text-wine-800 underline decoration-mauve-400 underline-offset-4 hover:text-plum">
+                  Consúltalo con Alma antes de reservar
+                </AskAlmaButton>
               </p>
             )}
           </CareArticle>
         ))}
-        <MedicalSigns info={BODY_MEDICAL_SIGNS} whatsappText="Hola AMARA, tengo una duda sobre mi recuperación después de una sesión corporal." />
+        <MedicalSigns info={BODY_MEDICAL_SIGNS} question="Tengo una duda sobre mi recuperación después de una sesión corporal." />
       </div>
 
       <section className="px-5 md:px-8">

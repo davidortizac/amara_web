@@ -27,6 +27,16 @@ describe("correos al cliente", () => {
     expect(m.ics).toBeUndefined();
   });
 
+  it("la solicitud no promete una cita en firme y el plan muestra su valor", () => {
+    const s = bookingMail("solicitud", sampleBooking(["hechizo-herbal"], { sol: 1 }), ORIGIN);
+    expect(s.subject).toContain("Recibimos tu solicitud");
+    expect(s.html).toContain("todavía no es una cita confirmada");
+    expect(s.html).not.toContain("calendar.google.com");
+    expect(s.ics).toBeUndefined();
+    const p = bookingMail("confirmacion", sampleBooking(["silueta-definida"], { plan: "silueta-5" }), ORIGIN);
+    for (const part of ["575.000", "primera sesión de tu plan", "dos cuotas"]) expect(p.html).toContain(part);
+  });
+
   it("arma un mensaje válido y rechaza destinatarios alterados", () => {
     const mime = buildMime("ana@example.com", bookingMail("confirmacion", b, ORIGIN));
     expect(mime).toMatch(/^From: AMARA Spa <contacto@amaraspa\.com\.co>\r\nTo: ana@example\.com\r\n/);

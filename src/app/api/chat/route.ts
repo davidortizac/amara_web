@@ -17,10 +17,10 @@ type StreamEvent =
   | { type: "done" }
   | { type: "error"; message: string };
 
-const FALLBACK_MESSAGE = `En este momento no puedo responder por aquí. Escríbenos por WhatsApp al ${BUSINESS.phoneDisplay} y con gusto te atendemos, o reserva directamente en [Reservar](/reservar). 🤍`;
+const FALLBACK_MESSAGE = `En este momento no puedo responder por aquí. Puedes reservar directamente en [Reservar](/reservar) o intentar de nuevo en unos minutos. Si es urgente, escríbenos por WhatsApp al ${BUSINESS.phoneDisplay}. 🤍`;
 
 const LIMIT_MESSAGES: Record<LimitReason, string> = {
-  visitante: `Por hoy llegamos al máximo de mensajes de este chat. Escríbenos por WhatsApp al ${BUSINESS.phoneDisplay} y seguimos ayudándote, o reserva en [Reservar](/reservar). 🤍`,
+  visitante: `Por hoy llegamos al máximo de mensajes de este chat. Puedes reservar en [Reservar](/reservar) y mañana seguimos conversando. Si es urgente, escríbenos por WhatsApp al ${BUSINESS.phoneDisplay}. 🤍`,
   presupuesto: FALLBACK_MESSAGE,
   "sin-control": FALLBACK_MESSAGE,
 };
