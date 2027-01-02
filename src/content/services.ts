@@ -386,8 +386,8 @@ export const SERVICES: Service[] = [
     guests: 2,
     professionalsRequired: 2,
     skill: "masaje",
-    image: "/images/pareja-pindas.jpg",
-    imageAlt: "Mano sosteniendo una pinda de tela rellena de hierbas, con tallos de limoncillo",
+    image: "/images/pareja-masaje-pindas.jpg",
+    imageAlt: "Manos de una terapeuta aplican dos pindas de hierbas calientes durante un masaje",
     includes: [
       "Cabina privada para dos",
       "Prueba de temperatura de las pindas",
