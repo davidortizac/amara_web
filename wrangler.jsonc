@@ -10,7 +10,7 @@
     { "pattern": "www.amaraspa.com.co", "custom_domain": true }
   ],
   "workers_dev": false,
-  // Cada 15 minutos: recordatorios de cita por WhatsApp (worker.mjs).
+  // Cada 15 minutos: recordatorios de cita por correo (worker.mjs).
   "triggers": { "crons": ["*/15 * * * *"] },
   "assets": {
     "directory": ".open-next/assets",

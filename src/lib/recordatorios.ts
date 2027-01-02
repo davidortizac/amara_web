@@ -1,13 +1,13 @@
 import "server-only";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { REMINDERS } from "@/content/business";
-import { manageToken } from "./bookings";
+import { viewOf } from "./bookings";
 import { calendar, type BookingMeta, type CalendarEvent } from "./calendar";
-import { addDays, addMinutes, formatLongDate, formatTime12, localDate, localTime, toInstant } from "./time";
-import { sendTemplate, whatsappEnabled } from "./whatsapp";
+import { addDays, addMinutes, localDate, toInstant } from "./time";
+import { mailEnabled, sendBookingMail } from "./mail";
 
 /**
- * Recordatorios de cita por WhatsApp: el día anterior y dos horas antes. Una tarea
+ * Recordatorios de cita por correo: el día anterior y dos horas antes. Una tarea
  * programada revisa la agenda cada 15 minutos. La clave de cada envío incluye la hora
  * de la cita: no se repite, y si la cita se mueve se recuerda la nueva hora.
  */
@@ -67,23 +67,23 @@ function prepare(db: D1Database) {
   return ready;
 }
 
-/** Aparta el envío de forma atómica: solo una ejecución puede enviarlo. */
-async function claim(clave: string): Promise<boolean> {
+/** Aparta el envío de forma atómica: solo una ejecución puede enviarlo. Devuelve el número de intento, o 0. */
+async function claim(clave: string): Promise<number> {
   const db = database();
   if (!db) {
     const row = memory.get(clave);
-    if (row && (row.estado !== "reintentar" || row.intentos >= MAX_TRIES)) return false;
+    if (row && (row.estado !== "reintentar" || row.intentos >= MAX_TRIES)) return 0;
     memory.set(clave, { clave, estado: "enviando", detalle: null, intentos: (row?.intentos ?? 0) + 1 });
-    return true;
+    return memory.get(clave)!.intentos;
   }
   await prepare(db);
   const row = await db
     .prepare(
-      "INSERT INTO recordatorios (clave, estado, intentos, fecha) VALUES (?1, 'enviando', 1, ?2) ON CONFLICT (clave) DO UPDATE SET estado = 'enviando', intentos = intentos + 1 WHERE estado = 'reintentar' AND intentos < ?3 RETURNING clave",
+      "INSERT INTO recordatorios (clave, estado, intentos, fecha) VALUES (?1, 'enviando', 1, ?2) ON CONFLICT (clave) DO UPDATE SET estado = 'enviando', intentos = intentos + 1 WHERE estado = 'reintentar' AND intentos < ?3 RETURNING intentos",
     )
     .bind(clave, new Date().toISOString(), MAX_TRIES)
-    .first();
-  return row !== null;
+    .first<{ intentos: number }>();
+  return row?.intentos ?? 0;
 }
 
 async function settle(clave: string, estado: ReminderState, detalle: string | null) {
@@ -114,29 +114,17 @@ export async function remindersFor(bookings: { code: string; start: Date }[]): P
 
 /* ------------------------------------------------------------------ */
 
-function send({ tipo, event, meta }: Due) {
-  const first = meta.name.split(" ")[0];
-  const time = formatTime12(localTime(event.start));
-  // El texto vive en las plantillas aprobadas por Meta (ver README → Recordatorios).
-  return tipo === "dia-antes"
-    ? sendTemplate(meta.phone, REMINDERS.templates["dia-antes"], [first, formatLongDate(localDate(event.start)).toLowerCase(), time], `${meta.code}${manageToken(meta.code)}`)
-    : sendTemplate(meta.phone, REMINDERS.templates["dos-horas"], [first, time]);
-}
-
-export async function runReminders(now = new Date()): Promise<{ activo: boolean; enviados: number; fallidos: number }> {
-  const result = { activo: whatsappEnabled(), enviados: 0, fallidos: 0 };
+export async function runReminders(origin: string, now = new Date()): Promise<{ activo: boolean; enviados: number; fallidos: number }> {
+  const result = { activo: mailEnabled(), enviados: 0, fallidos: 0 };
   if (!result.activo) return result;
   const events = await calendar().listEvents(now, toInstant(addDays(localDate(now), 2)));
   for (const due of dueReminders(events, now)) {
     const clave = keyOf(due.tipo, due.meta.code, due.event.start);
-    if (!(await claim(clave))) continue;
-    const r = await send(due);
-    if (r.ok) result.enviados++;
-    else {
-      result.fallidos++;
-      console.error("[recordatorios]", due.tipo, r.error);
-    }
-    await settle(clave, r.ok ? "enviado" : r.retry ? "reintentar" : "fallo", r.ok ? null : r.error);
+    const attempt = await claim(clave);
+    if (!attempt) continue;
+    const ok = await sendBookingMail(due.tipo, viewOf(due.event, due.meta), origin);
+    result[ok ? "enviados" : "fallidos"]++;
+    await settle(clave, ok ? "enviado" : attempt < MAX_TRIES ? "reintentar" : "fallo", ok ? null : "El correo no salió");
   }
   return result;
 }

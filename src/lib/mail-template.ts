@@ -10,7 +10,7 @@ import { formatTime12 } from "./time";
  * Correos de AMARA al cliente. Usan tablas y estilos en línea porque Gmail y
  * Outlook ignoran las hojas de estilo. Nunca incluyen las notas de salud.
  */
-export type MailKind = "confirmacion" | "solicitud" | "cambio" | "cancelacion";
+export type MailKind = "confirmacion" | "solicitud" | "cambio" | "cancelacion" | "dia-antes" | "dos-horas";
 export type Mail = { subject: string; html: string; text: string; ics?: string };
 
 const WINE = "#873254";
@@ -42,14 +42,18 @@ const COPY: Record<MailKind, { subject: string; title: string; lead: string }> =
   confirmacion: { subject: "Tu cita está confirmada", title: "Tu cita está confirmada", lead: "Ya tenemos tu espacio reservado. Aquí está todo lo que necesitas antes de venir." },
   solicitud: { subject: "Recibimos tu solicitud", title: "Recibimos tu solicitud", lead: "Apartamos este horario para ustedes. Revisamos la disponibilidad del equipo y te confirmamos por correo; todavía no es una cita confirmada." },
   cambio: { subject: "Tu cita cambió de horario", title: "Tu cita cambió de horario", lead: "Estos son los nuevos datos de tu cita. Si la habías agregado a tu calendario, actualízala." },
+  "dia-antes": { subject: "Mañana es tu cita", title: "Mañana es tu cita", lead: "Te esperamos mañana en AMARA Spa. Esto es lo que conviene tener en cuenta antes de venir." },
+  "dos-horas": { subject: "Tu cita es hoy", title: "Tu cita es hoy", lead: "Ya casi es hora: te esperamos en AMARA Spa." },
   cancelacion: { subject: "Tu cita fue cancelada", title: "Tu cita fue cancelada", lead: "Esta cita ya no está en nuestra agenda. Si la habías agregado a tu calendario, puedes borrarla." },
 };
 
 export function bookingMail(kind: MailKind, b: BookingView, origin: string, reason?: string): Mail {
   const copy = COPY[kind];
   const active = kind !== "cancelacion";
-  const firm = active && kind !== "solicitud";
-  const payment = b.plan ? `Pagas en el spa. ${b.plan.terms}` : firm ? PAYMENT.depositText : "Sin anticipo. Pagas el día de tu cita.";
+  const firm = kind === "confirmacion" || kind === "cambio";
+  const soon = kind === "dos-horas";
+  const place = soon || kind === "dia-antes" ? "¿Aún no tienes la ubicación exacta? Responde este correo y te la enviamos" : BUSINESS.address;
+  const payment = b.plan ? `Pagas en el spa. ${b.plan.terms}` : firm ? PAYMENT.depositText : kind !== "solicitud" ? "Pagas en el spa." : "Sin anticipo. Pagas el día de tu cita.";
   const planText = b.plan && `Es la primera sesión de tu plan ${b.plan.name}, que incluye ${b.plan.contents}. Ese día programamos contigo las siguientes.`;
   const first = b.name.split(" ")[0];
   const services = b.items.map((i) => getService(i.serviceId)).filter((s) => s !== undefined);
@@ -90,14 +94,16 @@ export function bookingMail(kind: MailKind, b: BookingView, origin: string, reas
       "padding-top:36px;",
     ),
     row(
-      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff5f0;border-radius:20px"><tr><td style="padding:22px 24px"><p style="margin:0;${SERIF};font-size:23px;line-height:1.3;color:${WINE}">${esc(b.dateLabel)}</p><p style="margin:4px 0 0;${SANS};font-size:16px;line-height:1.5;color:${INK}">${formatTime12(b.time)} a ${formatTime12(b.endTime)}</p>${active ? `<p style="margin:10px 0 0;${SANS};font-size:14px;line-height:1.5;color:${SOFT}">${esc(BUSINESS.address)}.</p>` : ""}<p style="margin:16px 0 0;padding-top:16px;border-top:1px solid #f0c9c4;${SANS};font-size:14px;color:${SOFT}">Código de reserva<br><strong style="font-size:24px;letter-spacing:2px;color:${WINE}">${b.codeDisplay}</strong></p></td></tr></table>`,
+      `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#fff5f0;border-radius:20px"><tr><td style="padding:22px 24px"><p style="margin:0;${SERIF};font-size:23px;line-height:1.3;color:${WINE}">${esc(b.dateLabel)}</p><p style="margin:4px 0 0;${SANS};font-size:16px;line-height:1.5;color:${INK}">${formatTime12(b.time)} a ${formatTime12(b.endTime)}</p>${active ? `<p style="margin:10px 0 0;${SANS};font-size:14px;line-height:1.5;color:${SOFT}">${esc(place)}.</p>` : ""}<p style="margin:16px 0 0;padding-top:16px;border-top:1px solid #f0c9c4;${SANS};font-size:14px;color:${SOFT}">Código de reserva<br><strong style="font-size:24px;letter-spacing:2px;color:${WINE}">${b.codeDisplay}</strong></p></td></tr></table>`,
       "padding-top:12px;",
     ),
     row(
       `${heading(active ? "Tu sesión" : "La sesión cancelada")}<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${sessions}${active ? `${discount}<tr><td style="padding:14px 0 0;border-top:1px solid #d3a5ae;${SANS};font-size:16px;font-weight:600;color:${INK}">Total</td><td align="right" style="padding:14px 0 0;border-top:1px solid #d3a5ae;${SANS};font-size:20px;font-weight:600;color:${WINE};white-space:nowrap">${formatCOP(b.quote.total)}</td></tr>` : ""}</table>${active && planText ? para(esc(planText), "margin-top:12px;font-size:14px") : ""}${active ? para(esc(payment), "margin-top:12px;font-size:14px") : ""}`,
     ),
   ];
-  if (active) {
+  if (soon) {
+    body.push(row(`${heading("¿Tienes un imprevisto?")}${para(`${link(whatsapp, "Escríbenos por WhatsApp")} y te ayudamos.`, "font-size:14px")}`));
+  } else if (active) {
     if (firm) body.push(row(`${heading("Agrégala a tu calendario")}${button(calendarUrl, "Agregar a Google Calendar")}${para("¿Usas iPhone u Outlook? Abre el archivo adjunto <strong>reserva-amara.ics</strong>.", "font-size:14px")}`));
     body.push(
       row(
@@ -131,13 +137,13 @@ ${body.join("\n")}
     copy.title,
     `Hola, ${first}. ${copy.lead}`,
     reason && `Motivo: ${reason}`,
-    `${when}\n${active ? `${BUSINESS.address}\n` : ""}Código de reserva: ${b.codeDisplay}`,
+    `${when}\n${active ? `${place}\n` : ""}Código de reserva: ${b.codeDisplay}`,
     b.items.map((i) => `- ${formatTime12(i.time)}: ${i.name}, con ${i.professionals.join(" y ")}`).join("\n"),
     active && `Total: ${formatCOP(b.quote.total)}. ${payment}`,
     active && planText,
     firm && `Agregar a Google Calendar: ${calendarUrl}`,
-    active && `Antes de tu cita:\n${prep.map((p) => `- ${p}`).join("\n")}`,
-    active ? `Modificar o cancelar: ${manage}\n${change} ${late}: ${BUSINESS.phoneDisplay}.` : `Elegir otro horario: ${origin}/reservar`,
+    active && !soon && `Antes de tu cita:\n${prep.map((p) => `- ${p}`).join("\n")}`,
+    soon ? `¿Tienes un imprevisto? Escríbenos por WhatsApp: ${BUSINESS.phoneDisplay}.` : active ? `Modificar o cancelar: ${manage}\n${change} ${late}: ${BUSINESS.phoneDisplay}.` : `Elegir otro horario: ${origin}/reservar`,
     `Tu salud. ${health}`,
     `Tus datos personales. ${data} ${origin}/privacidad`,
     `AMARA Spa · ${BUSINESS.city} · ${BUSINESS.email}`,

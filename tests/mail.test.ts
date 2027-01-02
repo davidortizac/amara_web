@@ -37,6 +37,16 @@ describe("correos al cliente", () => {
     for (const part of ["575.000", "primera sesión de tu plan", "dos cuotas"]) expect(p.html).toContain(part);
   });
 
+  it("los recordatorios: el del día anterior permite cambiar la cita; el de dos horas antes no", () => {
+    const d = bookingMail("dia-antes", b, ORIGIN);
+    expect(d.subject).toContain("Mañana es tu cita");
+    for (const part of ["Antes de tu cita", "/mis-reservas?codigo=EJEMPL22&amp;t=", "EJEM-PL22"]) expect(d.html).toContain(part);
+    const h = bookingMail("dos-horas", b, ORIGIN);
+    expect(h.subject).toContain("Tu cita es hoy");
+    expect(h.html + h.text).not.toContain("/mis-reservas");
+    expect(d.ics ?? h.ics).toBeUndefined();
+  });
+
   it("arma un mensaje válido y rechaza destinatarios alterados", () => {
     const mime = buildMime("ana@example.com", bookingMail("confirmacion", b, ORIGIN));
     expect(mime).toMatch(/^From: AMARA Spa <contacto@amaraspa\.com\.co>\r\nTo: ana@example\.com\r\n/);

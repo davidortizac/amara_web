@@ -291,6 +291,9 @@ function toView(event: CalendarEvent, meta: BookingMeta): BookingView {
   };
 }
 
+/** Datos de una cita de la agenda, para los recordatorios. */
+export const viewOf = (event: CalendarEvent, meta: BookingMeta) => toView(event, meta);
+
 /* ------------------------------------------------------------------ */
 /* Evento de calendario                                                */
 /* ------------------------------------------------------------------ */

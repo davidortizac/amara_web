@@ -554,7 +554,7 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 3. La cita se crea en el calendario del propietario y el cliente recibe la confirmación por correo, con su código, el valor, la preparación y el botón para modificarla o cancelarla.
 4. Puedes cancelar o reprogramar sin costo hasta 8 horas antes de tu cita desde “Mis reservas”.
 5. El spa recibe un aviso en Google Calendar por cada reserva, cambio o cancelación hecha en la web.
-6. Cuando se active WhatsApp, la persona recibe un recordatorio el día anterior y otro 2 horas antes. Mientras tanto, el equipo puede usar **Recordar cita** en `/panel`.
+6. La persona recibe un recordatorio por correo el día anterior y otro 2 horas antes. En `/panel` se ve si salieron; si alguno falla, el equipo usa **Recordar cita**.
 
 ### Gestión desde el spa (`/panel`)
 

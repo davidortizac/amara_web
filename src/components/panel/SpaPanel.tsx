@@ -276,7 +276,7 @@ function BookingCard({ b, reminders, onDone }: { b: PanelBooking; reminders?: Re
           {reminders?.map((r) => (
             <p key={r.tipo} className={`mt-1 text-sm ${r.estado === "fallo" ? "text-wine-800" : "text-ink-soft"}`}>
               {REMINDER[r.tipo]}: {REMINDER_STATE[r.estado]}
-              {r.estado === "fallo" && `. ${r.detalle}. Escríbele con el botón.`}
+              {r.estado === "fallo" && ". Escríbele con el botón."}
             </p>
           ))}
           {b.notes && (

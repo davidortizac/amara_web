@@ -76,7 +76,7 @@ export const SCHEDULE = {
   extraClosedDates: [] as string[],
 } as const;
 
-/** Recordatorios de cita por WhatsApp (ver README → Recordatorios por WhatsApp). */
+/** Recordatorios de cita por correo (ver README → Recordatorios por correo). */
 export const REMINDERS = {
   /** El del día anterior sale entre estas horas, también los domingos para las citas del lunes. */
   dayBeforeFrom: "10:00",
@@ -86,8 +86,6 @@ export const REMINDERS = {
   hoursBefore: 2,
   /** Con menos minutos que estos ya no se envía. */
   lastMinutes: 45,
-  /** Nombres de las plantillas aprobadas en Meta. */
-  templates: { "dia-antes": "recordatorio_dia_antes", "dos-horas": "recordatorio_dos_horas" },
 } as const;
 
 /**

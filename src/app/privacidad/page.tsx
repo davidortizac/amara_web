@@ -40,7 +40,7 @@ export default function PrivacidadPage() {
 
       <h2>3. Finalidades</h2>
       <ul>
-        <li>Agendar, confirmar, reprogramar y cancelar tus citas, y enviarte la confirmación, los avisos y los recordatorios de tu cita por correo y WhatsApp.</li>
+        <li>Agendar, confirmar, reprogramar y cancelar tus citas, y enviarte la confirmación, los avisos y los recordatorios de tu cita por correo.</li>
         <li>Adaptar el servicio a tus condiciones de salud y cuidar tu bienestar durante la sesión.</li>
         <li>Responder tus preguntas por el chat, WhatsApp, correo o teléfono.</li>
         <li>Emitir la factura electrónica cuando la solicites.</li>
@@ -66,7 +66,7 @@ export default function PrivacidadPage() {
       <p>
         Para prestar el servicio usamos proveedores tecnológicos que actúan como encargados del tratamiento y pueden
         almacenar información fuera de Colombia, con estándares de seguridad adecuados: el servicio de calendario donde se
-        registran las citas (Google o Microsoft), la infraestructura de alojamiento, seguridad y medición de visitas del sitio (Cloudflare), el servicio que entrega los recordatorios por WhatsApp (Meta) y el
+        registran las citas (Google o Microsoft), la infraestructura de alojamiento, seguridad y medición de visitas del sitio (Cloudflare) y el
         proveedor de inteligencia artificial del asistente. Al aceptar esta política autorizas dicha transmisión para las
         finalidades aquí descritas.
       </p>
