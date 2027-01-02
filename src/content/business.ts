@@ -139,7 +139,7 @@ export const FAQS = [
   },
   {
     q: "¿Cómo reservo mi cita?",
-    a: "Desde la sección Reservar eliges uno o varios servicios, el día y la hora. La cita queda confirmada al instante y te llega la invitación a tu correo.",
+    a: "Desde la sección Reservar eliges uno o varios servicios, el día y la hora. La cita queda confirmada al instante y te llega la confirmación a tu correo.",
   },
   {
     q: "¿Puedo combinar varios servicios en una misma visita?",

@@ -53,7 +53,7 @@ export type DayAvailability = {
   slots: Slot[];
 };
 
-export type ScheduleRules = typeof SCHEDULE;
+export type ScheduleRules = Omit<typeof SCHEDULE, "minNoticeHours" | "maxDaysAhead"> & { minNoticeHours: number; maxDaysAhead: number };
 
 export function visitDuration(items: VisitItem[]): number {
   return items.reduce((sum, i) => sum + i.service.durationMin, 0);

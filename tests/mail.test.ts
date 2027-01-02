@@ -1,0 +1,48 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { sampleBooking } from "@/lib/bookings";
+import { buildMime, sendBookingMail } from "@/lib/mail";
+import { bookingMail } from "@/lib/mail-template";
+
+const ORIGIN = "https://amaraspa.com.co";
+const b = sampleBooking(["purificacion-profunda", "pura-calma"]);
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.unstubAllGlobals();
+});
+
+describe("correos al cliente", () => {
+  it("la confirmación trae sesión, valor, código, preparación, gestión, calendario y avisos legales", () => {
+    const m = bookingMail("confirmacion", b, ORIGIN);
+    for (const part of ["EJEM-PL22", "330.000", "/mis-reservas?codigo=EJEMPL22&amp;t=", "calendar.google.com", "Antes de tu cita", "Ley 1581", "embarazo", "Lina Marcela Ortiz"]) expect(m.html).toContain(part);
+    for (const part of ["EJEM-PL22", "/mis-reservas?codigo=EJEMPL22&t=", "Ley 1581"]) expect(m.text).toContain(part);
+    expect(m.ics).toContain("BEGIN:VEVENT");
+    for (const line of m.ics!.split("\r\n")) expect(Buffer.byteLength(line)).toBeLessThanOrEqual(75);
+  });
+
+  it("la cancelación muestra el motivo, sin calendario ni gestión, y escapa el contenido", () => {
+    const m = bookingMail("cancelacion", { ...b, name: "<b>Ana</b> Ruiz" }, ORIGIN, "Luz & <agua>");
+    expect(m.html).toContain("Luz &amp; &lt;agua&gt;");
+    expect(m.html).not.toContain("<b>Ana");
+    expect(m.html).not.toContain("calendar.google.com");
+    expect(m.ics).toBeUndefined();
+  });
+
+  it("arma un mensaje válido y rechaza destinatarios alterados", () => {
+    const mime = buildMime("ana@example.com", bookingMail("confirmacion", b, ORIGIN));
+    expect(mime).toMatch(/^From: AMARA Spa <contacto@amaraspa\.com\.co>\r\nTo: ana@example\.com\r\n/);
+    expect(mime).toContain('filename="reserva-amara.ics"');
+    for (const line of mime.split("\r\n")) expect(line.length).toBeLessThanOrEqual(200);
+    expect(() => buildMime("ana@example.com\r\nBcc: x@y.co", bookingMail("cambio", b, ORIGIN))).toThrow();
+  });
+
+  it("si Gmail falla o no está activo, avisa sin interrumpir", async () => {
+    expect(await sendBookingMail("confirmacion", b, ORIGIN)).toBe(false);
+    vi.stubEnv("EMAIL_PROVIDER", "gmail");
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    const fetch = vi.fn(async (url: string) => (url.includes("oauth2") ? Response.json({ access_token: "t", expires_in: 3600 }) : new Response("no", { status: 403 })));
+    vi.stubGlobal("fetch", fetch);
+    expect(await sendBookingMail("confirmacion", b, ORIGIN)).toBe(false);
+    fetch.mockImplementation(async () => Response.json({ id: "1" }));
+    expect(await sendBookingMail("confirmacion", b, ORIGIN)).toBe(true);
+  });
+});

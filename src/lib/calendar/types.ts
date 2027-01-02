@@ -16,7 +16,13 @@ export type BookingMeta = {
   n?: string;
   /** Fecha de creación ISO. */
   c: string;
+  /** 1 = la página envía los correos al cliente; si falta, los envía el calendario (invitado). */
+  m?: 1;
+  /** Asistencia, marcada desde el panel del spa. */
+  st?: Attendance;
 };
+
+export type Attendance = "asistio" | "no-asistio";
 
 export type CalendarEvent = {
   id: string;
@@ -45,7 +51,12 @@ export interface CalendarProvider {
   listEvents(start: Date, end: Date, calendarId?: string): Promise<CalendarEvent[]>;
   createEvent(input: EventInput): Promise<CalendarEvent>;
   updateEvent(id: string, input: EventInput): Promise<CalendarEvent>;
-  cancelEvent(id: string, reason?: string): Promise<void>;
+  /** Cancela y avisa a los invitados. `message` es el texto que verá el cliente en el correo. */
+  cancelEvent(id: string, reason?: string, message?: string): Promise<void>;
+  /** Actualiza solo los metadatos, sin enviar correos al cliente. */
+  setMeta(id: string, meta: BookingMeta): Promise<void>;
+  /** Aviso al spa: evento corto "libre" cuya alarma suena en los celulares con la agenda. */
+  createNotice(title: string, description: string): Promise<void>;
   findByCode(code: string): Promise<CalendarEvent | null>;
 }
 

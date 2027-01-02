@@ -3,6 +3,7 @@ import { Italiana, Poppins } from "next/font/google";
 import { ChatWidget } from "@/components/chat/ChatWidget";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { PublicOnly } from "@/components/PublicOnly";
 import { BUSINESS, SITE_URL } from "@/content/business";
 import "./globals.css";
 
@@ -49,10 +50,14 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-cream focus:px-4 focus:py-2">
           Saltar al contenido
         </a>
-        <Header />
+        <PublicOnly>
+          <Header />
+        </PublicOnly>
         <main id="contenido">{children}</main>
-        <Footer />
-        <ChatWidget />
+        <PublicOnly>
+          <Footer />
+          <ChatWidget />
+        </PublicOnly>
       </body>
     </html>
   );

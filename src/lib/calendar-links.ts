@@ -1,4 +1,4 @@
-/** Enlaces "Agregar a mi calendario" (Google y archivo .ics) generados en el navegador. */
+/** Enlaces "Agregar a mi calendario" (Google y archivo .ics), para la página y el correo de confirmación. */
 import { BUSINESS } from "@/content/business";
 import { toInstant } from "./time";
 
@@ -16,6 +16,24 @@ export function googleCalendarUrl(e: EventLike): string {
     ctz: BUSINESS.timezone,
   });
   return `https://calendar.google.com/calendar/render?${qs}`;
+}
+
+/** Parte las líneas largas, como pide el formato iCalendar (máximo 75 bytes). */
+function fold(line: string): string {
+  const parts: string[] = [];
+  let current = "";
+  let bytes = 0;
+  for (const ch of line) {
+    const size = new TextEncoder().encode(ch).length;
+    if (bytes + size > 73) {
+      parts.push(current);
+      current = "";
+      bytes = 0;
+    }
+    current += ch;
+    bytes += size;
+  }
+  return [...parts, current].join("\r\n ");
 }
 
 export function icsContent(e: EventLike & { uid: string }): string {
@@ -41,7 +59,8 @@ export function icsContent(e: EventLike & { uid: string }): string {
     "END:VALARM",
     "END:VEVENT",
     "END:VCALENDAR",
-  ].join("\r\n");
+    "",
+  ].map(fold).join("\r\n");
 }
 
 export function downloadIcs(e: EventLike & { uid: string }) {

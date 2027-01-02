@@ -21,7 +21,7 @@ export default function TerminosPage() {
       <h2>1. Reservas</h2>
       <ul>
         <li>Atendemos en este horario: {HOURS_TEXT}. No atendemos festivos.</li>
-        <li>La reserva se confirma al completar el formulario y recibir el código de reserva y la invitación en tu correo.</li>
+        <li>La reserva se confirma al completar el formulario y recibir el código de reserva y la confirmación en tu correo.</li>
         <li>Los horarios dependen de la disponibilidad real de nuestro equipo en el momento de reservar.</li>
       </ul>
 

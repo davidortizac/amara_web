@@ -29,7 +29,7 @@ export default function PrivacidadPage() {
       <h2>2. Datos que recolectamos</h2>
       <ul>
         <li><strong>Datos de identificación y contacto:</strong> nombre, correo electrónico y número de celular, cuando reservas una cita.</li>
-        <li><strong>Datos de la reserva:</strong> servicios, fecha, hora, profesional asignado y código de reserva.</li>
+        <li><strong>Datos de la reserva:</strong> servicios, fecha, hora, profesional asignado, código de reserva e historial de cambios, cancelaciones y asistencia.</li>
         <li>
           <strong>Datos sensibles de salud (opcionales):</strong> información que decidas contarnos en las notas de la reserva,
           como alergias, lesiones, embarazo o medicamentos.
@@ -40,7 +40,7 @@ export default function PrivacidadPage() {
 
       <h2>3. Finalidades</h2>
       <ul>
-        <li>Agendar, confirmar, reprogramar y cancelar tus citas, y enviarte la invitación y los recordatorios correspondientes.</li>
+        <li>Agendar, confirmar, reprogramar y cancelar tus citas, y enviarte la confirmación y los avisos correspondientes.</li>
         <li>Adaptar el servicio a tus condiciones de salud y cuidar tu bienestar durante la sesión.</li>
         <li>Responder tus preguntas por el chat, WhatsApp, correo o teléfono.</li>
         <li>Emitir la factura electrónica cuando la solicites.</li>
@@ -95,7 +95,8 @@ export default function PrivacidadPage() {
       <p>
         Conservamos tus datos durante el tiempo necesario para las finalidades descritas y para cumplir obligaciones legales,
         contables y tributarias. Aplicamos medidas técnicas y administrativas razonables: conexión cifrada (HTTPS), acceso
-        restringido, enlaces de gestión firmados y protección contra accesos automatizados.
+        restringido, enlaces de gestión firmados y protección contra accesos automatizados. El historial de cambios,
+        cancelaciones y asistencia se borra a los 12 meses.
       </p>
 
       <h2>10. Menores de edad</h2>

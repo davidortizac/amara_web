@@ -144,11 +144,35 @@ export class MicrosoftCalendarProvider implements CalendarProvider {
     return toCalendarEvent({ ...ev, singleValueExtendedProperties: body.singleValueExtendedProperties })!;
   }
 
-  async cancelEvent(id: string, reason?: string): Promise<void> {
+  async cancelEvent(id: string, reason?: string, message?: string): Promise<void> {
     // "cancel" envía la cancelación a los invitados; el organizador es el propietario.
     await this.request<void>(`${this.user}/events/${encodeURIComponent(id)}/cancel`, {
       method: "POST",
-      body: JSON.stringify({ comment: reason ?? "Reserva cancelada." }),
+      body: JSON.stringify({ comment: message ?? reason ?? "Reserva cancelada." }),
+    });
+  }
+
+  async setMeta(id: string, meta: BookingMeta): Promise<void> {
+    await this.request(`${this.user}/events/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      body: JSON.stringify({ singleValueExtendedProperties: [{ id: PROP_DATA, value: JSON.stringify(meta) }] }),
+    });
+  }
+
+  async createNotice(title: string, description: string): Promise<void> {
+    const start = new Date(Date.now() + 3 * 60_000);
+    const utc = (d: Date) => d.toISOString().replace("Z", "");
+    await this.request(`${this.calendarPath()}/events`, {
+      method: "POST",
+      body: JSON.stringify({
+        subject: title,
+        body: { contentType: "Text", content: description },
+        start: { dateTime: utc(start), timeZone: "UTC" },
+        end: { dateTime: utc(new Date(start.getTime() + 5 * 60_000)), timeZone: "UTC" },
+        showAs: "free",
+        isReminderOn: true,
+        reminderMinutesBeforeStart: 0,
+      }),
     });
   }
 

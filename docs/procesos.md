@@ -551,8 +551,16 @@ Puedes pagar en dos cuotas (50 % al iniciar y 50 % en la tercera sesión). Vigen
 
 1. La persona elige hasta 4 servicios (máximo 4 horas), profesional, fecha y hora en `/reservar`, o recibe de Alma un enlace precargado.
 2. El sistema valida horario, festivos, antelación mínima y disponibilidad del equipo.
-3. La cita se crea en el calendario del propietario y se invita al cliente por correo.
+3. La cita se crea en el calendario del propietario y el cliente recibe la confirmación por correo, con su código, el valor, la preparación y el botón para modificarla o cancelarla.
 4. Puedes cancelar o reprogramar sin costo hasta 8 horas antes de tu cita desde “Mis reservas” o escribiéndonos por WhatsApp.
+5. El spa recibe un aviso en Google Calendar por cada reserva, cambio o cancelación hecha en la web.
+
+### Gestión desde el spa (`/panel`)
+
+1. Entrar con la cuenta de Google del spa y revisar la agenda de los próximos 7 días.
+2. Para mover o cancelar una cita, usar el panel y no Google Calendar: así queda en el historial y la persona recibe el motivo por correo.
+3. Después de cada cita, marcar si la persona asistió o no.
+4. Para cerrar un día u ocupar un espacio, crear el evento en Google Calendar: la web deja de ofrecer ese horario.
 
 ### Ritual en pareja
 

@@ -34,7 +34,7 @@ export function BookingConfirmation({ booking, title = "¡Tu experiencia está r
             </span>
             <h2 className="mt-7 text-4xl leading-tight md:text-5xl">{title}</h2>
             <p className="mx-auto mt-4 max-w-md text-ink-soft">
-              Gracias, {booking.name.split(" ")[0]}. Te enviamos la invitación a <strong className="font-medium text-wine-800">{booking.email}</strong>.
+              Gracias, {booking.name.split(" ")[0]}. Te enviamos la confirmación a <strong className="font-medium text-wine-800">{booking.email}</strong>.
               Te esperamos con todo listo para ti.
             </p>
             <div className="mx-auto mt-8 inline-flex flex-col items-center rounded-2xl border border-dashed border-mauve-500/60 bg-white/70 px-8 py-4">

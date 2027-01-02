@@ -8,8 +8,8 @@ Sitio web de AMARA ("conecta tu interior"): catálogo de servicios, reservas en 
 | --- | --- |
 | **Sitio** | Inicio, catálogo `/servicios`, detalle de cada servicio (preparación, cuidados, contraindicaciones), equipo, preguntas frecuentes y redes sociales. |
 | **Reservas** `/reservar` | Flujo de 4 pasos: servicios (uno o un paquete de hasta 4), profesional (o "sin preferencia"), fecha y hora con disponibilidad real, y datos de contacto. La cotización en vivo se calcula con los precios de lista. |
-| **Agenda automática** | Cada reserva se crea como evento en el calendario del propietario, con el cliente como invitado: Google/Outlook le envían la invitación y las actualizaciones. |
-| **Mis reservas** `/mis-reservas` | Consultar, reprogramar o cancelar con código + correo, o con el enlace firmado que llega en la invitación. |
+| **Agenda automática** | Cada reserva se crea como evento en el calendario del propietario, y el cliente recibe la confirmación, los cambios y la cancelación por correo (ver "Correos al cliente"). |
+| **Mis reservas** `/mis-reservas` | Consultar, reprogramar o cancelar con código + correo, o con el enlace firmado que llega en el correo. |
 | **Alma (IA)** | Chat que explica servicios, procesos, preparación, horarios y pagos, cotiza, consulta horarios reales, genera un enlace de reserva precargado y ayuda a consultar reservas. |
 
 ## Reglas de agenda
@@ -22,7 +22,7 @@ Configurables en [`src/content/business.ts`](src/content/business.ts) (`SCHEDULE
 - Festivos de Colombia calculados automáticamente (Ley Emiliani), más fechas extra de cierre.
 - Un servicio puede exigir más antelación que la general con `minNoticeHours` en [`services.ts`](src/content/services.ts).
 - Una visita puede combinar hasta 4 servicios seguidos (máx. 4 h). Cada tramo se asigna a un profesional con la habilidad requerida; los rituales en pareja requieren **dos** y, mientras solo una persona reciba reservas en línea, se coordinan por WhatsApp (`bookableOnline`).
-- Cambios y cancelaciones en línea hasta 8 h antes.
+- Cambios y cancelaciones en línea hasta 8 h antes. El spa puede mover o cancelar en cualquier momento desde `/panel`.
 
 ### Cómo se calcula la disponibilidad
 
@@ -32,6 +32,15 @@ El calendario del propietario es la **única fuente de verdad**, así que no hay
 - **Cualquier otro evento del propietario** (reunión, vacaciones, cierre) **bloquea todo el spa** en ese horario. Si un evento no debe bloquear, márcalo como "Disponible/Libre".
 - Opcional: cada profesional puede tener su propio calendario (`calendarId` en [`professionals.ts`](src/content/professionals.ts)); sus eventos lo bloquean solo a él o ella.
 - Tras crear una reserva se vuelve a leer el día. Si otra reserva hecha segundos antes tomó el mismo espacio, la nueva se revierte y el cliente elige otro horario.
+
+## Panel del spa (`/panel`)
+
+Agenda de 7 días, cancelar con motivo, mover citas, marcar asistencia e historial de 12 meses (tabla `novedades` en la D1 `USAGE_DB`). Código: [`panel-auth.ts`](src/lib/panel-auth.ts), [`novedades.ts`](src/lib/novedades.ts) y el final de [`bookings.ts`](src/lib/bookings.ts).
+
+- **Entrada:** cuenta de Google. Solo pasan los correos de `PANEL_EMAILS` (separados por coma; si no se define, el correo de contacto). Usa el mismo cliente OAuth del calendario.
+- **Configuración única:** en Google Cloud → Google Auth Platform → Clientes, agregar `https://amaraspa.com.co/api/panel/callback` como URI de redireccionamiento autorizado.
+- **Avisos al spa:** cada reserva, cambio o cancelación hecha por un cliente crea un evento corto y "libre" en el calendario, con alarma. No ocupa la agenda.
+- **En local:** con `CALENDAR_PROVIDER=mock` y `npm run dev` hay una entrada de prueba sin Google. No existe en producción.
 
 ## Catálogo, planes y procesos
 
@@ -53,7 +62,7 @@ Con `CALENDAR_PROVIDER=mock` las reservas se guardan en `.data/mock-calendar.jso
 
 ## Conectar Google Calendar
 
-1. En [Google Cloud Console](https://console.cloud.google.com/) crea un proyecto y habilita **Google Calendar API**.
+1. En [Google Cloud Console](https://console.cloud.google.com/) crea un proyecto y habilita **Google Calendar API** y **Gmail API** (para los correos de confirmación).
 2. Configura la *pantalla de consentimiento OAuth* (tipo Externo) y **publícala en producción**. En modo "Prueba" el token vence a los 7 días.
 3. Crea credenciales **ID de cliente OAuth → Aplicación web** con URI de redirección `http://localhost:5173/callback`.
 4. Obtén el refresh token con la cuenta dueña del calendario:
@@ -62,7 +71,11 @@ Con `CALENDAR_PROVIDER=mock` las reservas se guardan en `.data/mock-calendar.jso
    ```
 5. Variables: `CALENDAR_PROVIDER=google`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `GOOGLE_REFRESH_TOKEN` y, si no usas el calendario principal, `GOOGLE_CALENDAR_ID`.
 
-Permiso solicitado: `calendar.events` (ver y editar eventos).
+Permisos solicitados: `calendar.events` (ver y editar eventos) y `gmail.send` (solo enviar; no permite leer el correo).
+
+### Correos al cliente
+
+Con `EMAIL_PROVIDER=gmail`, la página envía la confirmación, el cambio y la cancelación con el formato de AMARA ([`mail.ts`](src/lib/mail.ts) y [`mail-template.ts`](src/lib/mail-template.ts)) desde el correo de contacto, con el archivo `.ics` adjunto. El cliente deja de ser invitado del evento. Si el envío falla, se le invita desde el calendario. Sin la variable, los correos los envía Google Calendar. Vista previa en local: `/api/panel/correo?tipo=confirmacion` (también `cambio` y `cancelacion`).
 
 ## Conectar Microsoft 365
 

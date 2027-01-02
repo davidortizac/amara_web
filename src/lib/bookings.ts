@@ -1,9 +1,11 @@
 import "server-only";
 import { randomInt } from "node:crypto";
 import { BUSINESS, POLICIES, SCHEDULE } from "@/content/business";
-import { bookableOnline, getProfessional, PROFESSIONALS } from "@/content/professionals";
+import { BOOKABLE_TEAM, bookableOnline, getProfessional, PROFESSIONALS } from "@/content/professionals";
 import { getService } from "@/content/services";
-import { calendar, type BookingMeta, type CalendarEvent } from "./calendar";
+import { calendar, type Attendance, type BookingMeta, type CalendarEvent } from "./calendar";
+import { mailEnabled, sendBookingMail } from "./mail";
+import { record } from "./novedades";
 import { quote, formatCOP, type Quote } from "./pricing";
 import { safeEqual, sign } from "./signing";
 import {
@@ -13,7 +15,9 @@ import {
   visitDuration,
   type BusyBlock,
   type DayAvailability,
+  type ScheduleRules,
   type Segment,
+  type Slot,
   type VisitItem,
 } from "./scheduling";
 import {
@@ -187,6 +191,11 @@ export function manageUrl(origin: string, code: string): string {
 
 export type BookingAuth = { email?: string; token?: string };
 
+/** Nombres cortos de los servicios de una reserva, para avisos e historial. */
+export function serviceNames(meta: BookingMeta): string {
+  return meta.items.map((i) => getService(i.s)?.shortName ?? i.s).join(" + ");
+}
+
 async function findAuthorized(rawCode: string, auth: BookingAuth) {
   if (typeof rawCode !== "string") throw new BookingError("Código de reserva inválido.", 404);
   if ((auth.email && typeof auth.email !== "string") || (auth.token && typeof auth.token !== "string")) {
@@ -285,7 +294,7 @@ function eventContent(meta: BookingMeta, start: Date, origin: string) {
   const prep = [...new Set(meta.items.flatMap((it) => getService(it.s)?.preparation ?? []))].slice(0, 5);
   const link = manageUrl(origin, meta.code);
 
-  const summary = `AMARA · ${meta.items.map((i) => getService(i.s)?.shortName).join(" + ")} — ${meta.name}`;
+  const summary = `AMARA · ${serviceNames(meta)} — ${meta.name}`;
   const text = [
     `Reserva AMARA ${formatCode(meta.code)}`,
     "",
@@ -363,14 +372,14 @@ function preferences(visit: VisitItem[]) {
   return Object.keys(pref).length ? pref : undefined;
 }
 
-async function pickSlot(visit: VisitItem[], date: string, time: string, excludeEventId?: string) {
+async function pickSlot(visit: VisitItem[], date: string, time: string, excludeEventId?: string, rules: ScheduleRules = SCHEDULE) {
   if (!DATE_RE.test(date) || !TIME_RE.test(time)) throw new BookingError("Fecha u hora inválidas.");
   const { busy } = await loadBusy(date, date, excludeEventId);
-  const day = daySlots(date, visit, busy, new Date());
+  const day = daySlots(date, visit, busy, new Date(), rules);
   if (day.closed) {
     throw new BookingError(
       day.closed === "fuera-de-rango"
-        ? `Puedes reservar con mínimo ${SCHEDULE.minNoticeHours} horas de antelación y hasta ${SCHEDULE.maxDaysAhead} días en adelante.`
+        ? `Puedes reservar con mínimo ${rules.minNoticeHours} horas de antelación y hasta ${rules.maxDaysAhead} días en adelante.`
         : "Ese día no atendemos. Nuestro horario es de lunes a viernes, sin festivos.",
     );
   }
@@ -417,6 +426,32 @@ async function hasConflict(eventId: string, meta: BookingMeta, start: Date) {
   return false;
 }
 
+/** Invitado del evento: solo cuando los correos los envía el propio calendario. */
+function guestOf(meta: BookingMeta) {
+  return meta.m ? undefined : { email: meta.email, name: meta.name };
+}
+
+/**
+ * Envía el correo de AMARA. Si falla, agrega al cliente como invitado para que
+ * el calendario le mande su invitación: nadie se queda sin confirmación.
+ */
+async function notifyOrInvite(kind: "confirmacion" | "cambio", event: CalendarEvent, meta: BookingMeta, origin: string) {
+  if (!meta.m || (await sendBookingMail(kind, toView(event, meta), origin))) return;
+  const invited: BookingMeta = { ...meta, m: undefined };
+  const content = eventContent(invited, event.start, origin);
+  await calendar()
+    .updateEvent(event.id, {
+      summary: content.summary,
+      descriptionText: content.text,
+      descriptionHtml: content.html,
+      start: event.start,
+      end: event.end,
+      attendee: guestOf(invited),
+      meta: invited,
+    })
+    .catch((err) => console.error("[correo] tampoco se pudo invitar desde el calendario:", err instanceof Error ? err.message : err));
+}
+
 export async function createBooking(input: CreateBookingInput, origin: string): Promise<BookingView> {
   const visit = toVisitItems(input.items);
   const contact = validateContact(input);
@@ -431,6 +466,7 @@ export async function createBooking(input: CreateBookingInput, origin: string): 
     pref: preferences(visit),
     n: contact.notes ? contact.notes.slice(0, 200) : undefined,
     c: new Date().toISOString(),
+    ...(mailEnabled() && { m: 1 as const }),
   };
   const content = eventContent(meta, slot.start, origin);
   const cal = calendar();
@@ -440,7 +476,7 @@ export async function createBooking(input: CreateBookingInput, origin: string): 
     descriptionHtml: content.html,
     start: slot.start,
     end: slot.end,
-    attendee: { email: contact.email, name: contact.name },
+    attendee: guestOf(meta),
     meta,
   });
 
@@ -448,6 +484,8 @@ export async function createBooking(input: CreateBookingInput, origin: string): 
     await cal.cancelEvent(event.id, "Horario no disponible").catch(() => undefined);
     throw new BookingError("Ese horario acaba de ocuparse. Por favor elige otro.", 409);
   }
+  await notifyOrInvite("confirmacion", event, meta, origin);
+  await record({ tipo: "reserva", origen: "cliente", meta, servicios: serviceNames(meta), cita: event.start });
   return toView(event, meta);
 }
 
@@ -470,10 +508,12 @@ function assertModifiable(event: CalendarEvent) {
   }
 }
 
-export async function cancelBooking(code: string, auth: BookingAuth): Promise<void> {
-  const { event } = await findAuthorized(code, auth);
+export async function cancelBooking(code: string, auth: BookingAuth, origin: string): Promise<void> {
+  const { event, meta } = await findAuthorized(code, auth);
   assertModifiable(event);
   await calendar().cancelEvent(event.id, "Reserva cancelada por el cliente desde la web.");
+  if (meta.m) await sendBookingMail("cancelacion", toView(event, meta), origin);
+  await record({ tipo: "cancelacion", origen: "cliente", meta, servicios: serviceNames(meta), cita: event.start });
 }
 
 export async function rescheduleBooking(
@@ -487,6 +527,13 @@ export async function rescheduleBooking(
   assertModifiable(event);
   const visit = toVisitItems(meta.items.map((i) => ({ serviceId: i.s, professionalId: meta.pref?.[i.s] })));
   const slot = await pickSlot(visit, date, time, event.id);
+  const view = await moveEvent(event, meta, slot, origin);
+  await record({ tipo: "cambio", origen: "cliente", meta, servicios: serviceNames(meta), cita: event.start, citaNueva: slot.start });
+  return view;
+}
+
+/** Mueve la cita en el calendario y avisa al cliente. */
+async function moveEvent(event: CalendarEvent, meta: BookingMeta, slot: Slot, origin: string): Promise<BookingView> {
   const updated: BookingMeta = { ...meta, items: segmentsToMeta(slot.start, slot.segments) };
   const content = eventContent(updated, slot.start, origin);
   const saved = await calendar().updateEvent(event.id, {
@@ -495,8 +542,131 @@ export async function rescheduleBooking(
     descriptionHtml: content.html,
     start: slot.start,
     end: slot.end,
-    attendee: { email: meta.email, name: meta.name },
+    attendee: guestOf(meta),
     meta: updated,
   });
+  await notifyOrInvite("cambio", saved, updated, origin);
   return toView(saved, updated);
+}
+
+/* ------------------------------------------------------------------ */
+/* Panel del spa (la sesión se verifica en la ruta, ver panel-auth.ts) */
+/* ------------------------------------------------------------------ */
+
+/** El spa puede mover citas el mismo día y con más margen que la web pública. */
+const STAFF_RULES: ScheduleRules = { ...SCHEDULE, minNoticeHours: 0, maxDaysAhead: 90 };
+
+export type PanelBooking = BookingView & { kind: "cita"; notes?: string; attendance?: Attendance; started: boolean };
+export type PanelBlock = { kind: "bloqueo"; id: string; date: string; title: string; time: string; endTime: string; allDay: boolean };
+export type PanelDay = { date: string; label: string; entries: (PanelBooking | PanelBlock)[] };
+
+export async function getAgenda(from: string, days = 7): Promise<PanelDay[]> {
+  if (!DATE_RE.test(from)) throw new BookingError("Fecha inválida.");
+  const dates = Array.from({ length: days }, (_, i) => addDays(from, i));
+  const events = await calendar().listEvents(toInstant(from), toInstant(addDays(from, days)));
+  events.sort((a, b) => a.start.getTime() - b.start.getTime());
+  const now = new Date();
+  return dates.map((date) => {
+    const dayStart = toInstant(date);
+    const dayEnd = toInstant(addDays(date, 1));
+    return {
+      date,
+      label: formatLongDate(date),
+      entries: events.flatMap((ev): (PanelBooking | PanelBlock)[] => {
+        if (ev.start >= dayEnd || ev.end <= dayStart) return [];
+        if (ev.booking) {
+          if (localDate(ev.start) !== date) return [];
+          return [{ kind: "cita", ...toView(ev, ev.booking), notes: ev.booking.n, attendance: ev.booking.st, started: ev.start <= now }];
+        }
+        // Los eventos "libres" (incluidos los avisos del sitio) no ocupan la agenda.
+        if (ev.free) return [];
+        const allDay = ev.allDay || (ev.start <= dayStart && ev.end >= dayEnd);
+        return [{
+          kind: "bloqueo",
+          id: ev.id,
+          date,
+          title: ev.summary ?? "Ocupado",
+          time: ev.start < dayStart ? "00:00" : localTime(ev.start),
+          endTime: ev.end > dayEnd ? "23:59" : localTime(ev.end),
+          allDay,
+        }];
+      }),
+    };
+  });
+}
+
+async function findForStaff(rawCode: unknown) {
+  const code = typeof rawCode === "string" ? normalizeCode(rawCode) : "";
+  const event = code.length === 8 ? await calendar().findByCode(code) : null;
+  if (!event?.booking) throw new BookingError("Esa cita ya no está en la agenda. Actualiza la página.", 404);
+  return { event, meta: event.booking };
+}
+
+/** Cancelar y mover solo aplica a citas que no han empezado; después se marca la asistencia. */
+function assertUpcoming(event: CalendarEvent) {
+  if (event.start <= new Date()) throw new BookingError("La cita ya empezó. Marca si la persona asistió o no.", 409);
+}
+
+function staffVisit(meta: BookingMeta): VisitItem[] {
+  return meta.items.map((i) => {
+    const service = getService(i.s);
+    if (!service) throw new BookingError("Un servicio de esta cita ya no está en el catálogo. Muévela desde Google Calendar.");
+    return { service: { ...service, minNoticeHours: 0 }, professionalId: meta.pref?.[i.s] };
+  });
+}
+
+export async function staffSlots(code: unknown, date: string): Promise<PublicDay> {
+  if (!DATE_RE.test(date)) throw new BookingError("Fecha inválida.");
+  const { event, meta } = await findForStaff(code);
+  const { busy } = await loadBusy(date, date, event.id);
+  const day = daySlots(date, staffVisit(meta), busy, new Date(), STAFF_RULES);
+  return { date, closed: day.closed, slots: day.slots.map((s) => ({ time: s.time, end: localTime(s.end) })) };
+}
+
+export async function staffCancel(code: unknown, reason: unknown, origin: string, por: string): Promise<{ emailed: boolean }> {
+  const motivo = String(reason ?? "").trim().replace(/\s+/g, " ").slice(0, 200);
+  if (motivo.length < 3) throw new BookingError("Escribe el motivo de la cancelación.");
+  const { event, meta } = await findForStaff(code);
+  assertUpcoming(event);
+  const message = [
+    `Hola, ${meta.name}. Tuvimos que cancelar tu cita en AMARA del ${formatLongDate(localDate(event.start))} a las ${formatTime12(localTime(event.start))}`,
+    `Motivo: ${motivo}`,
+    `Puedes elegir otro horario en ${origin}/reservar o escribirnos por WhatsApp al ${BUSINESS.phoneDisplay}.`,
+    `Reserva ${formatCode(meta.code)}`,
+  ].join("\n\n");
+  await calendar().cancelEvent(event.id, motivo, message);
+  const emailed = meta.m ? await sendBookingMail("cancelacion", toView(event, meta), origin, motivo) : true;
+  await record({ tipo: "cancelacion", origen: "spa", meta, servicios: serviceNames(meta), cita: event.start, motivo, por });
+  return { emailed };
+}
+
+export async function staffReschedule(code: unknown, date: string, time: string, origin: string, por: string): Promise<BookingView> {
+  const { event, meta } = await findForStaff(code);
+  assertUpcoming(event);
+  const slot = await pickSlot(staffVisit(meta), String(date), String(time), event.id, STAFF_RULES);
+  const view = await moveEvent(event, meta, slot, origin);
+  await record({ tipo: "cambio", origen: "spa", meta, servicios: serviceNames(meta), cita: event.start, citaNueva: slot.start, por });
+  return view;
+}
+
+export async function markAttendance(code: unknown, attendance: unknown, por: string): Promise<void> {
+  if (attendance !== "asistio" && attendance !== "no-asistio") throw new BookingError("Solicitud inválida.");
+  const { event, meta } = await findForStaff(code);
+  if (event.start > new Date()) throw new BookingError("La asistencia se marca cuando la cita ya empezó.", 409);
+  if (meta.st === attendance) return;
+  await calendar().setMeta(event.id, { ...meta, st: attendance });
+  await record({ tipo: attendance, origen: "spa", meta, servicios: serviceNames(meta), cita: event.start, por });
+}
+
+/** Reserva ficticia para la vista previa de los correos y las pruebas. */
+export function sampleBooking(serviceIds: string[]): BookingView {
+  let offset = 0;
+  const items = serviceIds.map((s) => {
+    const item = { s, p: [BOOKABLE_TEAM[0].id], o: offset };
+    offset += getService(s)?.durationMin ?? 0;
+    return item;
+  });
+  const start = toInstant(addDays(localDate(new Date()), 5), "11:00");
+  const meta: BookingMeta = { code: "EJEMPL22", name: "Camila Ejemplo", email: "camila@example.com", phone: "300 123 4567", items, c: new Date().toISOString() };
+  return toView({ id: "ejemplo", start, end: addMinutes(start, offset), allDay: false, free: false, booking: meta }, meta);
 }

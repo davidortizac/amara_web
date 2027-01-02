@@ -6,7 +6,7 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
 import { randomUUID } from "node:crypto";
-import type { CalendarEvent, CalendarProvider, EventInput } from "./types";
+import type { BookingMeta, CalendarEvent, CalendarProvider, EventInput } from "./types";
 
 type Stored = Omit<CalendarEvent, "start" | "end"> & { start: string; end: string };
 
@@ -70,6 +70,14 @@ export class MockCalendarProvider implements CalendarProvider {
     const stored = this.toStored(id, input);
     await save(events.map((e) => (e.id === id ? stored : e)));
     return revive(stored);
+  }
+
+  async setMeta(id: string, meta: BookingMeta): Promise<void> {
+    await save((await load()).map((e) => (e.id === id ? { ...e, booking: meta } : e)));
+  }
+
+  async createNotice(title: string): Promise<void> {
+    console.info(`[mock-calendar] aviso al spa: ${title}`);
   }
 
   async cancelEvent(id: string): Promise<void> {

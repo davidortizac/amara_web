@@ -374,7 +374,7 @@ export function BookingWizard() {
           {step === 3 && (
             <section className="animate-fade-up">
               <h2 className="text-4xl">Un último detalle</h2>
-              <p className="mt-3 text-ink-soft">Con estos datos confirmamos tu cita y te enviamos la invitación a tu calendario.</p>
+              <p className="mt-3 text-ink-soft">Con estos datos confirmamos tu cita y te enviamos la confirmación por correo.</p>
               <form
                 className="mt-8 grid gap-5 rounded-[28px] bg-white p-6 ring-1 ring-sand-200 sm:grid-cols-2 sm:p-8"
                 onSubmit={(e) => {

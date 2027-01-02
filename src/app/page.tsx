@@ -424,7 +424,7 @@ export default function Home() {
               Mereces una pausa. <span className="text-plum">Regálatela hoy.</span>
             </h2>
             <p className="mx-auto mt-6 max-w-xl text-lg text-ink-soft">
-              Reserva en línea en menos de dos minutos. Tu cita llega a tu correo y a tu calendario al instante.
+              Reserva en línea en menos de dos minutos. La confirmación llega a tu correo al instante, lista para agregar a tu calendario.
             </p>
             <div className="mt-10 flex flex-wrap justify-center gap-4">
               <Link href="/reservar" className="btn btn-primary">

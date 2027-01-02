@@ -144,7 +144,7 @@ export function ManageBooking() {
         <div className="space-y-4 md:col-span-2">
           <div className="rounded-[28px] bg-rose-50 p-7 ring-1 ring-rose-200">
             <p className="font-display text-xl text-wine-800">¿No encuentras tu código?</p>
-            <p className="mt-2 text-sm text-ink-soft">Está en la invitación de calendario que te llegó al correo. También podemos ayudarte por WhatsApp.</p>
+            <p className="mt-2 text-sm text-ink-soft">Está en el correo de confirmación. También podemos ayudarte por WhatsApp.</p>
             <a href={whatsappLink("Hola AMARA, necesito ayuda con mi reserva.")} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-5 w-full !text-[0.7rem]">
               <WhatsApp className="h-4 w-4" /> Escribir por WhatsApp
             </a>

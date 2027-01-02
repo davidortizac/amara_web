@@ -128,11 +128,49 @@ export class GoogleCalendarProvider implements CalendarProvider {
     return toCalendarEvent(ev)!;
   }
 
-  async cancelEvent(id: string): Promise<void> {
+  async cancelEvent(id: string, _reason?: string, message?: string): Promise<void> {
+    if (message) {
+      // El correo de cancelación de Google incluye la descripción: ahí va el motivo.
+      await this.request(`/calendars/${this.cal()}/events/${encodeURIComponent(id)}?sendUpdates=none`, {
+        method: "PATCH",
+        body: JSON.stringify({ description: message }),
+      });
+    }
     await this.request<void>(
       `/calendars/${this.cal()}/events/${encodeURIComponent(id)}?sendUpdates=${this.sendUpdates}`,
       { method: "DELETE" },
     );
+  }
+
+  async setMeta(id: string, meta: BookingMeta): Promise<void> {
+    await this.request(`/calendars/${this.cal()}/events/${encodeURIComponent(id)}?sendUpdates=none`, {
+      method: "PATCH",
+      body: JSON.stringify({ extendedProperties: { private: encodeMeta(meta) } }),
+    });
+  }
+
+  async createNotice(title: string, description: string): Promise<void> {
+    // Unos minutos de margen para que el celular alcance a sincronizar la alarma.
+    const start = new Date(Date.now() + 3 * 60_000);
+    await this.request(`/calendars/${this.cal()}/events?sendUpdates=none`, {
+      method: "POST",
+      body: JSON.stringify({
+        summary: title,
+        description,
+        start: { dateTime: start.toISOString(), timeZone: this.cfg.timezone },
+        end: { dateTime: new Date(start.getTime() + 5 * 60_000).toISOString(), timeZone: this.cfg.timezone },
+        transparency: "transparent",
+        colorId: "8",
+        reminders: {
+          useDefault: false,
+          overrides: [
+            { method: "popup", minutes: 0 },
+            { method: "email", minutes: 0 },
+          ],
+        },
+        extendedProperties: { private: { amaraAviso: "1" } },
+      }),
+    });
   }
 
   async findByCode(code: string): Promise<CalendarEvent | null> {
